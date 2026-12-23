@@ -1,0 +1,78 @@
+/* Cash App-inspired all-black redesign (original styling, no Cash App logos/trademarks) */
+:root{--ca-bg:#000;--ca-panel:#111;--ca-panel2:#1a1a1a;--ca-line:#262626;--ca-text:#fff;--ca-gray:#9a9a9a;--ca-green:#00d632}
+html{background:#000}
+body{background:#000!important;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body::before{display:none!important}
+header{background:rgba(0,0,0,.92)!important;border-bottom:1px solid var(--ca-line);backdrop-filter:blur(10px)}
+.brand{letter-spacing:0;font-size:18px}
+.brand img{border-radius:50%}
+nav a{color:#fff;font-weight:600}
+main{max-width:680px;padding:0 18px 30px}
+section{background:#000!important;border:0!important;border-radius:0;padding:28px 0 8px;margin:0;border-bottom:1px solid var(--ca-line)!important}
+section#card{border-bottom:0!important;padding-top:18px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:20px;font-weight:700;margin:22px 0 8px}
+p,li{color:#e8e8e8;font-size:16px}
+.note{color:var(--ca-gray)!important;font-size:13.5px;line-height:1.5;max-width:none;opacity:1}
+a{color:#fff}
+/* Card stage: dark photo backdrop like reference, big rounded panel */
+#card .flip-wrap{width:min(560px,100%);margin:22px auto 6px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.8))}
+#card .face{border-radius:22px;border:1px solid #333}
+.ca-stage{background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#101012 55%,#000 100%);border-radius:26px;padding:26px 14px 18px;margin:16px -6px 0;position:relative;overflow:hidden}
+.ca-stage::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(40% 30% at 15% 10%,rgba(255,255,255,.14),transparent 70%),radial-gradient(35% 28% at 85% 5%,rgba(255,255,255,.10),transparent 70%),radial-gradient(45% 35% at 70% 90%,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
+.ca-eye{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.10);display:grid;place-items:center;color:#fff;z-index:2}
+.ca-eye svg{width:20px;height:20px}
+.ca-masked{text-align:center;color:#fff;font-size:17px;letter-spacing:.18em;margin:4px 0 2px;position:relative;z-index:1}
+.ca-masked .lock{letter-spacing:0}
+.ca-sub{text-align:center;color:var(--ca-gray);font-size:13px;letter-spacing:.14em;position:relative;z-index:1}
+.ca-actions{display:flex;justify-content:center;gap:34px;margin:20px 0 6px;position:relative;z-index:1}
+.ca-actions a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:#fff;font-size:13px;font-weight:600}
+.ca-actions .circ{width:56px;height:56px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
+.ca-actions svg{width:24px;height:24px}
+.ca-actions a:active .circ{background:#2c2c2e}
+/* Buttons: Cash App pills */
+.btn{border:0;background:#1c1c1e;color:#fff;border-radius:999px;font-weight:700}
+.btn:hover{background:#2c2c2e;color:#fff;box-shadow:none}
+.btn.big{background:#fff;color:#000}
+.btn.big:hover{background:#e6e6e6;color:#000}
+#loadBtn,.pay-live{background:var(--ca-green)!important;color:#000!important}
+input,textarea,select{background:#1c1c1e!important;border:1px solid var(--ca-line)!important;color:#fff!important;border-radius:14px}
+input::placeholder{color:#777}
+/* List rows */
+.ca-rows{margin:8px 0 4px}
+.ca-row{display:flex;align-items:center;gap:14px;padding:16px 2px;border-bottom:1px solid var(--ca-line);text-decoration:none;color:#fff}
+.ca-row:last-child{border-bottom:0}
+.ca-row .ic{width:34px;height:34px;flex:none;display:grid;place-items:center;color:#fff}
+.ca-row .ic svg{width:25px;height:25px}
+.ca-row .lab{flex:1;font-size:16.5px;font-weight:600}
+.ca-row .lab small{display:block;color:var(--ca-gray);font-weight:400;font-size:13px;margin-top:2px}
+.ca-row .val{color:var(--ca-gray);font-size:15px;text-align:right}
+.ca-row .chev{color:#666;font-size:20px;line-height:1}
+.ca-row .val .cardbal{color:#fff;font-weight:700}
+/* Dark promo card */
+.ca-promo{background:var(--ca-panel2);border-radius:20px;padding:20px;margin:18px 0;display:flex;gap:16px;align-items:flex-start}
+.ca-promo .ic{width:44px;height:44px;border-radius:50%;background:#0a2e14;display:grid;place-items:center;flex:none;color:var(--ca-green)}
+.ca-promo .ic svg{width:24px;height:24px}
+.ca-promo h3{margin:0 0 5px;font-size:18px}
+.ca-promo p{margin:0;color:var(--ca-gray);font-size:14.5px}
+/* Scanner / charts / trust panels on black */
+#scanner-wrap .sc-card{background:#000!important;border:0!important;border-bottom:1px solid var(--ca-line);border-radius:0;padding:22px 0}
+#scanner-wrap .sc-cand{background:var(--ca-panel)!important;border:1px solid var(--ca-line)!important;border-radius:18px}
+#scanner-wrap .sc-tag{background:#262626;color:#ccc}
+#scanner-wrap .sc-tag.ok{background:#0a2e14;color:var(--ca-green)}
+#scanner-wrap .good{color:var(--ca-green)!important}
+#scanner-wrap button{background:#fff!important;color:#000!important;border-radius:999px}
+#scanner-wrap input,#scanner-wrap select{background:#1c1c1e!important;border-color:var(--ca-line)!important}
+#scanner-wrap .sc-num{background:#1c1c1e;color:#fff}
+#scanner-wrap .sc-warn{background:var(--ca-panel)!important;border:1px solid var(--ca-line)!important;color:#ccc}
+#scanner-wrap p{color:#e8e8e8}
+#scanner-wrap small,#scanner-wrap label{color:var(--ca-gray)}
+#scanner-wrap td,#scanner-wrap th{border-bottom:1px solid var(--ca-line)}
+#charts div,#trust div{color:#e8e8e8}
+.pay-grid p{background:var(--ca-panel);border:1px solid var(--ca-line);border-radius:16px;padding:14px;margin:0}
+footer{background:#000!important;border-top:1px solid var(--ca-line);color:var(--ca-gray);font-size:13px}
+footer img{border-radius:50%;width:54px}
+footer p{color:var(--ca-gray);font-size:13px}
+#topBtn{background:rgba(28,28,30,.8);border-color:#333;color:#fff}
+@media(max-width:699px){main{padding:0 16px 24px}h1{font-size:30px}h2{font-size:26px}.ca-stage{margin-left:-4px;margin-right:-4px}}
