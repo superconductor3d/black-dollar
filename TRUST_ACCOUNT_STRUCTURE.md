@@ -25,6 +25,21 @@ Black Diamond Savings LLC · Superconductor 3D LLC
 7. **Legacy benefit.** This is the Black Diamond Legacy Benefit design:
    potential, not a promise, until a carrier is in place.
 
+## Maritime-law framing
+
+Design intent, as directed by the founder: the trust is designed as a
+private trust with maritime-law framing — crypto bank, member's own-bank
+trust setup, premium from earnings, cash value as credit.
+
+Legal reality, plain: maritime (admiralty) law governs maritime commerce —
+ships, shipping, and navigation. It does not place a private trust above
+government agencies, courts, tax, or regulation, and no document here
+claims it does. Trusts are governed by state trust law and remain subject
+to courts, tax, and applicable regulation regardless of maritime framing.
+Presenting maritime framing as superseding government agencies would expose
+the founder and members to legal and financial harm. Attorney review is
+required before any real trust is formed or offered.
+
 ## What exists today
 
 A working model on the Black Dollar site shows the flow — allocate earnings
