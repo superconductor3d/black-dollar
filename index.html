@@ -94,6 +94,19 @@
 <section id="trust"><h2>Black Diamond Trust Account — Earnings as Premium, Cash Value as Credit</h2>
 <p class="note" style="border:2px solid #c9a227;padding:14px;border-radius:12px"><strong>Read this first, plain:</strong> this is a <strong>design model on this site — NOT a real trust account, NOT insurance, and NOT a credit line.</strong> Black Diamond Savings LLC and Superconductor 3D LLC are <strong>not a bank, insurer, trust company, or lender</strong>. No policy, deposit, coverage, loan, or guaranteed return exists here. Earnings are paper/projected; real earnings so far: $0. The real version requires a licensed insurance carrier, a licensed trustee, a lending partner, and legal review — that is the Black Diamond Legacy Benefit: <strong>potential, not a promise</strong>, carrier pending. Never enter a password, SSN, bank account, or card number here.</p>
 <p><strong>How the design works:</strong> scanner earnings load onto your card → you allocate part of them as your insurance <strong>premium</strong> → premium builds <strong>cash value</strong> over time → cash value is available as a <strong>credit line</strong> you can borrow against and repay, while the policy design keeps building.</p>
+<h3>Set up your trust — crypto bank + your own bank</h3>
+<p><strong>The bank is crypto:</strong> your crypto wallet is your bank for this trust — earnings, premium, cash value, and credit line run in your chosen coin (pick it on the card above), held in your own wallet.</p>
+<p><strong>The trust is set up with your own bank:</strong> you open the trust at your own bank, then input that information here so the site connects your card, earnings, and trust in one place.</p>
+<p class="note" style="border:2px solid #ff7a7a;padding:12px;border-radius:12px"><strong>Never enter</strong> a full bank account number, routing number, password, SSN, or card number on this site. Full details go directly with your bank, in person or in your bank's own app. Here: bank name, trust name, and last-4 reference only. Everything you type stays on this device only (no server).</p>
+<div class="pay-grid">
+<input id="tWallet" type="text" placeholder="Your crypto wallet address (your crypto bank)" aria-label="Crypto wallet address">
+<input id="tBank" type="text" placeholder="Your bank name (where your trust is set up)" aria-label="Bank name">
+<input id="tTrustName" type="text" placeholder="Your trust name" aria-label="Trust name">
+<input id="tRef" type="text" maxlength="4" inputmode="numeric" placeholder="Trust account last 4 only" aria-label="Trust account last 4">
+<input id="tBeneficiary" type="text" placeholder="Beneficiary name" aria-label="Beneficiary name">
+</div>
+<div class="btns"><button class="btn big" id="trustSetupBtn" type="button">Save My Trust Setup (This Device Only)</button></div>
+<p class="note" id="trustSetupSummary">No trust setup saved yet.</p>
 <h3>Your trust account model</h3>
 <p>Loaded card earnings available to allocate: <strong id="trustAvail">checking…</strong></p>
 <label>Allocate to premium: <span id="trustPctLabel">50%</span> of available earnings</label>

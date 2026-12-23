@@ -4,15 +4,25 @@ Black Diamond Savings LLC · Superconductor 3D LLC
 
 ## The design
 
-1. **Earnings in.** A member's trading earnings load onto their Black Dollar card.
-2. **Earnings as premium.** The member allocates a chosen share of those
+1. **The bank is crypto.** The member's own crypto wallet is their bank for
+   the trust. Earnings, premium, cash value, and the credit line are
+   denominated in the member's chosen coin and held in their own wallet —
+   self-custody, their keys, their bank.
+2. **The trust is set up with their own bank.** Each member opens their
+   trust at their own bank and inputs that information on the site (bank
+   name, trust name, account last-4 reference, beneficiary) so card,
+   earnings, and trust connect in one place. Full account details are given
+   directly to their bank only — never entered on the site. Site inputs
+   stay on the member's device.
+3. **Earnings in.** A member's trading earnings load onto their Black Dollar card.
+4. **Earnings as premium.** The member allocates a chosen share of those
    earnings as premium on an insurance plan held for their benefit.
-3. **Cash value builds.** Premium builds cash value inside the policy over
+5. **Cash value builds.** Premium builds cash value inside the policy over
    time, under the carrier's contract terms.
-4. **Cash value as credit.** The member can borrow against the cash value —
+6. **Cash value as credit.** The member can borrow against the cash value —
    a policy loan / credit line secured by that cash value — and repay it,
    while the policy continues.
-5. **Legacy benefit.** This is the Black Diamond Legacy Benefit design:
+7. **Legacy benefit.** This is the Black Diamond Legacy Benefit design:
    potential, not a promise, until a carrier is in place.
 
 ## What exists today

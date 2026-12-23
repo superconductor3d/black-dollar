@@ -285,3 +285,30 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
   };
   show(); refreshAvail(); setInterval(refreshAvail,60000);
 })();
+
+// Trust setup: crypto wallet = bank; member inputs own-bank trust info (last-4 only, device-local).
+(function(){
+  const $=id=>document.getElementById(id); if(!$('trustSetupBtn'))return;
+  function key(){try{const pr=JSON.parse(localStorage.getItem('blackDollarProfile')||'null');
+    return 'blackDollarTrustSetup_'+(pr&&pr.email?pr.email.toLowerCase():'default');}catch(_){return 'blackDollarTrustSetup_default';}}
+  function show(v){
+    if(!v){$('trustSetupSummary').textContent='No trust setup saved yet.';return;}
+    const coin=localStorage.getItem('blackDollarCoin')||'BTC';
+    $('trustSetupSummary').innerHTML='<strong>Your setup:</strong> Crypto bank — '+coin+
+      (v.wallet?' wallet '+v.wallet.slice(0,6)+'…'+v.wallet.slice(-4):' (no wallet entered)')+
+      ' · Own-bank trust — '+(v.bank||'bank not entered')+
+      (v.trustName?', "'+v.trustName+'"':'')+(v.ref?', ref •••'+v.ref:'')+
+      (v.beneficiary?' · Beneficiary: '+v.beneficiary:'')+
+      '<br>Premium from earnings → cash value → credit line, denominated in '+coin+'. Saved on this device only. Model/design — not a real trust, insurance, or credit line; your trust itself is set up directly with your bank.';
+  }
+  try{const v=JSON.parse(localStorage.getItem(key())||'null');
+    if(v){$('tWallet').value=v.wallet||'';$('tBank').value=v.bank||'';$('tTrustName').value=v.trustName||'';
+      $('tRef').value=v.ref||'';$('tBeneficiary').value=v.beneficiary||'';show(v);}}catch(_){}
+  $('trustSetupBtn').onclick=()=>{
+    const ref=$('tRef').value.trim();
+    if(ref&&!/^\d{4}$/.test(ref)){$('trustSetupSummary').textContent='Trust reference must be last 4 digits only — never the full account number.';return;}
+    const v={wallet:$('tWallet').value.trim(),bank:$('tBank').value.trim(),
+      trustName:$('tTrustName').value.trim(),ref,beneficiary:$('tBeneficiary').value.trim()};
+    localStorage.setItem(key(),JSON.stringify(v)); show(v);
+  };
+})();
