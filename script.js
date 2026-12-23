@@ -89,3 +89,29 @@ const resetBtn=document.getElementById('resetCard');
 if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Math.round(rotY/360)*360;render();});
 
 
+
+// Load card with scanner earnings (paper/projected; real loading needs licensed provider)
+(function(){
+  let bal=parseFloat(localStorage.getItem('blackDollarBalance')||'0')||0;
+  let loadedKey=localStorage.getItem('blackDollarLoadedKey')||'';
+  let earnings=0, key='';
+  const fmt=n=>'$'+n.toFixed(2);
+  function show(){document.querySelectorAll('.cardbal').forEach(e=>e.textContent=fmt(bal));}
+  show();
+  fetch('https://superconductor3d.github.io/arb-scanner/data.json').then(r=>r.json()).then(d=>{
+    earnings=Math.max(0,(d.paper&&d.paper.expected_profit_open)||0);
+    key=d.generated_at||'';
+    document.getElementById('earnAmt').textContent=fmt(earnings);
+    document.getElementById('earnNote').textContent='(paper/projected, '+(d.paper?d.paper.open_positions:0)+' open paper positions, scanner updated '+new Date(d.generated_at).toLocaleString()+')';
+  }).catch(()=>{document.getElementById('earnAmt').textContent='unavailable right now';});
+  document.getElementById('loadBtn').onclick=()=>{
+    const msg=document.getElementById('loadMsg');
+    if(earnings<=0){msg.textContent='No scanner earnings to load yet. Paper/projected only — real earnings so far: $0.';return;}
+    if(key&&key===loadedKey){msg.textContent='These earnings are already loaded on the card. New scanner earnings will load next time.';return;}
+    bal=+(bal+earnings).toFixed(2); loadedKey=key;
+    localStorage.setItem('blackDollarBalance',bal);
+    localStorage.setItem('blackDollarLoadedKey',loadedKey);
+    show();
+    msg.textContent='Loaded '+fmt(earnings)+' paper/projected earnings. Card balance: '+fmt(bal)+'. Not real money moved — real loading needs a licensed provider and funded trading accounts.';
+  };
+})();
