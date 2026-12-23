@@ -46,17 +46,20 @@
 <a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#scanner">Scanner</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
 </nav></header>
 <main>
-<section id="card"><h1>Black Dollar Card — Scan to Pay</h1>
-<p><strong>Black Diamond Savings LLC</strong> is the card holder and owner. <strong>Superconductor 3D LLC.</strong> Choose an amount and the card QR updates to that amount. Scan it and payment opens through Cash App. Card, Apple Pay, and Google Pay are available through GoFundMe checkout.</p>
+<section id="card"><h1>Black Dollar Card — All Cryptocurrency</h1>
+<p><strong>All-crypto card:</strong> pick your coin — balance, scanner earnings, and load amounts are in that coin, converted at the live scanner price. USD shown small for reference. Crypto prices move.</p>
+<div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
+<p class="note" id="coinRate">Live coin price: checking…</p>
+<p><strong>Black Diamond Savings LLC</strong> is the card holder and owner. <strong>Superconductor 3D LLC.</strong> Choose an amount and the card QR updates to that amount (crypto equivalent shown on the card). The QR is the Cash App funding route — no crypto wallet address is on file yet, so no QR points to a made-up address. Real crypto loading needs Jawanza's wallet address and a licensed provider. Card, Apple Pay, and Google Pay are available through GoFundMe checkout.</p>
 <div class="flip-wrap" id="flipCard" role="button" tabindex="0" aria-label="Black Dollar debit card"><div class="flip-inner" id="flipInner"><div class="face">
-<div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Debit</div></div>
+<div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">$0.00</div></div></div></div><div class="face back">
-<div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Debit</div></div>
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div><div class="face back">
+<div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">$0.00</div></div></div></div>
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
 </div></div><div class="btns" id="amtBtns">
 <button class="btn" data-a="5">$5</button><button class="btn" data-a="10">$10</button>
 <button class="btn" data-a="25">$25</button><button class="btn" data-a="50">$50</button>
@@ -69,9 +72,10 @@
 <p class="note">Payments settle through Cash App or GoFundMe checkout. Donations support the work and are not investments; no return is promised. Real-money card features require a licensed provider.</p>
 </section>
 
-<section id="load"><h2>Load Card With Scanner Earnings</h2>
+<section id="load"><h2>Load Card With Scanner Earnings — In Crypto</h2>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
-<p>Card balance loaded so far: <strong class="cardbal">$0.00</strong></p>
+<p>Card balance loaded so far: <strong class="cardbal">0 BTC</strong> <span class="cardbalusd">≈ $0.00</span></p>
+<p class="note" id="earnCoin"></p>
 <div class="btns"><button class="btn big" id="loadBtn" type="button">Load Earnings Onto Card</button></div>
 <p class="note" id="loadMsg">Paper/projected earnings from the scanner — not real money moved. Real earnings so far: $0 (Kalshi balance $10, no trades yet). Real loading needs a licensed provider and funded trading accounts.</p>
 </section>

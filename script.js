@@ -1,7 +1,7 @@
 // Black Dollar card QR generator
 function setAmt(a){
   a=Math.max(1,Math.round(+a||25));
-  document.querySelectorAll('.amt').forEach(e=>e.textContent='$'+a);
+  window.__amtUSD=a;document.querySelectorAll('.amt').forEach(e=>e.textContent='$'+a+(window.__coinEquiv?' · '+window.__coinEquiv(a):''));
   const u='https://cash.app/$jawanzaycharles/'+a;
   document.getElementById('pay').href=u;
   document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u));
@@ -90,28 +90,49 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
 
 
 
-// Load card with scanner earnings (paper/projected; real loading needs licensed provider)
+// All-crypto card: balance + scanner earnings in chosen coin at live scanner price.
+// Paper/projected only; no wallet address on file, QR stays Cash App funding route.
 (function(){
-  let bal=parseFloat(localStorage.getItem('blackDollarBalance')||'0')||0;
+  const COINS=['BTC','ETH','SOL','LTC','DOGE'];
+  let coin=localStorage.getItem('blackDollarCoin')||'BTC'; if(!COINS.includes(coin))coin='BTC';
+  let bals={}; try{bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}')}catch(_){}
   let loadedKey=localStorage.getItem('blackDollarLoadedKey')||'';
-  let earnings=0, key='';
-  const fmt=n=>'$'+n.toFixed(2);
-  function show(){document.querySelectorAll('.cardbal').forEach(e=>e.textContent=fmt(bal));}
+  let prices={}, earningsUSD=0, key='';
+  const usd=n=>'$'+n.toFixed(2);
+  const fmtCoin=(n,c)=>{const d=n>=1?4:n>=0.01?6:8;return n.toFixed(d).replace(/0+$/,'').replace(/\.$/,'')+' '+c};
+  window.__coinEquiv=a=>prices[coin]?fmtCoin(a/prices[coin],coin):'';
+  function show(){
+    const bal=bals[coin]||0, rate=prices[coin];
+    document.querySelectorAll('.cardbal').forEach(e=>e.textContent=fmtCoin(bal,coin));
+    document.querySelectorAll('.cardbalusd').forEach(e=>e.textContent=rate?'≈ '+usd(bal*rate):'≈ $—');
+    document.getElementById('coinRate').textContent=rate?
+      ('Live price: 1 '+coin+' = '+usd(rate)+' (scanner feed). Crypto prices move — balance value changes with the market.'):
+      'Live coin price: checking…';
+    document.querySelectorAll('#coinBtns button').forEach(b=>b.style.outline=b.dataset.c===coin?'3px solid #fff':'');
+    const ec=document.getElementById('earnCoin');
+    if(ec&&rate&&earningsUSD>0)ec.textContent='That loads as '+fmtCoin(earningsUSD/rate,coin)+' at the live rate ('+usd(earningsUSD)+' paper/projected).';
+    if(window.__amtUSD&&typeof setAmt==='function')setAmt(window.__amtUSD);
+  }
+  document.querySelectorAll('#coinBtns button').forEach(b=>b.onclick=()=>{coin=b.dataset.c;localStorage.setItem('blackDollarCoin',coin);show();});
   show();
   fetch('https://superconductor3d.github.io/arb-scanner/data.json').then(r=>r.json()).then(d=>{
-    earnings=Math.max(0,(d.paper&&d.paper.expected_profit_open)||0);
+    (d.crypto||[]).forEach(c=>{if(COINS.includes(c.coin))prices[c.coin]=(+c.buy_ask + +c.sell_bid)/2;});
+    earningsUSD=Math.max(0,(d.paper&&d.paper.expected_profit_open)||0);
     key=d.generated_at||'';
-    document.getElementById('earnAmt').textContent=fmt(earnings);
+    document.getElementById('earnAmt').textContent=usd(earningsUSD);
     document.getElementById('earnNote').textContent='(paper/projected, '+(d.paper?d.paper.open_positions:0)+' open paper positions, scanner updated '+new Date(d.generated_at).toLocaleString()+')';
+    show();
   }).catch(()=>{document.getElementById('earnAmt').textContent='unavailable right now';});
   document.getElementById('loadBtn').onclick=()=>{
-    const msg=document.getElementById('loadMsg');
-    if(earnings<=0){msg.textContent='No scanner earnings to load yet. Paper/projected only — real earnings so far: $0.';return;}
+    const msg=document.getElementById('loadMsg'), rate=prices[coin];
+    if(!rate){msg.textContent='Live '+coin+' price not loaded yet — try again in a few seconds.';return;}
+    if(earningsUSD<=0){msg.textContent='No scanner earnings to load yet. Paper/projected only — real earnings so far: $0.';return;}
     if(key&&key===loadedKey){msg.textContent='These earnings are already loaded on the card. New scanner earnings will load next time.';return;}
-    bal=+(bal+earnings).toFixed(2); loadedKey=key;
-    localStorage.setItem('blackDollarBalance',bal);
+    const amt=earningsUSD/rate;
+    bals[coin]=+(((bals[coin]||0)+amt)).toFixed(10); loadedKey=key;
+    localStorage.setItem('blackDollarCryptoBalances',JSON.stringify(bals));
     localStorage.setItem('blackDollarLoadedKey',loadedKey);
     show();
-    msg.textContent='Loaded '+fmt(earnings)+' paper/projected earnings. Card balance: '+fmt(bal)+'. Not real money moved — real loading needs a licensed provider and funded trading accounts.';
+    msg.textContent='Loaded '+fmtCoin(amt,coin)+' ('+usd(earningsUSD)+' paper/projected at 1 '+coin+' = '+usd(rate)+'). Card balance: '+fmtCoin(bals[coin],coin)+'. Not real money moved — real crypto loading needs your wallet address and a licensed provider. Crypto prices move.';
   };
 })();
