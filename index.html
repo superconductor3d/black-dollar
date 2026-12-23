@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><style>
+<link rel="stylesheet" href="style.css?v=3"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css"></head>
+</style><link rel="stylesheet" href="redesign.css?v=3"></head>
 <body>
 <main>
 <section id="card"><div class="flip-wrap" id="flipCard" role="button" tabindex="0" aria-label="Black Dollar debit card"><div class="flip-inner" id="flipInner"><div class="face">
@@ -131,13 +131,13 @@
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-</main>
+<p class="build-stamp">Black Dollar build v3 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Diamond Savings LLC</strong> · <strong>Superconductor 3D LLC</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}

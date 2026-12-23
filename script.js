@@ -24,12 +24,17 @@ function render(){
   flip.style.setProperty('--mx',(50+rotY*1.6)+'%');
   flip.style.setProperty('--my',(50-rotX*1.6)+'%');
 }
-let spinAnim=null;
+let spinAnim=null, autoSpin=!reduced, resumeAt=0, lastFrame=performance.now();
 function spinTo(target,dur){
   if(reduced){rotY=target%360;rotX=0;render();return;}
   spinAnim={fromY:rotY,fromX:rotX,toY:target,t0:performance.now(),dur:dur||900};
 }
 function loop(t){
+  const dt=Math.min(50,t-lastFrame); lastFrame=t;
+  if(autoSpin && !dragging && !spinAnim && t>=resumeAt){
+    // Continuous spin like before: one full turn every 9 seconds.
+    rotY=(rotY+dt*0.04)%360; rotX*=0.95; render();
+  }
   if(spinAnim && !dragging){
     const k=Math.min(1,(t-spinAnim.t0)/spinAnim.dur);
     const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -49,7 +54,7 @@ function dragRotate(e){
   render();
 }
 flip.addEventListener('pointerdown',e=>{
-  dragging=true; moved=false; velX=0; velY=0; flickVel=0; spinAnim=null;
+  dragging=true; moved=false; velX=0; velY=0; flickVel=0; spinAnim=null; resumeAt=Infinity;
   startX=lastX=e.clientX; startY=lastY=e.clientY; startT=lastT=performance.now();
   try{flip.setPointerCapture(e.pointerId);}catch(_){}
 });
@@ -62,7 +67,7 @@ flip.addEventListener('pointermove',e=>{
   lastX=e.clientX; lastY=e.clientY; lastT=now;
 });
 function endDrag(e){
-  if(!dragging) return; dragging=false; suppressClick=true;
+  if(!dragging) return; dragging=false; suppressClick=true; resumeAt=performance.now()+3000;
   const quick=performance.now()-startT<400;
   const nearest=Math.round(rotY/180)*180;
   if(moved && quick && Math.abs(flickVel)>0.45){
@@ -78,13 +83,14 @@ function endDrag(e){
   }
 }
 flip.addEventListener('pointerup',endDrag);
-flip.addEventListener('pointercancel',()=>{dragging=false;});
+flip.addEventListener('pointercancel',()=>{dragging=false;resumeAt=performance.now()+3000;});
 flip.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();}});
 flip.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();spinTo(Math.round(rotY/180)*180+180,800);}
   if(e.key==='ArrowLeft'){e.preventDefault();spinTo(Math.round(rotY/180)*180-360,1000);}
   if(e.key==='ArrowRight'){e.preventDefault();spinTo(Math.round(rotY/180)*180+360,1000);}
 });
+window.__cardSpin={get rotY(){return rotY},get rotX(){return rotX},get autoSpin(){return autoSpin}};
 const resetBtn=document.getElementById('resetCard');
 if(resetBtn) resetBtn.addEventListener('click',()=>{spinTo(Math.round(rotY/360)*360,700);});
 
