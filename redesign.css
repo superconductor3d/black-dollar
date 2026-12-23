@@ -15,13 +15,6 @@ a{color:#fff}
 /* Card stage: dark photo backdrop like reference, big rounded panel */
 #card .flip-wrap{width:min(560px,100%);margin:22px auto 6px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.8))}
 #card .face{border-radius:22px;border:1px solid #333}
-.ca-stage{background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#101012 55%,#000 100%);border-radius:26px;padding:26px 14px 18px;margin:0 -6px 0;position:relative;overflow:hidden}
-.ca-stage::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(40% 30% at 15% 10%,rgba(255,255,255,.14),transparent 70%),radial-gradient(35% 28% at 85% 5%,rgba(255,255,255,.10),transparent 70%),radial-gradient(45% 35% at 70% 90%,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
-.ca-eye{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.10);display:grid;place-items:center;color:#fff;z-index:2}
-.ca-eye svg{width:20px;height:20px}
-.ca-masked{text-align:center;color:#fff;font-size:17px;letter-spacing:.18em;margin:4px 0 2px;position:relative;z-index:1}
-.ca-masked .lock{letter-spacing:0}
-.ca-sub{text-align:center;color:var(--ca-gray);font-size:13px;letter-spacing:.14em;position:relative;z-index:1}
 .ca-actions{display:flex;justify-content:center;gap:34px;margin:20px 0 6px;position:relative;z-index:1}
 .ca-actions a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:#fff;font-size:13px;font-weight:600}
 .ca-actions .circ{width:56px;height:56px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
@@ -71,7 +64,7 @@ footer{background:#000!important;border-top:1px solid var(--ca-line);color:var(-
 footer img{border-radius:50%;width:54px}
 footer p{color:var(--ca-gray);font-size:13px}
 #topBtn{background:rgba(28,28,30,.8);border-color:#333;color:#fff}
-@media(max-width:699px){main{padding:0 16px 24px}h1{font-size:30px}h2{font-size:26px}.ca-stage{margin-left:-4px;margin-right:-4px}}
+@media(max-width:699px){main{padding:0 16px 24px}h1{font-size:30px}h2{font-size:26px}}
 
 /* Card itself: Cash App-style dark panel, Black Dollar identity kept */
 #card .face{background:linear-gradient(145deg,#1e1e20,#0d0d0f 60%,#161618)!important;border:1px solid #2e2e30;border-radius:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;text-shadow:none!important;padding:6% 6.5%}
@@ -86,3 +79,15 @@ footer p{color:var(--ca-gray);font-size:13px}
 #card .face .qr-chip{font-family:inherit!important;letter-spacing:.04em;color:#ccc}
 #card .face .qr-chip img{border-radius:10px}
 #card .face .contactless{color:#888}
+
+/* Card alone on black, spins/rotates like before; actions + coin chips fit phone */
+section#card{overflow:visible}
+#card .flip-wrap{perspective:1200px;touch-action:none;margin:18px auto 10px}
+#card .flip-inner{transform-style:preserve-3d;will-change:transform}
+#card .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ca-actions{display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:16px auto 4px;padding:0 4px}
+.ca-actions a{flex:1 1 0;min-width:0}
+.ca-actions .circ{width:54px;height:54px;max-width:100%}
+#card #coinBtns,#card #amtBtns{display:flex;flex-wrap:nowrap;gap:8px;max-width:560px;margin:14px auto;overflow:visible}
+#card #coinBtns .btn,#card #amtBtns .btn{flex:1 1 0;min-width:0;width:auto;padding:11px 4px;font-size:15px;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+#card .face .qr-chip{width:clamp(58px,15vw,72px);font-size:9px;line-height:1.35}
