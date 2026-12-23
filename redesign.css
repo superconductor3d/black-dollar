@@ -3,13 +3,9 @@
 html{background:#000}
 body{background:#000!important;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body::before{display:none!important}
-header{background:rgba(0,0,0,.92)!important;border-bottom:1px solid var(--ca-line);backdrop-filter:blur(10px)}
-.brand{letter-spacing:0;font-size:18px}
-.brand img{border-radius:50%}
-nav a{color:#fff;font-weight:600}
 main{max-width:680px;padding:0 18px 30px}
 section{background:#000!important;border:0!important;border-radius:0;padding:28px 0 8px;margin:0;border-bottom:1px solid var(--ca-line)!important}
-section#card{border-bottom:0!important;padding-top:18px}
+section#card{border-bottom:0!important;padding-top:max(14px,env(safe-area-inset-top))}
 h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
 h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
 h3{font-size:20px;font-weight:700;margin:22px 0 8px}
@@ -19,7 +15,7 @@ a{color:#fff}
 /* Card stage: dark photo backdrop like reference, big rounded panel */
 #card .flip-wrap{width:min(560px,100%);margin:22px auto 6px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.8))}
 #card .face{border-radius:22px;border:1px solid #333}
-.ca-stage{background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#101012 55%,#000 100%);border-radius:26px;padding:26px 14px 18px;margin:16px -6px 0;position:relative;overflow:hidden}
+.ca-stage{background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#101012 55%,#000 100%);border-radius:26px;padding:26px 14px 18px;margin:0 -6px 0;position:relative;overflow:hidden}
 .ca-stage::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(40% 30% at 15% 10%,rgba(255,255,255,.14),transparent 70%),radial-gradient(35% 28% at 85% 5%,rgba(255,255,255,.10),transparent 70%),radial-gradient(45% 35% at 70% 90%,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
 .ca-eye{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.10);display:grid;place-items:center;color:#fff;z-index:2}
 .ca-eye svg{width:20px;height:20px}
