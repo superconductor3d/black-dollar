@@ -203,3 +203,85 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
   }
   draw();setInterval(draw,60000);
 })();
+
+// Black Diamond Trust Account MODEL: earnings -> premium -> cash value -> credit line.
+// Design model only. NOT a real trust, insurance policy, or credit line. No real money.
+(function(){
+  const $=id=>document.getElementById(id); if(!$('trust'))return;
+  const usd=n=>'$'+(+n).toFixed(2);
+  function profileKey(){try{const pr=JSON.parse(localStorage.getItem('blackDollarProfile')||'null');
+    return 'blackDollarTrust_'+(pr&&pr.email?pr.email.toLowerCase():'default');}catch(_){return 'blackDollarTrust_default';}}
+  let T={premiumPaid:0,cashValue:0,borrowed:0,allocatedUSD:0,history:[]};
+  try{T={...T,...JSON.parse(localStorage.getItem(profileKey())||'{}')}}catch(_){}
+  let availUSD=0;
+  function save(){localStorage.setItem(profileKey(),JSON.stringify(T));}
+  function bars(el,items){
+    const max=Math.max(...items.map(i=>Math.abs(i.v)),0.01),W=640,rowH=34,H=items.length*rowH+8;
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'+items.map((i,n)=>{
+      const y=n*rowH+4,w=Math.max(2,Math.abs(i.v)/max*(W-280));
+      return '<text x="0" y="'+(y+20)+'" fill="#fff" font-size="15" font-weight="700">'+i.label+'</text>'+
+      '<rect x="190" y="'+y+'" width="'+w+'" height="24" rx="6" fill="'+i.color+'"></rect>'+
+      '<text x="'+(198+w)+'" y="'+(y+18)+'" fill="#fff" font-size="14">'+usd(i.v)+'</text>';}).join('')+'</svg>';
+  }
+  function proj(){
+    const el=$('chartTrustProj'); if(!el)return;
+    if(T.cashValue<=0){el.innerHTML='<p class="note">Allocate a premium above and the 10-year illustrative projection appears here.</p>';return;}
+    const pts=[];for(let y=0;y<=10;y++)pts.push({y,v:T.cashValue*Math.pow(1.04,y)});
+    const max=pts[10].v,W=640,H=220,pad=30;
+    const xy=pts.map(p=>(pad+p.y/10*(W-2*pad))+','+(H-pad-(p.v/max)*(H-2*pad))).join(' ');
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'+
+      '<polyline points="'+xy+'" fill="none" stroke="#c9a227" stroke-width="3"/>'+
+      pts.map(p=>'<circle cx="'+(pad+p.y/10*(W-2*pad))+'" cy="'+(H-pad-(p.v/max)*(H-2*pad))+'" r="3" fill="#fff"/>').join('')+
+      '<text x="'+pad+'" y="'+(H-6)+'" fill="#fff" font-size="13">Today '+usd(pts[0].v)+'</text>'+
+      '<text x="'+(W-190)+'" y="20" fill="#fff" font-size="13">Year 10 '+usd(pts[10].v)+' (assumed)</text></svg>'+
+      '<p class="note">Illustrative only at an assumed 4%/year — not a quote, not guaranteed. Real cash value comes only from a licensed carrier contract.</p>';
+  }
+  function show(){
+    const credit=Math.max(0,T.cashValue*0.8-T.borrowed);
+    $('trustAvail').textContent=usd(availUSD)+' (paper/projected loaded earnings, model)';
+    $('trustPctLabel').textContent=$('trustPct').value+'%';
+    $('trustAmt').textContent=usd(availUSD*(+$('trustPct').value)/100);
+    $('trustPremiumPaid').textContent=usd(T.premiumPaid);
+    $('trustCashValue').textContent=usd(T.cashValue);
+    $('trustCredit').textContent=usd(credit);
+    $('trustBorrowed').textContent=usd(T.borrowed)+(T.borrowed>0?' (assumed 5%/yr interest = '+usd(T.borrowed*0.05)+'/yr, model)':'');
+    if(T.premiumPaid>0)bars($('chartTrust'),[
+      {label:'Premium paid',v:T.premiumPaid,color:'#3ddc84'},
+      {label:'Cash value',v:T.cashValue,color:'#c9a227'},
+      {label:'Credit available',v:credit,color:'#7ab8ff'},
+      {label:'Borrowed',v:T.borrowed,color:'#ff7a7a'}]);
+    proj();
+    $('trustHistory').textContent=T.history.length?('Model history: '+T.history.slice(-5).join(' · ')):'';
+  }
+  function refreshAvail(){
+    fetch('https://superconductor3d.github.io/arb-scanner/data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+      const prices={};(d.crypto||[]).forEach(c=>prices[c.coin]=(+c.buy_ask+ +c.sell_bid)/2);
+      let bals={};try{bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}')}catch(_){}
+      const loadedUSD=Object.keys(bals).reduce((a,c)=>a+(bals[c]||0)*(prices[c]||0),0);
+      availUSD=Math.max(0,loadedUSD-(T.allocatedUSD||0));
+      show();
+    }).catch(()=>show());
+  }
+  $('trustPct').addEventListener('input',show);
+  $('trustPremiumBtn').onclick=()=>{
+    const amt=availUSD*(+$('trustPct').value)/100;
+    if(amt<=0){$('trustMsg').textContent='No loaded earnings to allocate yet — load scanner earnings onto your card first. Paper/projected model only, not real insurance.';return;}
+    T.premiumPaid+=amt; T.cashValue+=amt*0.9; T.allocatedUSD=(T.allocatedUSD||0)+amt;
+    T.history.push('Premium '+usd(amt)+' allocated '+new Date().toLocaleDateString());
+    save(); refreshAvail();
+    $('trustMsg').textContent='Model: '+usd(amt)+' of paper earnings allocated as premium; cash value now '+usd(T.cashValue)+' (90% credited, illustrative). This is not a real policy, trust, or deposit — real version needs a licensed carrier and trustee.';
+  };
+  $('trustBorrowBtn').onclick=()=>{
+    const amt=+$('trustBorrowAmt').value||0, credit=Math.max(0,T.cashValue*0.8-T.borrowed);
+    if(amt<=0||amt>credit){$('trustMsg').textContent='Model credit available is '+usd(credit)+' (80% of cash value minus borrowed). Borrow that or less.';return;}
+    T.borrowed+=amt; T.history.push('Borrowed '+usd(amt)+' '+new Date().toLocaleDateString()); save(); show();
+    $('trustMsg').textContent='Model: borrowed '+usd(amt)+' against cash value. Not a real loan or credit line — real borrowing needs a licensed lender/carrier policy loan.';
+  };
+  $('trustRepayBtn').onclick=()=>{
+    const amt=Math.min(+$('trustBorrowAmt').value||0,T.borrowed);
+    if(amt<=0){$('trustMsg').textContent='Nothing borrowed in the model to repay.';return;}
+    T.borrowed-=amt; T.history.push('Repaid '+usd(amt)+' '+new Date().toLocaleDateString()); save(); show();
+    $('trustMsg').textContent='Model: repaid '+usd(amt)+'. Borrowed now '+usd(T.borrowed)+'.';
+  };
+  show(); refreshAvail(); setInterval(refreshAvail,60000);
+})();

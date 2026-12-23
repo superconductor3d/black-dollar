@@ -43,7 +43,7 @@
 <header>
 <a class="brand" href="#card"><img src="assets/logo.webp" alt="Black Dollar logo"><span>Black Dollar</span></a>
 <nav id="nav" style="display:flex;position:static;flex-direction:row;background:none;border:none;padding:0;flex-wrap:wrap">
-<a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#charts">Charts</a><a href="#scanner">Scanner</a><a href="#join">Join</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
+<a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#charts">Charts</a><a href="#trust">Trust Account</a><a href="#scanner">Scanner</a><a href="#join">Join</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
 </nav></header>
 <main>
 
@@ -89,6 +89,33 @@
 <p class="note" id="paperSummary"></p>
 <h3>Deal analysis — candidate edges (¢ per $1 pair)</h3><div id="chartDeals">Loading chart…</div>
 <p class="note">“Not proven” means wording/rules differ between sites — do not trade it. Only CHECK RULES with 2¢+ edge is worth checking.</p>
+</section>
+
+<section id="trust"><h2>Black Diamond Trust Account — Earnings as Premium, Cash Value as Credit</h2>
+<p class="note" style="border:2px solid #c9a227;padding:14px;border-radius:12px"><strong>Read this first, plain:</strong> this is a <strong>design model on this site — NOT a real trust account, NOT insurance, and NOT a credit line.</strong> Black Diamond Savings LLC and Superconductor 3D LLC are <strong>not a bank, insurer, trust company, or lender</strong>. No policy, deposit, coverage, loan, or guaranteed return exists here. Earnings are paper/projected; real earnings so far: $0. The real version requires a licensed insurance carrier, a licensed trustee, a lending partner, and legal review — that is the Black Diamond Legacy Benefit: <strong>potential, not a promise</strong>, carrier pending. Never enter a password, SSN, bank account, or card number here.</p>
+<p><strong>How the design works:</strong> scanner earnings load onto your card → you allocate part of them as your insurance <strong>premium</strong> → premium builds <strong>cash value</strong> over time → cash value is available as a <strong>credit line</strong> you can borrow against and repay, while the policy design keeps building.</p>
+<h3>Your trust account model</h3>
+<p>Loaded card earnings available to allocate: <strong id="trustAvail">checking…</strong></p>
+<label>Allocate to premium: <span id="trustPctLabel">50%</span> of available earnings</label>
+<input id="trustPct" type="range" min="0" max="100" value="50" style="width:100%">
+<p>Premium amount: <strong id="trustAmt">$0.00</strong></p>
+<div class="btns"><button class="btn big" id="trustPremiumBtn" type="button">Allocate Earnings as Premium (Model)</button></div>
+<div class="pay-grid" style="text-align:left">
+<p>Premium paid in (model):<br><strong id="trustPremiumPaid">$0.00</strong></p>
+<p>Cash value built (model):<br><strong id="trustCashValue">$0.00</strong></p>
+<p>Credit line available — up to 80% of cash value (model):<br><strong id="trustCredit">$0.00</strong></p>
+<p>Borrowed against cash value (model):<br><strong id="trustBorrowed">$0.00</strong></p>
+</div>
+<p class="note">Model assumptions, illustrative only: 90% of premium credited to cash value, cash value growth assumed 4%/year, credit line up to 80% of cash value, borrowed amount assumed 5%/year interest. Real policy values would come only from a licensed carrier's contract — nothing here is a quote or a guarantee.</p>
+<input id="trustBorrowAmt" type="number" min="0" step="0.01" placeholder="Borrow / repay amount ($)" aria-label="Borrow or repay amount">
+<div class="btns"><button class="btn" id="trustBorrowBtn" type="button">Borrow Against Cash Value (Model)</button><button class="btn" id="trustRepayBtn" type="button">Repay (Model)</button></div>
+<p class="note" id="trustMsg"></p>
+<h3>Trust charts — premium, cash value, credit line</h3>
+<div id="chartTrust">No premium allocated yet — allocate earnings above to see the model build.</div>
+<h3>Cash value projection — 10 years (illustrative 4%/year assumed)</h3>
+<div id="chartTrustProj"></div>
+<p class="note" id="trustHistory"></p>
+<p class="note">Structure of the real version: <a href="TRUST_ACCOUNT_STRUCTURE.md">Trust Account Structure</a> — licensed carrier, licensed trustee, premium from earnings, cash-value credit line, compliance steps. Potential, not a promise.</p>
 </section>
 
 <section id="scanner"><h2>Trading Scanner — Same Site</h2>
