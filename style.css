@@ -1,0 +1,249 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#0a1a33 url('assets/bg.webp') center/cover fixed}
+body::before{content:'';position:fixed;inset:0;background:rgba(5,18,40,.72);z-index:-1}
+a{color:#fff}
+#intro{position:fixed;inset:0;background:#071630;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:99;letter-spacing:6px;font-weight:800;animation:introOut .9s ease 1.1s forwards}
+#intro img{width:150px;border-radius:16px;animation:introIn 1s ease}
+@keyframes introIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(6,20,44,.92);border-bottom:1px solid rgba(255,255,255,.25)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:1px}
+.brand img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+#menuBtn{background:none;border:1px solid #fff;color:#fff;border-radius:10px;font-size:20px;padding:6px 12px}
+nav{display:none;position:absolute;top:64px;right:10px;flex-direction:column;background:#081c3d;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px}
+nav.open{display:flex}nav a{padding:12px 16px;text-decoration:none;font-weight:600}
+main{max-width:1100px;margin:auto;padding:16px}
+section{background:rgba(7,24,52,.82);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:22px;margin:22px 0}
+h1{font-size:clamp(30px,7vw,54px);margin:16px 0 8px}h2{font-size:clamp(24px,5vw,36px);margin-top:0}
+p,li{line-height:1.55;font-size:17px}
+.heroimg,.wide img{width:100%;border-radius:16px;display:block}
+.status{border-left:3px solid #b87333;padding-left:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{display:inline-block;padding:14px 22px;border:1.5px solid #fff;border-radius:999px;color:#fff;background:rgba(255,255,255,.06);text-decoration:none;font-weight:700;font-size:16px;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff;color:#081c3d;box-shadow:0 0 18px rgba(255,255,255,.45)}
+.btn.big{font-size:18px;padding:16px 28px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}nav{display:flex;position:static;flex-direction:row;background:none;border:none;padding:0;flex-wrap:wrap}nav a{padding:8px 10px}#menuBtn{display:none}}
+figure{margin:0}figure img{width:100%;border-radius:14px;display:block}
+figcaption{padding:10px 4px;line-height:1.45}
+.plate{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:18px}
+.plate strong{font-size:30px}.pending{opacity:.85;font-style:italic}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+.debit{position:relative;overflow:hidden;aspect-ratio:1.586;max-width:560px;margin:18px auto;background:radial-gradient(120% 160% at 80% 0%,#3a3f5c,#14141f 38%,#000 75%);border:1px solid #666;border-radius:18px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-7px) rotate(.4deg)}}
+.sheen{position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%{left:-60%}100%{left:130%}}
+.cardtop{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.cardname{font-size:21px;font-weight:800;letter-spacing:3px}.cardsub{font-size:10px;letter-spacing:4px;opacity:.75;margin-top:3px}
+.diamond{animation:spin 3.2s linear infinite}@keyframes spin{to{transform:rotateY(360deg)}}
+.chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#e6c877,#9a7b34);margin-top:8%}
+.cardnum{letter-spacing:3px;font-size:17px;margin-top:14px}
+.cardbottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:5%}
+.holderlabel{font-size:10px;letter-spacing:2px;opacity:.7}.cashtag{font-size:13px;opacity:.9;margin-top:5px}
+.qrbox{text-align:center;font-size:9px;letter-spacing:2px}
+.qrbox img{width:64px;height:64px;background:#fff;border-radius:8px;padding:4px;display:block;margin-bottom:4px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:16px;margin:6px 0 14px}
+label{display:block;font-weight:600}
+#custom{max-width:560px;display:block;margin:4px auto 14px}
+#pay{display:block;max-width:560px;margin:auto;text-align:center}
+.note{max-width:560px;margin:12px auto 0;font-size:14px;opacity:.9}
+footer{text-align:center;padding:34px 18px;background:rgba(6,20,44,.92)}
+footer img{width:90px;border-radius:12px}
+
+.debit-wrap{position:relative;max-width:720px;margin:18px auto;animation:float 5s ease-in-out infinite}
+.debit-img{width:100%;display:block;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.diamond-video{position:absolute;top:1%;right:2%;width:17%;aspect-ratio:1;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;mix-blend-mode:screen;filter:brightness(1.15) contrast(1.25);pointer-events:none}
+.qr-overlay{position:absolute;right:4.5%;bottom:5%;background:rgba(0,0,0,.55);border-radius:10px;padding:5px;color:#fff}
+.qr-overlay img{width:64px;height:64px}
+.pay-grid{display:grid;grid-template-columns:1fr;gap:10px;max-width:720px;margin:auto}
+@media(min-width:700px){.pay-grid{grid-template-columns:1fr 1fr}.pay-live{grid-column:span 2}}
+.pay-grid .btn{text-align:center}
+.pay-grid button:disabled{opacity:.55;cursor:not-allowed}
+.pay-grid button:disabled:hover{background:rgba(255,255,255,.06);color:#fff;box-shadow:none}
+
+/* Flat flip card fix */
+.flip-wrap{width:min(560px,100%);aspect-ratio:1.586;margin:18px auto;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:18px;border:1px solid #666;padding:5% 6%;box-sizing:border-box;color:#fff;display:flex;flex-direction:column;box-shadow:0 24px 50px rgba(0,0,0,.55);background:radial-gradient(90% 140% at 85% 0%,rgba(0,140,255,.45),transparent 55%),radial-gradient(80% 120% at 5% 100%,rgba(0,200,255,.35),transparent 55%),radial-gradient(50% 70% at 55% 60%,rgba(90,60,200,.25),transparent 65%),linear-gradient(135deg,#2b2b33,#0b0b10 50%,#1c1c26)}
+.face::before{content:"";position:absolute;inset:0;opacity:.45;background-image:radial-gradient(rgba(255,255,255,.5) .7px,transparent .8px),radial-gradient(rgba(140,200,255,.35) .6px,transparent .7px);background-size:7px 7px,11px 11px;pointer-events:none}
+.face.back{transform:rotateY(180deg)}
+.face>*{position:relative;z-index:1}
+.face .cardname{font-size:clamp(17px,4.5vw,23px)}
+.face .diamond-video{position:static;width:clamp(44px,11%,64px);height:auto;aspect-ratio:1;flex:none}
+.face .chip{margin-top:auto}
+.face .cardnum{font-size:clamp(13px,3.5vw,17px)}
+.face .cardbottom{margin-top:auto;align-items:flex-end}
+.face .qrbox{font-size:8px;letter-spacing:1.5px}
+.face .qrbox img{width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px);margin:0 auto 3px}
+
+.face{background:linear-gradient(100deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 55%,rgba(0,0,0,.45)),url('assets/card-smoke-bg.webp') center/cover no-repeat,#02040a;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(160,220,255,.16) 48%,transparent 62%);pointer-events:none}
+.face .holdername{font-weight:700;letter-spacing:1.5px}
+.face .contactless{position:absolute;right:6%;top:34%;font-size:22px;opacity:.9;transform:rotate(90deg)}
+
+/* Spinning card, QR in chip position */
+.flip-wrap{cursor:default}
+.flip-inner{transition:transform 1.1s cubic-bezier(.35,.1,.2,1);will-change:transform}
+@keyframes cardspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+.face .qr-chip{margin-top:4%;width:clamp(40px,11vw,46px);text-align:center;font-size:8px;letter-spacing:1.2px;line-height:1.3}
+.face .qr-chip img{width:100%;aspect-ratio:1;height:auto;background:#fff;border-radius:8px;padding:4px;box-sizing:border-box;display:block;margin-bottom:3px}
+.face .chip{display:none}
+
+/* Greek/classical card font */
+.face{font-family:'Cinzel',serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 18px rgba(160,210,255,.25)}
+.face .cardname{font-family:'Cinzel',serif;font-weight:900;letter-spacing:.22em}
+.face .cardsub{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.55em}
+.face .cardnum{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.3em}
+.face .holderlabel{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.35em}
+.face .holdername{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em}
+.face .cashtag{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.08em}
+.face .qr-chip{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em}
+/* Slower spin, QR up, smaller Greek card words */
+.flip-inner{transition:transform 1.9s cubic-bezier(.35,.1,.2,1)}
+.face .qr-chip{margin-top:1.5%;width:clamp(38px,10vw,44px)}
+.face .cardname{font-size:clamp(14px,3.6vw,18px)}
+.face .cardsub{font-size:8px}
+.face .cardnum{font-size:clamp(11px,2.8vw,14px);margin-top:8px}
+.face .holderlabel{font-size:8px}
+.face .holdername{font-size:clamp(11px,2.8vw,14px)}
+.face .cashtag{font-size:11px}
+.face .qr-chip{font-size:7px}
+/* Continuous slow spin; touch stops and flips, touch again resumes */
+.flip-wrap{cursor:pointer;transform-style:preserve-3d}
+.flip-wrap.spinning{animation:cardspin 9s linear infinite}
+.flip-wrap:not(.spinning){animation:none}
+.flip-inner{transition:transform 1.4s cubic-bezier(.35,.1,.2,1)}
+@media (prefers-reduced-motion:reduce){.flip-wrap.spinning{animation:none}.flip-inner{transition:none}}
+/* Smaller top-left name; generated spinning diamond video logo */
+.face .cardname{font-size:clamp(11px,2.8vw,14px);letter-spacing:.18em}
+.face .cardsub{font-size:7px;letter-spacing:.45em}
+.face .diamond-video{width:clamp(40px,10%,56px);mix-blend-mode:screen;background:transparent;border:0;box-shadow:none;object-fit:contain}
+/* Straightened card; smaller diamond; even smaller BLACK DOLLAR DEBIT */
+.flip-wrap{transform:rotate(0deg)}
+.face{transform:rotate(0deg)}
+.face.back{transform:rotateY(180deg) rotate(0deg)}
+.face .cardtop{align-items:flex-start}
+.face .cardname{font-size:clamp(9px,2.2vw,11px);letter-spacing:.16em;line-height:1.25}
+.face .cardsub{font-size:6px;letter-spacing:.4em;margin-top:2px}
+.face .diamond-video{width:clamp(30px,8%,40px)}
+
+/* Manual finger spin: drag rotates, tap stops/flips or resumes */
+.flip-wrap{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;animation:none!important}
+.flip-wrap:active{cursor:grabbing}
+.flip-wrap .flip-inner{transition:none!important;will-change:transform}
+.flip-wrap img,.flip-wrap video{pointer-events:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){.flip-wrap{animation:none!important}}
+
+/* Movable card: drag position, flick spin, tap flip, reset center */
+.flip-wrap{touch-action:none;transform:translate(var(--tx,0px),var(--ty,0px));will-change:transform}
+.flip-wrap.resetting{transition:transform .45s cubic-bezier(.35,.1,.2,1)}
+#card{overflow:visible}
+
+
+/* Stable Cash App-style card: centered, corner-drag 3D tilt, spring back */
+.flip-wrap{touch-action:none;transform:none!important;margin-left:auto;margin-right:auto;cursor:grab}
+.flip-wrap:active{cursor:grabbing}
+.flip-wrap .flip-inner{transition:none!important;transform-origin:center center}
+.face::after{background:radial-gradient(60% 80% at var(--mx,50%) var(--my,50%),rgba(170,225,255,.22),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(160,220,255,.10) 48%,transparent 62%)}
+#card{overflow:hidden}
+.intro-video{width:100%;aspect-ratio:16/9;border-radius:16px;display:block;background:#000;border:1px solid rgba(255,255,255,.35)}
+
+/* Donor profile: same card design, static personal card */
+.donor-face{position:relative;inset:auto;width:min(560px,100%);aspect-ratio:1.586;margin:22px auto}
+#donor .plate .btns{margin-bottom:0}
+#demoLedger{padding-left:20px}
+@media(max-width:560px){#donor .btn{width:100%;text-align:center}}
+
+/* Mobile: blueprint background more visible, text stays readable */
+@media(max-width:699px){
+body::before{background:rgba(5,18,40,.38)}
+section{background:rgba(7,24,52,.68)}
+}
+
+/* Spec tables (Rodin / battery) */
+.spec-wrap{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch}
+.spec-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.spec-table th,.spec-table td{border:1px solid rgba(255,255,255,.28);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+.spec-table th{background:rgba(255,255,255,.10);font-weight:700}
+.spec-table tr th:first-child{width:32%}
+@media(max-width:560px){.spec-table{font-size:15px}.spec-table th,.spec-table td{padding:8px}}
+
+/* Mobile layout: screen fit, scroll buttons, tap targets */
+html,body{max-width:100%;overflow-x:hidden}
+img,video{max-width:100%}
+section{scroll-margin-top:84px}
+@media(max-width:699px){
+body{background-attachment:scroll;background-size:cover}
+header{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.brand img{width:38px;height:38px}
+#menuBtn{min-width:48px;min-height:48px;font-size:22px;border-radius:12px}
+nav{top:calc(100% + 6px);left:10px;right:10px;max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px}
+nav a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:10px}
+nav a:active{background:rgba(255,255,255,.12)}
+main{padding:10px}
+section{padding:16px 14px;margin:14px 0;border-radius:16px}
+h1{font-size:clamp(26px,8vw,34px)}
+h2{font-size:clamp(21px,6vw,27px);line-height:1.25}
+h3{font-size:19px;line-height:1.3}
+p,li{font-size:16px;line-height:1.55}
+ul{padding-left:20px}
+.btns{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:4px 2px 10px;margin:12px -2px;scrollbar-width:none}
+.btns::-webkit-scrollbar{display:none}
+.btns .btn{flex:0 0 auto;scroll-snap-align:start;padding:12px 18px;font-size:15px;min-height:48px;display:inline-flex;align-items:center}
+.btn.big{width:100%;justify-content:center;text-align:center;font-size:17px;padding:15px 18px}
+#support .btns,#card .btns{flex-wrap:wrap;overflow:visible}
+#support .btns .btn,#card .btns .btn{flex:1 1 100%}
+.plate{padding:14px}
+.plate strong{font-size:24px}
+.grid{gap:12px}
+figcaption{font-size:15px}
+.spec-table{font-size:14px}
+.spec-table tr th:first-child{width:38%}
+.flip-wrap,.donor-face{width:100%}
+input,textarea,select{font-size:16px;min-height:48px}
+footer{padding:26px 14px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
+}
+
+/* Mobile menu: compact two-column grid, fits screen, scrolls to bottom */
+@media(max-width:699px){
+nav{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+nav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+nav a{min-height:44px;padding:8px 10px;font-size:14px;line-height:1.25}
+}
+
+/* Navigation: exact anchor landing + floating back-to-top */
+section{scroll-margin-top:72px}
+.reveal{transform:none}
+#topBtn{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;min-height:52px;padding:12px 20px;border-radius:999px;border:1.5px solid #fff;background:rgba(6,20,44,.94);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+#topBtn.show{opacity:1;pointer-events:auto}
+#topBtn:active{background:#fff;color:#081c3d}
+
+/* Back-to-top: always visible, big, bottom center */
+#topBtn{left:50%;right:auto;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));opacity:1;pointer-events:auto;min-height:56px;padding:14px 30px;font-size:17px;white-space:nowrap}
+footer{padding-bottom:96px}
+
+/* Header Home button beside menu */
+#homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1.5px solid #fff;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;margin-left:auto}
+#homeBtn:active{background:#fff;color:#081c3d}
+header{gap:8px}
+
+/* Back-to-top: subtle */
+#topBtn{left:auto;right:12px;transform:none;min-height:40px;padding:8px 14px;font-size:13px;font-weight:600;opacity:.45;background:rgba(6,20,44,.55);border-color:rgba(255,255,255,.5);box-shadow:none}
+#topBtn:active{opacity:1}
+footer{padding-bottom:70px}
+
+/* Back-to-top: transparent arrow */
+#topBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75);font-size:20px;opacity:.7;backdrop-filter:none}
+#topBtn{width:34px;height:34px;min-height:34px;font-size:16px;right:10px;bottom:max(10px,env(safe-area-inset-bottom))}
+
+/* Sticky header follows scroll; menu reachable anywhere */
+html{overflow-x:clip}
+body{overflow-x:visible}
+header{position:sticky;top:0;z-index:90}
+#homeBtn{display:none}
+#topBtn{opacity:.28;border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.55)}
+#topBtn:active{opacity:.9}
+#topBtn{width:26px;height:26px;min-height:26px;font-size:13px}
