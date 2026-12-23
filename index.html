@@ -2,25 +2,48 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Black Dollar Card | Black Diamond Savings LLC</title>
-<meta name="description" content="Black Dollar card — scan to pay, choose your amount, and open the connected trading site. Card holder: Black Diamond Savings LLC. By Superconductor 3D LLC.">
+<meta name="description" content="Black Dollar card — scan to pay, choose your amount, and trade with the built-in scanner and load earnings onto the card. Card holder: Black Diamond Savings LLC. By Superconductor 3D LLC.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Black Dollar">
 <meta property="og:title" content="Black Dollar Card — Black Diamond Savings LLC">
-<meta property="og:description" content="Scan to pay with the Black Dollar card, choose your amount, and open the connected trading site.">
+<meta property="og:description" content="Scan to pay with the Black Dollar card, choose your amount, and trade with the built-in scanner and load earnings onto the card.">
 <meta property="og:url" content="https://superconductor3d.github.io/black-dollar/">
 <meta property="og:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Black Dollar Card — Black Diamond Savings LLC">
-<meta name="twitter:description" content="Scan to pay with the Black Dollar card, choose your amount, and open the connected trading site.">
+<meta name="twitter:description" content="Scan to pay with the Black Dollar card, choose your amount, and trade with the built-in scanner and load earnings onto the card.">
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><style>
+#scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
+#scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
+#scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
+#scanner-wrap .good{color:#3ddc84}#scanner-wrap .bad{color:#ff7a7a}
+#scanner-wrap .sc-warn{border-color:#7a5a1e;background:#211a0d;color:#f3d9a4}
+#scanner-wrap .sc-step{display:flex;gap:12px;margin:14px 0}
+#scanner-wrap .sc-num{background:#14532d;color:#fff;font-weight:900;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+#scanner-wrap .sc-cand{border:1px solid #2b3c50;border-radius:14px;padding:14px;margin:12px 0;background:#0e141c}
+#scanner-wrap .sc-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px;background:#3a2c10;color:#f3d9a4}
+#scanner-wrap .sc-tag.ok{background:#14532d;color:#c9f7dc}
+#scanner-wrap .sc-price{font-size:21px;font-weight:800}
+#scanner-wrap input,#scanner-wrap button,#scanner-wrap select{font-size:18px;padding:13px;border-radius:12px;border:1px solid #33465c;background:#0b0f14;color:#fff;width:100%}
+#scanner-wrap button{background:#14532d;border:0;font-weight:800;cursor:pointer}
+#scanner-wrap .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#scanner-wrap label{font-size:14px;color:#a9b8c6;display:block;margin-bottom:5px}
+#scanner-wrap .sc-big{font-size:21px;font-weight:800;line-height:1.5}
+#scanner-wrap small{color:#8fa3b5}
+#scanner-wrap summary{font-weight:800;font-size:19px;cursor:pointer;padding:6px 0}
+#scanner-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+#scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
+#scanner-wrap p{color:#b7c6d4}
+@media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
+</style></head>
 <body>
 <header>
 <a class="brand" href="#card"><img src="assets/logo.webp" alt="Black Dollar logo"><span>Black Dollar</span></a>
 <nav id="nav" style="display:flex;position:static;flex-direction:row;background:none;border:none;padding:0;flex-wrap:wrap">
-<a href="#card">Card</a><a href="#trading">Trading</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
+<a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#scanner">Scanner</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
 </nav></header>
 <main>
 <section id="card"><h1>Black Dollar Card — Scan to Pay</h1>
@@ -53,18 +76,133 @@
 <p class="note" id="loadMsg">Paper/projected earnings from the scanner — not real money moved. Real earnings so far: $0 (Kalshi balance $10, no trades yet). Real loading needs a licensed provider and funded trading accounts.</p>
 </section>
 
-<section id="trading"><h2>Trading — Connected Site</h2>
-<p>The Black Dollar card connects to the trading site: live arbitrage scanning across prediction markets and crypto, checked every 15 minutes, with income and initial investment shown plainly. Only verified locked-edge deals count — everything else is marked not proven.</p>
-<div class="btns">
-<a class="btn big" href="https://superconductor3d.github.io/arb-scanner/">Open the Trading Site →</a>
+<section id="scanner"><h2>Trading Scanner — Same Site</h2>
+<p><b>Paper only. No real money.</b> It checks Kalshi vs Polymarket and crypto exchanges every 15 minutes for one thing: the same bet priced two different ways. Only verified locked-edge deals count — everything else is marked not proven. Real earnings so far: $0 (Kalshi balance $10, no trades yet). No return is guaranteed.</p>
+<div id="scanner-wrap">
+<section class="sc-card sc-hero"><h2>Income dashboard (paper)</h2>
+<label>Initial investment ($)</label><input id="capital" type="number" value="1000" min="1" style="max-width:260px;margin:auto">
+<div class="sc-verdict" id="income">—</div><p id="income-note"></p></section>
+<section id="now" class="sc-card sc-hero">
+<div class="sc-verdict" id="verdict">Checking latest prices…</div>
+<p id="status"></p>
+</section>
+
+<section class="sc-card"><h2>What it found</h2>
+<div class="sc-grid">
+<div><label>Search markets</label><input id="q" type="search" placeholder="Type a name…"></div>
+<div><label>Show</label><input id="onlyok" type="checkbox" style="width:auto;transform:scale(1.6);margin:12px"> <b>Only CHECK RULES</b></div>
+<div><label>Minimum edge: <span id="edgeval">0¢</span></label><input id="minedge" type="range" min="0" max="10" value="0"></div>
+<div><label>Sort by</label><select id="sort" style="font-size:18px;padding:13px;border-radius:12px;width:100%;background:#0b0f14;color:#fff"><option value="edge">Biggest edge</option><option value="match">Best wording match</option><option value="total">Cheapest total</option></select></div>
 </div>
-<p class="note">Trading involves risk and no return is guaranteed. Real-money trading features require a licensed provider.</p>
+<p><button id="refresh">↻ Refresh prices now</button></p>
+<p><small id="countdown"></small></p>
+<div id="rows">Loading…</div>
+<p><small>Only “CHECK RULES” with 2¢ or more edge is worth a look. “Not proven” means the wording differs — do not trade it.</small></p></section>
+
+<section class="sc-card"><h2>Kalshi multi-outcome deals</h2>
+<p>Some Kalshi events have many outcomes and exactly one wins. If buying YES on <b>every</b> outcome costs under $1 total, profit is locked — no second site needed.</p>
+<div id="events">Loading…</div></section>
+<section class="sc-card"><h2>Crypto — worldwide exchanges</h2>
+<p>Same coin on Coinbase, Kraken, Bitstamp, Gemini. Buy lowest ask, sell highest bid. Net subtracts a 2.0% fee buffer (real taker fees + transfer) — most gaps die there, which is the honest answer.</p>
+<div id="crypto">Loading…</div></section>
+<section id="tasks" class="sc-card"><h2>Tasks</h2>
+<ul style="text-align:left;line-height:1.9">
+<li><b>Deal watch — AUTOMATIC, currently PAUSED:</b> Jawanza paused all trading/signups 2026-12-22. When resumed it checks hourly and trades verified locked-edge deals by itself, no asking. Max 50% of balance per deal, profits compound, no new deposits.</li>
+<li><b>Kalshi:</b> account created and funded $10 (2026-12-22). No trades yet.</li>
+<li><b>Gemini / Bitstamp / Coinbase:</b> signups paused 2026-12-22 before identity steps — resume when Jawanza says so.</li>
+<li><b>Scanner:</b> rescans Kalshi + Polymarket + crypto every 15 minutes; paper trader enters CHECK RULES deals only.</li>
+</ul></section>
+<section id="how" class="sc-card"><h2>How it works — 3 steps</h2>
+<div class="sc-step"><div class="sc-num">1</div><p><b>Buy YES on one site.</b><br>Example: YES costs 45¢ on Kalshi.</p></div>
+<div class="sc-step"><div class="sc-num">2</div><p><b>Buy NO on the other site.</b><br>Example: NO costs 50¢ on Polymarket.</p></div>
+<div class="sc-step"><div class="sc-num">3</div><p><b>One side always pays $1.</b><br>You paid 95¢ total, you get $1 back. That 5¢ is locked profit — no guessing who wins.</p></div>
+<div class="sc-card sc-warn"><b>The catch:</b> both bets must be the <i>exact same question, same date, same rules</i>. Similar wording with different rules can lose on both sides.</div>
+</section>
+
+<section id="calc" class="sc-card"><h2>Calculator</h2>
+<p>Type the two prices. It tells you plain: profit or loss.</p>
+<div class="sc-grid">
+<div><label>YES price (cents)</label><input id="yes" type="number" value="45" min="1" max="99"></div>
+<div><label>NO price, other site (cents)</label><input id="no" type="number" value="50" min="1" max="99"></div>
+<div><label>How many contracts?</label><input id="n" type="number" value="100" min="1"></div>
+<div><label>&nbsp;</label><button id="calcbtn">Calculate</button></div>
+</div><p id="out" class="sc-big"></p><small>Includes Kalshi fee estimate. Check the live order screen for the exact fee.</small></section>
+
+<section id="log" class="sc-card"><h2>Paper log</h2>
+<p>Practice trades with fake money, saved on this phone only.</p>
+<button id="logbtn">Save calculator trade as paper trade</button>
+<div id="loglist"></div></section>
+
+<section class="sc-card"><details><summary>Kalshi-only prices (advanced)</summary>
+<p>YES + NO on Kalshi alone. Over $1.00 = no deal. That is normal.</p><div id="board">—</div></details></section>
+
+<p><small>Prices move fast — a gap here may be gone in seconds. Real gaps are rare and small, about 1%. Anyone promising 3.8% a day is selling a story. Not financial advice.</small></p>
+
+</div>
+<p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Diamond Savings LLC</strong> · <strong>Superconductor 3D LLC</strong></p>
-<p><a href="https://superconductor3d.github.io/arb-scanner/">Trading site</a> · <a href="https://superconductor3d.github.io/black-star/">Black Star</a> · <a href="mailto:superconductor3dllc@gmail.com">superconductor3dllc@gmail.com</a></p>
+<p><a href="#scanner">Scanner</a> · <a href="https://superconductor3d.github.io/black-star/">Black Star</a> · <a href="mailto:superconductor3dllc@gmail.com">superconductor3dllc@gmail.com</a></p>
 </footer>
 <script src="script.js"></script>
+<script>
+const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
+function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
+function calc(){const y=+$('yes').value/100,n=+$('no').value/100,c=+$('n').value;
+ const total=y+fee(y)+n,profit=c-total*c;
+ $('out').innerHTML=`You pay <b>${fmt(total*c)}</b> · You get back <b>${fmt(c)}</b><br><span class="${profit>0?'good':'bad'}">${profit>0?'Locked profit':'Loss'}: ${fmt(Math.abs(profit))}</span>`;
+ return{y,n,c,total,profit}}
+$('calcbtn').onclick=calc;calc();
+function renderLog(){const log=JSON.parse(localStorage.getItem('paperArb')||'[]');
+ $('loglist').innerHTML=log.length?log.map(t=>`<p>${t.when}<br>YES ${cent(t.y)} + NO ${cent(t.n)} × ${t.c} → <b class="${t.profit>0?'good':'bad'}">${fmt(t.profit)}</b></p>`).join(''):'<p>No paper trades yet.</p>';if(log.length)$('loglist').innerHTML+=`<p class="sc-big">Paper total: <span class="${log.reduce((a,t)=>a+t.profit,0)>0?'good':'bad'}">${fmt(log.reduce((a,t)=>a+t.profit,0))}</span> across ${log.length} trades</p>`}
+$('logbtn').onclick=()=>{const t=calc(),log=JSON.parse(localStorage.getItem('paperArb')||'[]');
+ log.unshift({...t,when:new Date().toLocaleString()});localStorage.setItem('paperArb',JSON.stringify(log));renderLog()};
+renderLog();
+let DATA=null;
+function renderRows(){if(!DATA)return;const q=$('q').value.toLowerCase(),min=+$('minedge').value/100,only=$('onlyok').checked;
+ $('edgeval').textContent=$('minedge').value+'¢';
+ let rows=DATA.rows.filter(r=>(!only||r.verdict==='CHECK RULES')&&r.edge>=min&&(!q||(r.kalshi_title+r.poly_title).toLowerCase().includes(q)));
+ const k=$('sort').value;rows.sort((a,b)=>k==='match'?b.match_score-a.match_score:k==='total'?a.total_cost-b.total_cost:b.edge-a.edge);
+ $('rows').innerHTML=rows.length?rows.map(r=>`<div class="sc-cand">
+  <span class="sc-tag ${r.verdict==='CHECK RULES'?'ok':''}">${r.verdict||'not proven'}</span>
+  <p><b>Kalshi:</b> ${r.kalshi_title}<br><b>Polymarket:</b> ${r.poly_title}</p>
+  <p class="sc-price">Buy: ${r.combo}<br>Pay ${fmt(r.total_cost)} → get $1.00<br>
+  <span class="${r.edge>0?'good':'bad'}">Edge ${cent(Math.max(r.edge,0))} per pair · ${(r.edge*100).toFixed(1)}% return</span></p>
+  <small>Kalshi YES ${cent(r.kalshi_yes)} / NO ${cent(r.kalshi_no)} · Polymarket YES ${cent(r.poly_yes)} / NO ${cent(r.poly_no)} · wording match ${r.match_score}<br>Closes: Kalshi ${r.kalshi_close?new Date(r.kalshi_close).toLocaleDateString():'?'} · Polymarket ${r.poly_close?new Date(r.poly_close).toLocaleDateString():'?'} · date gap ${r.date_gap_hours??'?'}h · volume K ${Math.round(r.kalshi_volume||0)} / P ${Math.round(r.poly_volume24h||0)}</small>
+  <p><button onclick="navigator.clipboard&&navigator.clipboard.writeText('PAPER PLAN: ${r.combo} | Pay ${fmt(r.total_cost)} get $1 | Kalshi: ${r.kalshi_title.replace(/'/g,'')} | Polymarket: ${r.poly_title.replace(/'/g,'')} | VERIFY RULES MATCH EXACTLY')">Copy paper trade plan</button></p></div>`).join('')
+  :'<p>No markets match those filters. Loosen the edge slider or clear search.</p>'}
+['q','onlyok','minedge','sort'].forEach(id=>$(id).addEventListener('input',renderRows));
+function load(){fetch('https://superconductor3d.github.io/arb-scanner/data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render(d)}).catch(()=>{$('verdict').textContent='Could not load prices'})}
+function render(d){
+ const ok=d.rows.filter(r=>r.verdict==='CHECK RULES');
+ $('verdict').innerHTML=ok.length?`<span class="good">${ok.length} deal${ok.length>1?'s':''} worth checking</span>`:'No proven deal right now';
+ $('status').innerHTML=`That is normal — real gaps are rare.<br>Last scan <b>${new Date(d.generated_at).toLocaleString()}</b><br>Checked ${d.kalshi_markets.toLocaleString()} Kalshi + ${d.poly_markets.toLocaleString()} Polymarket markets · ${d.matched} close matches`;
+ renderRows();
+ $('events').innerHTML=(d.event_arbs&&d.event_arbs.length)?d.event_arbs.map(r=>`<div class="sc-cand">
+  <span class="sc-tag ${r.verdict==='CHECK RULES'?'ok':''}">${r.verdict}</span>
+  <p><b>${r.outcomes} outcomes</b> · buy YES on all of them<br>${r.titles.join('<br>')}</p>
+  <p class="sc-price">Pay ${fmt(r.total_cost)} → get $1.00<br><span class="${r.edge>0?'good':'bad'}">Edge ${cent(Math.max(r.edge,0))} per set</span></p>
+  <small>Verify the event is mutually exclusive and complete before any trade.</small></div>`).join('')
+  :'<p>No multi-outcome deal under $1.02 right now. That is normal.</p>';
+ $('crypto').innerHTML=(d.crypto||[]).map(r=>`<div class="sc-cand"><span class="sc-tag ${r.verdict==='CHECK RULES'?'ok':''}">${r.verdict}</span>
+  <p class="sc-price">${r.coin}: buy ${r.buy_venue} $${r.buy_ask} → sell ${r.sell_venue} $${r.sell_bid}</p>
+  <p>Gross ${r.gross_pct}% · <b class="${r.net_pct>0?'good':'bad'}">Net after fees ${r.net_pct}%</b> · ${r.venues} exchanges checked</p></div>`).join('')||'<p>No crypto data.</p>';
+ function income(){const cap=+$('capital').value||0;
+  const deals=[...d.rows.filter(r=>r.verdict==='CHECK RULES').map(r=>r.edge/r.total_cost),
+               ...(d.event_arbs||[]).filter(r=>r.verdict==='CHECK RULES').map(r=>r.edge/r.total_cost),
+               ...(d.crypto||[]).filter(r=>r.verdict==='CHECK RULES').map(r=>r.net_pct/100)];
+  if(d.paper){$('income-note').innerHTML+=`<br>Auto paper trader: bankroll ${fmt(d.paper.bankroll)} · ${d.paper.open_positions} open positions · expected locked profit ${fmt(d.paper.expected_profit_open)}`}
+  if(!deals.length){$('income').textContent='$0.00 paper income';$('income-note').innerHTML=`Initial investment ${fmt(cap)} · <b>0 qualifying deals right now</b> across prediction markets + crypto, worldwide. Automated scan keeps looking every 15 minutes. $0 is the honest number — not a fake 3.8%.`;return}
+  const per=cap/deals.length,total=deals.reduce((a,e)=>a+per*e,0);
+  $('income').textContent=fmt(total)+' paper income';
+  $('income-note').innerHTML=`Initial investment ${fmt(cap)} split across ${deals.length} qualifying deals. Paper only — verify rules, fees, and that prices still exist before any real trade.`}
+ $('capital').oninput=income;income();
+ $('board').innerHTML=`<table><tr><th>Market</th><th>YES</th><th>NO</th><th>Total</th></tr>${d.kalshi_board.map(r=>`<tr><td>${r.title}</td><td>${cent(r.yes_ask)}</td><td>${cent(r.no_ask)}</td><td>${fmt(r.total)}</td></tr>`).join('')}</table>`;
+}
+$('refresh').onclick=load;load();setInterval(load,60000);
+let secs=60;setInterval(()=>{secs=secs<=1?60:secs-1;$('countdown').textContent='Auto-refresh in '+secs+'s · scanner rescans every 15 min'},1000);
+</script>
 </body></html>
