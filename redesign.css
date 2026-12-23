@@ -76,3 +76,17 @@ footer img{border-radius:50%;width:54px}
 footer p{color:var(--ca-gray);font-size:13px}
 #topBtn{background:rgba(28,28,30,.8);border-color:#333;color:#fff}
 @media(max-width:699px){main{padding:0 16px 24px}h1{font-size:30px}h2{font-size:26px}.ca-stage{margin-left:-4px;margin-right:-4px}}
+
+/* Card itself: Cash App-style dark panel, Black Dollar identity kept */
+#card .face{background:linear-gradient(145deg,#1e1e20,#0d0d0f 60%,#161618)!important;border:1px solid #2e2e30;border-radius:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;text-shadow:none!important;padding:6% 6.5%}
+#card .face::before{opacity:.12}
+#card .face .cardname{font-family:inherit!important;font-size:clamp(17px,4.6vw,22px);font-weight:800;letter-spacing:-.01em;text-transform:none}
+#card .face .cardsub{font-family:inherit!important;font-size:11px;font-weight:600;letter-spacing:.08em;color:#9a9a9a;text-transform:uppercase}
+#card .face .cardnum{font-family:inherit!important;font-size:clamp(16px,4.4vw,21px);font-weight:600;letter-spacing:.14em;margin-top:10px}
+#card .ca-cardmeta{display:flex;gap:26px;color:#9a9a9a;font-size:12.5px;font-weight:600;letter-spacing:.1em;margin-top:7px}
+#card .face .holderlabel{font-family:inherit!important;font-size:10px;letter-spacing:.1em;color:#9a9a9a;text-transform:uppercase}
+#card .face .holdername{font-family:inherit!important;font-size:clamp(14px,3.8vw,17px);font-weight:700;letter-spacing:0}
+#card .face .cashtag{font-family:inherit!important;color:#9a9a9a;font-size:13px;letter-spacing:0}
+#card .face .qr-chip{font-family:inherit!important;letter-spacing:.04em;color:#ccc}
+#card .face .qr-chip img{border-radius:10px}
+#card .face .contactless{color:#888}
