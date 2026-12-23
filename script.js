@@ -2,7 +2,7 @@
 function setAmt(a){
   a=Math.max(1,Math.round(+a||25));
   window.__amtUSD=a;document.querySelectorAll('.amt').forEach(e=>e.textContent='$'+a+(window.__coinEquiv?' · '+window.__coinEquiv(a):''));
-  const u='https://cash.app/$jawanzaycharles/'+a;
+  const u='https://cash.app/'+(window.__payTag||'$jawanzaycharles')+'/'+a;
   document.getElementById('pay').href=u;
   document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u));
 }
@@ -135,4 +135,71 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
     show();
     msg.textContent='Loaded '+fmtCoin(amt,coin)+' ('+usd(earningsUSD)+' paper/projected at 1 '+coin+' = '+usd(rate)+'). Card balance: '+fmtCoin(bals[coin],coin)+'. Not real money moved — real crypto loading needs your wallet address and a licensed provider. Crypto prices move.';
   };
+})();
+
+// Open site: anyone's own profile/card, device-local only. No passwords/SSN/banking ever.
+(function(){
+  let joinCoin=localStorage.getItem('blackDollarCoin')||'BTC';
+  const $=id=>document.getElementById(id);
+  function applyProfile(pr){
+    if(!pr)return;
+    document.querySelectorAll('.holderDisplay').forEach(e=>e.textContent=pr.name||'Black Diamond Savings LLC');
+    const tag=pr.cashtag?('$'+pr.cashtag.replace(/^\$/,'')):(pr.wallet?pr.wallet.slice(0,6)+'…'+pr.wallet.slice(-4):'$jawanzaycharles');
+    document.querySelectorAll('.tagDisplay').forEach(e=>e.textContent=tag);
+    if(pr.cashtag){window.__payTag='$'+pr.cashtag.replace(/^\$/,'');if(window.__amtUSD)setAmt(window.__amtUSD);}
+    if(pr.coin){localStorage.setItem('blackDollarCoin',pr.coin);
+      document.querySelectorAll('#coinBtns button').forEach(b=>{if(b.dataset.c===pr.coin)b.click();});}
+  }
+  document.querySelectorAll('#joinCoinBtns button').forEach(b=>b.onclick=()=>{
+    joinCoin=b.dataset.c;
+    document.querySelectorAll('#joinCoinBtns button').forEach(x=>x.style.outline=x===b?'3px solid #fff':'');});
+  const saved=localStorage.getItem('blackDollarProfile');
+  if(saved){try{const pr=JSON.parse(saved);$('jName').value=pr.name||'';$('jEmail').value=pr.email||'';
+    $('jTag').value=pr.cashtag||'';$('jWallet').value=pr.wallet||'';joinCoin=pr.coin||joinCoin;applyProfile(pr);
+    $('joinMsg').textContent='Welcome back, '+(pr.name||'')+' — your card is below, saved on this device only. Paper/projected earnings, not real money.';}catch(_){}}
+  $('joinBtn').onclick=()=>{
+    const name=$('jName').value.trim(),email=$('jEmail').value.trim(),
+          cashtag=$('jTag').value.trim(),wallet=$('jWallet').value.trim();
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      $('joinMsg').textContent='Add your name and a real email to create your card. Never enter a password, SSN, bank or card number.';return;}
+    const pr={name,email,cashtag,wallet,coin:joinCoin};
+    localStorage.setItem('blackDollarProfile',JSON.stringify(pr));
+    applyProfile(pr);
+    $('joinMsg').textContent='Your Black Dollar card is ready below, '+name+' — '+joinCoin+' balance, scanner underneath, load paper/projected earnings onto your card. Saved on this device only; no server account yet, no guaranteed income.';
+    document.getElementById('card').scrollIntoView({behavior:'smooth'});
+  };
+  $('clearProfile').onclick=()=>{
+    localStorage.removeItem('blackDollarProfile');window.__payTag='$jawanzaycharles';
+    document.querySelectorAll('.holderDisplay').forEach(e=>e.textContent='Black Diamond Savings LLC');
+    document.querySelectorAll('.tagDisplay').forEach(e=>e.textContent='$jawanzaycharles');
+    if(window.__amtUSD)setAmt(window.__amtUSD);
+    $('joinMsg').textContent='Your info was removed from this device.';};
+})();
+
+// Charts & analysis from live scanner data (SVG bars, no libraries)
+(function(){
+  function bars(el,items,unit){
+    if(!items.length){el.innerHTML='<p>No data right now.</p>';return;}
+    const max=Math.max(...items.map(i=>Math.abs(i.v)),0.0001),W=640,rowH=34,H=items.length*rowH+8;
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'+items.map((i,n)=>{
+      const y=n*rowH+4,w=Math.max(2,Math.abs(i.v)/max*(W-250)),pos=i.v>=0;
+      return '<text x="0" y="'+(y+20)+'" fill="#fff" font-size="15" font-weight="700">'+i.label+'</text>'+
+      '<rect x="150" y="'+y+'" width="'+w+'" height="24" rx="6" fill="'+(pos?'#3ddc84':'#ff7a7a')+'"></rect>'+
+      '<text x="'+(158+w)+'" y="'+(y+18)+'" fill="#fff" font-size="14">'+i.v.toFixed(2)+unit+(i.note?' · '+i.note:'')+'</text>';}).join('')+'</svg>';
+  }
+  function draw(){
+    fetch('https://superconductor3d.github.io/arb-scanner/data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+      bars(document.getElementById('chartCrypto'),
+        (d.crypto||[]).map(c=>({label:c.coin,v:+c.net_pct,note:c.verdict})),'%');
+      const pos=(d.paper&&d.paper.positions)||[];
+      bars(document.getElementById('chartPaper'),
+        pos.map(x=>({label:x.label.split('|')[0].trim().slice(0,18),v:+x.expected_profit})),'$');
+      document.getElementById('paperSummary').textContent=d.paper?
+        ('Paper bankroll $'+d.paper.bankroll.toFixed(2)+' · '+d.paper.open_positions+' open paper positions · expected locked profit $'+d.paper.expected_profit_open.toFixed(2)+' (paper/projected). Real earnings: $0.'):'';
+      const deals=[...(d.rows||[]).map(r=>({label:(r.kalshi_title||'').slice(0,18),v:r.edge*100,note:r.verdict||'not proven'})),
+                   ...(d.event_arbs||[]).map(r=>({label:r.outcomes+' outcomes',v:r.edge*100,note:r.verdict}))];
+      bars(document.getElementById('chartDeals'),deals,'¢');
+    }).catch(()=>{document.getElementById('chartCrypto').textContent='Charts unavailable right now.';});
+  }
+  draw();setInterval(draw,60000);
 })();

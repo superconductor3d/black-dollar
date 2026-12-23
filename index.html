@@ -43,9 +43,10 @@
 <header>
 <a class="brand" href="#card"><img src="assets/logo.webp" alt="Black Dollar logo"><span>Black Dollar</span></a>
 <nav id="nav" style="display:flex;position:static;flex-direction:row;background:none;border:none;padding:0;flex-wrap:wrap">
-<a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#scanner">Scanner</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
+<a href="#card">Card</a><a href="#load">Load Earnings</a><a href="#charts">Charts</a><a href="#scanner">Scanner</a><a href="#join">Join</a><a href="#calc">Calculator</a><a href="https://superconductor3d.github.io/black-star/">Black Star</a>
 </nav></header>
 <main>
+
 <section id="card"><h1>Black Dollar Card — All Cryptocurrency</h1>
 <p><strong>All-crypto card:</strong> pick your coin — balance, scanner earnings, and load amounts are in that coin, converted at the live scanner price. USD shown small for reference. Crypto prices move.</p>
 <div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
@@ -55,11 +56,11 @@
 <div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div><div class="face back">
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div><div class="face back">
 <div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername">Black Diamond Savings LLC</div><div class="cashtag">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
 </div></div><div class="btns" id="amtBtns">
 <button class="btn" data-a="5">$5</button><button class="btn" data-a="10">$10</button>
 <button class="btn" data-a="25">$25</button><button class="btn" data-a="50">$50</button>
@@ -78,6 +79,16 @@
 <p class="note" id="earnCoin"></p>
 <div class="btns"><button class="btn big" id="loadBtn" type="button">Load Earnings Onto Card</button></div>
 <p class="note" id="loadMsg">Paper/projected earnings from the scanner — not real money moved. Real earnings so far: $0 (Kalshi balance $10, no trades yet). Real loading needs a licensed provider and funded trading accounts.</p>
+</section>
+
+<section id="charts"><h2>Charts &amp; Analysis</h2>
+<p>Live from the scanner feed, updated every 15 minutes. Paper/projected only — not real money, no guaranteed income.</p>
+<h3>Crypto edge by coin — net after fees (%)</h3><div id="chartCrypto">Loading chart…</div>
+<p class="note">Most gaps die after real taker fees + transfer — that is the honest answer. Only net-positive with CHECK RULES counts.</p>
+<h3>Paper trader — expected profit by open position ($)</h3><div id="chartPaper">Loading chart…</div>
+<p class="note" id="paperSummary"></p>
+<h3>Deal analysis — candidate edges (¢ per $1 pair)</h3><div id="chartDeals">Loading chart…</div>
+<p class="note">“Not proven” means wording/rules differ between sites — do not trade it. Only CHECK RULES with 2¢+ edge is worth checking.</p>
 </section>
 
 <section id="scanner"><h2>Trading Scanner — Same Site</h2>
@@ -144,6 +155,21 @@
 
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
+</section>
+<section id="join"><h2>Join — Get Your Own Black Dollar Card</h2>
+<p><strong>Open to anyone.</strong> Add your information and your own all-crypto Black Dollar card generates below, with the live scanner and earnings loading onto your card.</p>
+<p class="note"><strong>Honest, plain:</strong> the scanner is paper trading. Earnings shown are paper/projected — not real money, no guaranteed income, and nobody is promised earnings. Real trading and payouts require your own funded accounts and a licensed provider, and trading can lose money. Your profile is saved only on this device (no server account yet).</p>
+<p class="note"><strong>Never enter</strong> a password, SSN, bank account, or card number here — this site will never ask for them.</p>
+<div class="pay-grid">
+<input id="jName" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name">
+<input id="jEmail" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+<input id="jTag" type="text" placeholder="Cash App $cashtag (optional)" aria-label="Cash App cashtag">
+<input id="jWallet" type="text" placeholder="Crypto wallet address (optional)" aria-label="Crypto wallet address">
+</div>
+<p>Your coin:</p>
+<div class="btns" id="joinCoinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
+<div class="btns"><button class="btn big" id="joinBtn" type="button">Create My Card</button><button class="btn" id="clearProfile" type="button">Remove My Info From This Device</button></div>
+<p class="note" id="joinMsg"></p>
 </section>
 </main>
 <footer>
