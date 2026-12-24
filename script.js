@@ -752,13 +752,13 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       body:JSON.stringify({action:'transfer',from:from,to:to,amount:amount})});}catch(_){}
   }
   const add=document.getElementById('addMoneyBtn'),cash=document.getElementById('cashOutBtn');
-  if(add)add.addEventListener('click',function(){
+  if(add)add.addEventListener('click',function(ev){ev.preventDefault();
     const amt=parseFloat(prompt('How much are you adding? ($)')||'0');
     if(amt>0){
       const fee=amt*0.05;
       alert('Transfer fees: 5% ($'+fee.toFixed(2)+') buys Black Dollar Coin. $'+(amt-fee).toFixed(2)+' trades automatic.');
       write('KALSHI-BACKING',user(),amt);
-      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee);
+      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');},1500);
     }
   });
   if(cash)cash.addEventListener('click',function(){
