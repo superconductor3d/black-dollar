@@ -683,7 +683,10 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const combined=(kalshi||0)+(poly||0);
       $('bigBalance').textContent='$'+combined.toFixed(2);
       $('balanceNote').textContent='Combined balance, real money.';
-      $('combinedNote').textContent='Kalshi $'+(kalshi||0).toFixed(2)+' + Polymarket $'+(poly||0).toFixed(2);
+      let invested=+localStorage.getItem('blackDollarInvested')||0;
+      if(!invested&&combined>0){invested=combined;localStorage.setItem('blackDollarInvested',invested);}
+      const earn=combined-invested;
+      $('combinedNote').textContent='You put in $'+invested.toFixed(2)+' · Earnings '+(earn>=0?'+':'−')+'$'+Math.abs(earn).toFixed(2)+' · Kalshi $'+(kalshi||0).toFixed(2)+' + Polymarket $'+(poly||0).toFixed(2);
       return;
     }
     const bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}');
