@@ -110,8 +110,8 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 <div id="combinedNote" style="color:#9a9a9a;margin-top:6px"></div>
 <div id="coinNote" style="margin-top:10px;font-weight:700"></div>
 <div style="display:flex;gap:8px;margin-top:10px">
-<button id="convertCoin" class="btn" style="flex:1">Convert to Black Dollar Coin</button>
-<button id="convertBack" class="btn" style="flex:1">Convert Back to Dollars</button>
+<button id="convertCoin" style="flex:1;background:#262626;color:#fff;border:0;border-radius:999px;padding:14px 10px;font-weight:700">Convert to Black Dollar Coin</button>
+<button id="convertBack" style="flex:1;background:#262626;color:#fff;border:0;border-radius:999px;padding:14px 10px;font-weight:700">Convert Back to Dollars</button>
 </div>
 <div style="display:flex;gap:8px;text-align:center;margin-top:18px">
 <a href="#money" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:30px">+</span><span style="color:#9a9a9a">Add</span></a>
@@ -293,13 +293,13 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v46 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v47 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=46"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=47"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}

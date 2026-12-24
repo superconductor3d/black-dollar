@@ -689,6 +689,18 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       $('combinedNote').textContent='You put in $'+invested.toFixed(2)+' · Earnings '+(earn>=0?'+':'−')+'$'+Math.abs(earn).toFixed(2)+' · Kalshi $'+(kalshi||0).toFixed(2)+' + Polymarket $'+(poly||0).toFixed(2);
       return;
     }
+    // Fall back to Black Dollar Coin balance on the chain for this user
+    try{
+      const user=localStorage.getItem('blackDollarSession')||'guest';
+      const r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-chain',
+        {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'balance',address:user})});
+      const b=await r.json();
+      if(b.balance>0){
+        $('bigBalance').textContent='$'+Number(b.balance).toFixed(2);
+        $('balanceNote').textContent='◆ '+Number(b.balance).toFixed(2)+' Black Dollar Coin';
+        return;
+      }
+    }catch(_){}
     const bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}');
     let card=0;for(const k in bals)card+=+bals[k]||0;
     $('bigBalance').textContent='$'+card.toFixed(2);
