@@ -5,8 +5,10 @@ function payUrl(a){
   if(!h) return location.href.split('#')[0];
   if(p.method==='paypal') return 'https://paypal.me/'+encodeURIComponent(h)+'/'+a;
   if(p.method==='venmo') return 'https://venmo.com/u/'+encodeURIComponent(h)+'?txn=pay&amount='+a;
-  if(p.method==='crypto') return p.handle.trim();
-  if(p.method==='link') return p.handle.trim();
+  if(/^https?:\/\//i.test(p.handle.trim())) return p.handle.trim();
+  if(p.method==='revolut') return 'https://revolut.me/'+encodeURIComponent(h);
+  if(p.method==='wise') return 'https://wise.com/pay/me/'+encodeURIComponent(h);
+  if(['crypto','lightning','zelle','applepay','googlepay','bank','chime','card','stripe','square','link','custom'].includes(p.method)) return p.handle.trim();
   return 'https://cash.app/$'+encodeURIComponent(h)+'/'+a;
 }
 function setAmt(a){
@@ -15,7 +17,7 @@ function setAmt(a){
   const u=payUrl(a);
   const payBtn=document.getElementById('pay');
   const p=window.__payInfo||{};
-  if(p.handle){payBtn.href=u;payBtn.textContent=({cashapp:'Cash App',paypal:'PayPal',venmo:'Venmo',crypto:'Crypto Wallet',link:'Pay'})[p.method||'cashapp']+' — Pay $'+a;}
+  if(p.handle){payBtn.href=u;payBtn.textContent=({cashapp:'Cash App',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',applepay:'Apple Pay',googlepay:'Google Pay',card:'Card',bank:'Bank Transfer',chime:'Chime',wise:'Wise',revolut:'Revolut',stripe:'Stripe',square:'Square',crypto:'Crypto Wallet',lightning:'Lightning',link:'Pay',custom:(p.custom||'Pay')})[p.method||'cashapp']+' — Pay $'+a;}
   document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u));
 }
 // User adds their own payment method; nothing of the owner's is used.
@@ -23,7 +25,7 @@ function setAmt(a){
   const $=id=>document.getElementById(id);
   if(!$('payMethod')) return;
   let p={}; try{p=JSON.parse(localStorage.getItem('blackDollarPay')||'{}');}catch(_){}
-  const labels={cashapp:['Your $Cashtag','$yourcashtag'],paypal:['Your PayPal.me name','yourname'],venmo:['Your Venmo username','@yourname'],crypto:['Your wallet address','Paste wallet address'],link:['Your payment link','https://...']};
+  const labels={cashapp:['Your $Cashtag','$yourcashtag'],paypal:['Your PayPal.me name or email','yourname'],venmo:['Your Venmo username','@yourname'],zelle:['Your Zelle email or phone','email or phone'],applepay:['Your Apple Pay phone or email','phone or email'],googlepay:['Your Google Pay phone or email','phone or email'],card:['Your card payment link','https://...'],bank:['Your bank transfer details','Account reference / instructions'],chime:['Your $ChimeSign','$yourchimesign'],wise:['Your Wise tag or link','yourtag'],revolut:['Your Revolut username','yourname'],stripe:['Your Stripe payment link','https://buy.stripe.com/...'],square:['Your Square payment link','https://square.link/...'],crypto:['Your wallet address','Paste wallet address'],lightning:['Your Lightning address','you@wallet.com'],link:['Your payment link','https://...'],custom:['Your handle, address, or link','Enter yours']};
   function apply(){
     window.__payInfo=p;
     document.querySelectorAll('.holderDisplay').forEach(e=>e.textContent=p.name||'Your Name');
@@ -31,14 +33,15 @@ function setAmt(a){
     document.querySelectorAll('.tagDisplay').forEach(e=>e.textContent=h?((p.method==='cashapp'?'$':p.method==='venmo'?'@':'')+h.replace(/^[@$]+/,'')):'@yourhandle');
     setAmt(window.__amtUSD||25);
   }
-  function syncLabel(){const l=labels[$('payMethod').value];$('payHandleLabel').textContent=l[0];$('payHandle').placeholder=l[1];}
+  function syncLabel(){const l=labels[$('payMethod').value]||labels.custom;$('payHandleLabel').textContent=l[0];$('payHandle').placeholder=l[1];$('payCustomWrap').style.display=$('payMethod').value==='custom'?'block':'none';}
   if(p.name)$('payName').value=p.name;
   if(p.method)$('payMethod').value=p.method;
   if(p.handle)$('payHandle').value=p.handle;
+  if(p.custom)$('payCustom').value=p.custom;
   syncLabel(); apply();
   $('payMethod').addEventListener('change',syncLabel);
   $('savePay').onclick=()=>{
-    p={name:$('payName').value.trim(),method:$('payMethod').value,handle:$('payHandle').value.trim()};
+    p={name:$('payName').value.trim(),method:$('payMethod').value,custom:$('payCustom').value.trim(),handle:$('payHandle').value.trim()};
     if(!p.handle){$('payMsg').textContent='Enter your payment handle, address, or link first.';return;}
     try{localStorage.setItem('blackDollarPay',JSON.stringify(p));}catch(_){}
     apply();

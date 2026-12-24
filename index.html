@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16"><style>
+<link rel="stylesheet" href="style.css?v=17"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=16"><style>
+</style><link rel="stylesheet" href="redesign.css?v=17"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -92,7 +92,8 @@ input,button{box-sizing:border-box}
 <h3 style="color:#fff;margin:0 0 10px">Your Payment Method</h3>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Your name<input id="payName" type="text" autocomplete="name" placeholder="Your name" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:5px"></label>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Payment type<select id="payMethod" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:5px">
-<option value="cashapp">Cash App</option><option value="paypal">PayPal</option><option value="venmo">Venmo</option><option value="crypto">Crypto wallet address</option><option value="link">Payment link</option></select></label>
+<option value="cashapp">Cash App</option><option value="paypal">PayPal</option><option value="venmo">Venmo</option><option value="zelle">Zelle</option><option value="applepay">Apple Pay</option><option value="googlepay">Google Pay</option><option value="card">Debit / Credit Card link</option><option value="bank">Bank transfer</option><option value="chime">Chime</option><option value="wise">Wise</option><option value="revolut">Revolut</option><option value="stripe">Stripe payment link</option><option value="square">Square payment link</option><option value="crypto">Crypto wallet address</option><option value="lightning">Bitcoin Lightning</option><option value="link">Any payment link</option><option value="custom">Other — type your own</option></select></label>
+<label id="payCustomWrap" style="display:none;color:#9a9a9a;margin:8px 0">Payment type name<input id="payCustom" type="text" placeholder="Type of payment" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:5px"></label>
 <label style="display:block;color:#9a9a9a;margin:8px 0"><span id="payHandleLabel">Your $Cashtag</span><input id="payHandle" type="text" placeholder="$yourcashtag" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:5px"></label>
 <button class="btn big" id="savePay" type="button" style="width:100%">Save My Payment Method</button>
 <p class="note" id="payMsg" role="status">Your information stays on your device. The card, QR, and pay button use only what you enter.</p>
@@ -167,13 +168,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v16 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v17 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
