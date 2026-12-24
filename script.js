@@ -847,3 +847,19 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
 })();
 
 (function(){var b=document.getElementById('virtBtn');if(b)b.onclick=function(){document.getElementById('virtMsg').textContent='Coming after Stripe Issuing approval for Black Diamond Savings LLC.';};})();
+
+// Referral tree: share link, 3 levels, % of transfer fee only
+(function(){
+  const params=new URLSearchParams(location.search);
+  const ref=params.get('ref');
+  if(ref&&!localStorage.getItem('blackDollarReferrer'))localStorage.setItem('blackDollarReferrer',ref);
+  const user=()=>localStorage.getItem('blackDollarSession')||'guest';
+  const b=document.getElementById('shareBtn');
+  if(b)b.onclick=async()=>{
+    const link=location.origin+location.pathname+'?ref='+encodeURIComponent(user());
+    try{await navigator.clipboard.writeText(link);}catch(_){}
+    document.getElementById('shareMsg').textContent='Your link: '+link;
+  };
+  // Fee split model: 5% fee -> L1 40% of fee, L2 20%, L3 10%, rest platform
+  window.__referralSplit=function(fee){return {level1:fee*0.40,level2:fee*0.20,level3:fee*0.10,platform:fee*0.30};};
+})();
