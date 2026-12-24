@@ -103,7 +103,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
 <div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Your Name</div><div class="cashtag tagDisplay">@yourhandle</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
-</div></div><section id="balance" style="background:#141414;border-radius:28px;padding:22px;margin:16px 0">
+</div></div><section id="stripeWallet" style="background:#141414;border-radius:28px;padding:18px 22px;margin:10px 0"><div style="font-weight:800;font-size:18px">Your Card Wallet</div><p style="color:#9a9a9a;margin:6px 0" id="virtMsg">The card above is your wallet. Save your card here — number stays hidden, last 4 only.</p><div id="stripeCard" style="background:#1c1c1e;border-radius:14px;padding:16px;margin:10px 0"></div><button class="btn big" id="virtBtn" style="width:100%">Save Card to My Wallet</button></section><section id="balance" style="background:#141414;border-radius:28px;padding:22px;margin:16px 0">
 <div style="color:#9a9a9a;letter-spacing:2px;font-size:13px">BALANCE</div>
 <div id="bigBalance" style="font-size:56px;font-weight:800;line-height:1.1">$0.00</div>
 <div id="balanceNote" class="note">Connect Kalshi to see your real balance here.</div>
@@ -292,7 +292,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v76 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Virtual Card</summary><section style="background:#141414;border-radius:28px;padding:22px"><h2>Your Virtual Card</h2><p style="color:#9a9a9a">Load from your balance. Card number stays hidden — last 4 only.</p><p style="font-size:22px;letter-spacing:2px" id="virtNum">•••• •••• •••• ••••</p><div id="stripeCard" style="background:#1c1c1e;border-radius:14px;padding:16px;margin:12px 0"></div><button class="btn big" id="virtBtn">Save Card to My Wallet</button><p id="virtMsg" style="color:#9a9a9a">Your card is your wallet. Number stays hidden — last 4 only, saved by Stripe.</p></section></details><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
+<p class="build-stamp">Black Dollar build v77 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
 <section style="background:#141414;border-radius:28px;padding:22px"><h2>Share Black Dollar</h2>
 <p style="color:#9a9a9a">Friend adds money, you earn a cut of the transfer fee. Their friends too — infinite levels, each smaller. Paid from fees only, never deposits — in Black Dollar Coin too. BDC price can fall. No earnings promised.</p>
 <button class="btn big" id="shareBtn">Copy My Share Link</button>
@@ -302,7 +302,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=76"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=77"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
