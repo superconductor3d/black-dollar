@@ -668,5 +668,9 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     let card=0;for(const k in bals)card+=+bals[k]||0;
     $('bigBalance').textContent='$'+card.toFixed(2);
   }
-  showAvatar();showBalance();setInterval(()=>{showAvatar();showBalance();},15000);
+  showAvatar();showBalance();
+  const u=localStorage.getItem('blackDollarSession');
+  if(u&&$('signInBtn'))$('signInBtn').textContent='@'+u;setInterval(()=>{showAvatar();showBalance();
+  const u=localStorage.getItem('blackDollarSession');
+  if(u&&$('signInBtn'))$('signInBtn').textContent='@'+u;},15000);
 })();
