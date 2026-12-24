@@ -173,6 +173,14 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <label style="display:flex;gap:10px;align-items:center;margin:12px 0;font-size:16px"><input id="realMode" type="checkbox" disabled style="width:22px;height:22px"> Trade with real money in my Kalshi account</label>
 <p class="note">Real mode rules: only verified locked-edge deals (both checks pass, 2¢+ after fees), max 25% of your balance per trade, stop anytime. You can lose money. Nothing is guaranteed.</p>
 </section>
+<section id="connect-poly">
+<h2>Connect Your Polymarket</h2>
+<p class="note">For everyone: connect your own Polymarket account the same way — your money stays in your account, never with this site. Paste your Polymarket wallet address (starts with 0x). It is stored only on your device.</p>
+<p class="note">Where to find it: Polymarket app/site → your profile → wallet address. Note: Polymarket restricts some countries, including US trading — if Polymarket blocks your region, use Kalshi above.</p>
+<label style="display:block;color:#9a9a9a;margin:8px 0">Polymarket Wallet Address<input id="polyAddr" type="text" autocomplete="off" placeholder="0x…" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:15px;margin-top:5px"></label>
+<div class="btns"><button class="btn big" id="polyConnect" type="button">Connect My Polymarket</button><button class="btn big" id="polyDisconnect" type="button" style="display:none">Disconnect</button></div>
+<p class="note" id="polyStatus" role="status">Not connected.</p>
+</section>
 <details style="margin:10px 0"><summary style="font-size:18px;font-weight:600;padding:14px 4px;cursor:pointer">See the charts</summary><section id="charts"><h2>See The Numbers</h2>
 <p>Live from the scanner feed, updated every 15 minutes. Paper/projected only — not real money, no guaranteed income.</p>
 <h3>Crypto edge by coin — net after fees (%)</h3><div id="chartCrypto">Loading chart…</div>
@@ -223,7 +231,7 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 </div><p id="out" class="sc-big"></p><small>Includes Kalshi fee estimate. Check the live order screen for the exact fee.</small></section>
 
 <section id="log" class="sc-card"><h2>Trade History</h2>
-<p>Practice trades with fake money, saved on this phone only.</p>
+<p>Real trades only, in your own account.</p>
 <button id="logbtn">Save calculator trade as paper trade</button>
 <div id="loglist"></div></section>
 
@@ -236,13 +244,13 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v32 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v33 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=32"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=33"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}

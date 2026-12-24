@@ -578,3 +578,37 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     .catch(()=>show('Saved Kalshi key found, but balance check failed — reconnect if real mode will not start.'));}
   else show();
 })();
+
+// Connect your own Polymarket: wallet address on device, balance from public API.
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('polyConnect'))return;
+  const KEY='blackDollarPolymarket';
+  let addr=localStorage.getItem(KEY)||'';
+  async function balance(a){
+    const r=await fetch('https://data-api.polymarket.com/value?user='+encodeURIComponent(a));
+    const d=await r.json();
+    const v=Array.isArray(d)?(d[0]&&d[0].value):d.value;
+    return +v||0;
+  }
+  window.__polymarket={get connected(){return !!addr;},get address(){return addr;},balance:()=>balance(addr)};
+  function show(msg){
+    $('polyDisconnect').style.display=addr?'':'none';
+    $('polyConnect').style.display=addr?'none':'';
+    if(msg)$('polyStatus').textContent=msg;
+  }
+  $('polyConnect').onclick=async()=>{
+    const a=$('polyAddr').value.trim();
+    if(!/^0x[0-9a-fA-F]{40}$/.test(a)){$('polyStatus').textContent='Paste your full Polymarket wallet address (0x…) first.';return;}
+    $('polyStatus').textContent='Connecting to your Polymarket account…';
+    try{
+      const v=await balance(a);
+      addr=a;localStorage.setItem(KEY,a);
+      show('Connected. Your Polymarket portfolio value: $'+v.toFixed(2)+'.');
+    }catch(e){show('Could not connect — check the wallet address and try again.');}
+  };
+  $('polyDisconnect').onclick=()=>{addr='';localStorage.removeItem(KEY);show('Disconnected. Address removed from this device.');};
+  if(addr){balance(addr).then(v=>show('Connected. Your Polymarket portfolio value: $'+v.toFixed(2)+'.'))
+    .catch(()=>show('Saved Polymarket address found, but balance check failed.'));}
+  else show();
+})();
