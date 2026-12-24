@@ -292,7 +292,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v102 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
+<p class="build-stamp">Black Dollar build v103 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
 <section style="background:#141414;border-radius:28px;padding:22px"><h2>Share Black Dollar</h2>
 <p style="color:#9a9a9a">Friend adds money, you earn a cut of the transfer fee. Their friends too — infinite levels, each smaller. Paid from fees only, never deposits — in Black Dollar Coin too. BDC price can fall. No earnings promised.</p>
 <button class="btn big" id="shareBtn">Copy My Share Link</button>
@@ -302,7 +302,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=102"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=103"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
@@ -394,7 +394,7 @@ el.parentNode.insertBefore(d,el);d.appendChild(sm);d.appendChild(el);});})();
 <button class="aiAct" data-a="add" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Add Money</button>
 <button class="aiAct" data-a="cash" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Cash Out</button>
 <button class="aiAct" data-a="share" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Share &amp; Earn</button>
-<button class="aiAct" data-a="balance" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Check Balance</button></div>
+<button class="aiAct" data-a="photo" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Make Photo</button></div>
 <p style="color:#888;font-size:12px;margin:8px 0 0">No earnings promised. Never share passwords, card numbers, SSN, or private keys here.</p></div>
 <script>(function(){var b=document.getElementById('aiBtn'),box=document.getElementById('aiBox'),log=document.getElementById('aiLog'),inp=document.getElementById('aiIn');
 b.onclick=function(){box.style.display=box.style.display==='none'?'block':'none';};
@@ -415,6 +415,7 @@ document.querySelectorAll('.aiAct').forEach(function(x){x.onclick=function(){var
 if(a==='add')document.getElementById('addMoneyBtn').click();
 if(a==='cash')document.getElementById('cashOutBtn').click();
 if(a==='share'){var u=localStorage.getItem('blackDollarSession')||'guest';var link=location.origin+location.pathname+'?ref='+u;navigator.clipboard&&navigator.clipboard.writeText(link);log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Share link copied: '+link+'</div>';}
+if(a==='photo'){var pr=prompt('What photo?');if(pr){log.innerHTML+='<div style="margin:8px 0">Making photo… costs a few cents.</div>';fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:pr})}).then(r=>r.json()).then(d=>{if(d.image)log.innerHTML+='<img src="data:image/png;base64,'+d.image+'" style="width:100%;border-radius:16px">';else log.innerHTML+='<div>Photo needs AI key set first.</div>';log.scrollTop=log.scrollHeight;});}}
 if(a==='balance'){var bb=document.getElementById('bigBalance');log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Balance '+(bb?bb.textContent:'$0.00')+' — auto-trade on verified deals only.</div>';}
 log.scrollTop=log.scrollHeight;};});
 document.getElementById('aiSend').onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});})();</script></body></html>
