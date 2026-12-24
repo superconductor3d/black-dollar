@@ -162,6 +162,22 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <p>Trading balance: <strong id="autoBal">$0.00</strong> · Earnings: <strong id="autoEarn">$0.00</strong></p>
 <div id="autoLog"></div>
 </section>
+<section id="money">
+<h2>Your Money, Simple</h2>
+<p style="font-size:19px;line-height:1.7;margin:6px 0">
+Your money lives in <strong>your Kalshi</strong> and <strong>your Polymarket</strong>.<br>
+Black Dollar is the remote control — it finds winning-either-way deals and buys them automatic.<br>
+You win, money grows in your account. Cash out to your bank or Cash App anytime.</p>
+<div class="btns">
+<a class="btn big" href="https://kalshi.com/account/deposit" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Put Money In Kalshi</a>
+<a class="btn big" href="https://polymarket.com" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Put Money In Polymarket</a>
+</div>
+<div class="btns">
+<a class="btn big" href="https://kalshi.com/account/withdraw" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Cash Out From Kalshi</a>
+<a class="btn big" href="https://polymarket.com" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Cash Out From Polymarket</a>
+</div>
+<p class="note">Cash out goes to your bank or Cash App from Kalshi/Polymarket. Black Dollar never holds your money.</p>
+</section>
 <section id="connect">
 <h2>Connect Your Exchange (Real Trading)</h2>
 <p class="note">Real trades run in your own Kalshi account — your money stays with Kalshi, never with this site. Your API key is stored only on your device and sent only to Kalshi.</p>
@@ -244,13 +260,13 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v33 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v34 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=33"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=34"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
