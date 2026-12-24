@@ -861,5 +861,5 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     document.getElementById('shareMsg').textContent='Your link: '+link;
   };
   // Fee split model: 5% fee -> L1 40% of fee, L2 20%, L3 10%, rest platform
-  window.__referralSplit=function(fee){return {level1:fee*0.40,level2:fee*0.20,level3:fee*0.10,platform:fee*0.30};};
+  window.__referralSplit=function(fee){var out={},left=fee*0.70;for(var i=1;left>0.0001;i++){var cut=left/2;out['level'+i]=cut;left-=cut;}out.platform=fee*0.30;return out;}; // infinite levels, each half the one above
 })();
