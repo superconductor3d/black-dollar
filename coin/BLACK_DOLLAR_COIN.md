@@ -17,3 +17,4 @@
 4. Mint supply to his wallet; revoke mint + freeze authority.
 5. Create liquidity pool (Raydium) BDC/SOL so public can buy/sell.
 6. Put mint address + buy link on Black Dollar site.
+- Owner wallet: 7P263RDsTnq5zpNvPhDt3iZ4CyRcoq7JKQ4L4uUfKeEc (0 SOL at 2026-12-23 22:46 CST)
