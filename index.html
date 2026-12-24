@@ -94,7 +94,18 @@ input,button{box-sizing:border-box}
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
 <div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
 <div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Your Name</div><div class="cashtag tagDisplay">@yourhandle</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
-</div></div><div class="ca-actions"><a href="#load"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>Load</a><a href="#charts"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Charts</a><a href="#scanner"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Scanner</a><a href="#calc"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Calc</a></div><div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
+</div></div><section id="balance" style="background:#141414;border-radius:28px;padding:22px;margin:16px 0">
+<div style="color:#9a9a9a;letter-spacing:2px;font-size:13px">BALANCE</div>
+<div id="bigBalance" style="font-size:56px;font-weight:800;line-height:1.1">$0.00</div>
+<div id="balanceNote" class="note">Connect Kalshi to see your real balance here.</div>
+<div style="display:flex;gap:8px;text-align:center;margin-top:18px">
+<a href="#money" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:30px">+</span><span style="color:#9a9a9a">Add</span></a>
+<a href="#money" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:30px">−</span><span style="color:#9a9a9a">Withdraw</span></a>
+<a href="#load" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:26px">↑</span><span style="color:#9a9a9a">Pay</span></a>
+<a href="#card" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:26px">↓</span><span style="color:#9a9a9a">Get paid</span></a>
+</div>
+</section>
+<div class="ca-actions"><a href="#load"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>Load</a><a href="#charts"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Charts</a><a href="#scanner"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Scanner</a><a href="#calc"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Calc</a></div><div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
 <p class="note" id="coinRate">Live coin price: checking…</p>
 <div class="btns" id="amtBtns">
 <button class="btn" data-a="5">$5</button><button class="btn" data-a="10">$10</button>
@@ -114,17 +125,6 @@ input,button{box-sizing:border-box}
 <label style="display:block;color:#9a9a9a;margin:8px 0"><span id="payHandleLabel">Your $Cashtag</span><input id="payHandle" type="text" placeholder="$yourcashtag" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:5px"></label>
 <button class="btn big" id="savePay" type="button" style="width:100%">Save My Payment Method</button>
 <p class="note" id="payMsg" role="status">Your information stays on your device. The card, QR, and pay button use only what you enter.</p>
-</div>
-</section>
-<section id="balance" style="background:#141414;border-radius:28px;padding:22px;margin:16px 0">
-<div style="color:#9a9a9a;letter-spacing:2px;font-size:13px">BALANCE</div>
-<div id="bigBalance" style="font-size:56px;font-weight:800;line-height:1.1">$0.00</div>
-<div id="balanceNote" class="note">Connect Kalshi to see your real balance here.</div>
-<div style="display:flex;gap:8px;text-align:center;margin-top:18px">
-<a href="#money" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:30px">+</span><span style="color:#9a9a9a">Add</span></a>
-<a href="#money" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:30px">−</span><span style="color:#9a9a9a">Withdraw</span></a>
-<a href="#load" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:26px">↑</span><span style="color:#9a9a9a">Pay</span></a>
-<a href="#card" style="flex:1;text-decoration:none;color:#fff"><span style="display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#262626;align-items:center;justify-content:center;font-size:26px">↓</span><span style="color:#9a9a9a">Get paid</span></a>
 </div>
 </section>
 <section id="how">
@@ -278,13 +278,13 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v38 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v39 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=38"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=39"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
