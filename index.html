@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17"><style>
+<link rel="stylesheet" href="style.css?v=18"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=17"><style>
+</style><link rel="stylesheet" href="redesign.css?v=18"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -64,6 +64,9 @@ input,button{box-sizing:border-box}
 .ca-actions a{flex:1 1 0;min-width:0}
 #card #coinBtns,#card #amtBtns{display:flex!important;flex-wrap:nowrap;gap:8px;max-width:560px;margin:14px auto;box-sizing:border-box}
 #card #coinBtns .btn,#card #amtBtns .btn{flex:1 1 0;min-width:0;width:auto;padding:11px 2px;font-size:15px;min-height:46px}
+#paysetup input,#paysetup select{border:0!important;background:#1c1c1e!important;color:#fff;border-radius:999px!important;padding:14px 20px!important;font-size:16px;width:100%;box-sizing:border-box}
+#paysetup button.btn{border:0;background:#1c1c1e;color:#fff;border-radius:999px;font-weight:700;font-size:16px;padding:14px 22px;min-height:50px;width:100%;text-align:center}
+.pay-grid .btn{border:0;background:#1c1c1e;color:#fff;border-radius:999px;font-weight:700;font-size:16px;padding:14px 22px;min-height:50px;text-align:center}
 </style></head>
 <body>
 <main>
@@ -84,9 +87,7 @@ input,button{box-sizing:border-box}
 <button class="btn" data-a="100">$100</button></div>
 <input id="custom" type="number" min="1" placeholder="Custom amount" aria-label="Custom amount">
 <div class="pay-grid">
-<a id="pay" class="btn big pay-live" href="https://cash.app/@yourhandle/25" target="_blank" rel="noopener">Cash App — Pay</a>
-<button class="btn" disabled title="PayPal handle not connected yet">PayPal — connect</button>
-<button class="btn" disabled title="Venmo handle not connected yet">Venmo — connect</button>
+<a id="pay" class="btn big pay-live" href="#paysetup" target="_blank" rel="noopener">Cash App — Pay</a>
 </div>
 <div id="paysetup" style="margin:18px 0">
 <h3 style="color:#fff;margin:0 0 10px">Your Payment Method</h3>
@@ -168,13 +169,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v17 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v18 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=17"></script>
+<script src="script.js?v=18"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
