@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="Black Dollar">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21"><style>
+<link rel="stylesheet" href="style.css?v=105"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -45,7 +45,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=21"><style>
+</style><link rel="stylesheet" href="redesign.css?v=105"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -292,7 +292,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v104 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
+<p class="build-stamp">Black Dollar build v105 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
 <section style="background:#141414;border-radius:28px;padding:22px"><h2>Share Black Dollar</h2>
 <p style="color:#9a9a9a">Friend adds money, you earn a cut of the transfer fee. Their friends too — infinite levels, each smaller. Paid from fees only, never deposits — in Black Dollar Coin too. BDC price can fall. No earnings promised.</p>
 <button class="btn big" id="shareBtn">Copy My Share Link</button>
@@ -302,7 +302,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=104"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=105"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
@@ -388,7 +388,7 @@ el.parentNode.insertBefore(d,el);d.appendChild(sm);d.appendChild(el);});})();
 <script>(function(){var card=document.getElementById('flipCard'),inner=document.getElementById('flipInner');if(!card||!inner)return;var ry=0,rx=0,vel=0,drag=false,lx=0,ly=0,lt=0,sx=0,st=0,moved=false,last=performance.now(),idle=0;function draw(){inner.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';}function loop(t){var dt=Math.min(50,t-last);last=t;if(!drag){if(Math.abs(vel)>0.08){ry+=vel*dt;vel*=Math.pow(0.015,dt/1000);rx*=0.94;draw();if(Math.abs(vel)<=0.08){vel=0;}}else{var target=Math.round(ry/360)*360;ry+=(target-ry)*Math.min(1,dt*0.008);rx*=0.92;if(Math.abs(target-ry)<0.05){ry=target%360;rx=0;}draw();}}requestAnimationFrame(loop);}requestAnimationFrame(loop);card.addEventListener('pointerdown',function(e){drag=true;moved=false;vel=0;sx=lx=e.clientX;ly=e.clientY;st=lt=performance.now();try{card.setPointerCapture(e.pointerId);}catch(_){}});card.addEventListener('pointermove',function(e){if(!drag)return;var now=performance.now(),dt=Math.max(1,now-lt),dx=e.clientX-lx,dy=e.clientY-ly;if(Math.abs(e.clientX-sx)>6)moved=true;ry+=dx*1.1;rx=Math.max(-25,Math.min(25,rx-dy*0.2));vel=(dx*1.1)/dt;draw();lx=e.clientX;ly=e.clientY;lt=now;});function up(){if(!drag)return;drag=false;if(!moved&&performance.now()-st<350)vel=2.4;else if(Math.abs(vel)<0.05){vel=0;idle=performance.now()+1200;}}card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);})();</script><button id="aiBtn" style="position:fixed;right:16px;bottom:18px;z-index:99;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 18px;font-weight:900;box-shadow:0 8px 30px rgba(0,0,0,.5)">Ask Black Dollar</button>
 <div id="aiBox" style="display:none;position:fixed;right:12px;left:12px;bottom:76px;z-index:99;max-width:460px;margin:auto;background:#161618;border:1px solid #333;border-radius:24px;padding:16px;color:#fff">
 <div style="font-weight:900;font-size:18px">Black Dollar Assistant</div>
-<div id="aiLog" style="max-height:300px;overflow:auto;margin:10px 0;color:#ddd;line-height:1.45">Hi! Tap a button. Real AI turns on after key setup.</div>
+<div id="aiLog" style="max-height:300px;overflow:auto;margin:10px 0;color:#ddd;line-height:1.45">Hi! Ask me anything. Tap a button to do it.</div>
 <div style="display:flex;gap:8px"><input id="aiIn" placeholder="Ask..." style="flex:1;background:#262626;color:#fff;border:0;border-radius:999px;padding:13px 16px"><button id="aiSend" style="background:#22c55e;color:#000;border:0;border-radius:999px;padding:12px 16px;font-weight:900;flex:none">Send</button></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
 <button class="aiAct" data-a="add" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Add Money</button>
@@ -409,13 +409,13 @@ if(q.includes('poly'))return 'Polymarket US: Portfolio, Deposit, Add bank (Chime
 if(q.includes('trade')||q.includes('deal')||q.includes('scanner'))return 'Scanner finds deals. Auto-trade only verified locked deals, 2 cents+ edge. No deal, no trade.';
 if(q.includes('password')||q.includes('key')||q.includes('ssn'))return 'Never share that. Not here, not anywhere. Keep it on your device.';
 return 'Simple: put money in, site trades automatic, cash out to bank. Ask: add money, cash out, card, referral, Kalshi, Polymarket.';}
-async function send(){var q=inp.value.trim();if(!q)return;var local=ans(q);log.innerHTML+='<div style="margin:8px 0;text-align:right"><span style="background:#22c55e;color:#000;border-radius:18px;padding:8px 13px;display:inline-block;font-weight:700">'+q.replace(/</g,'&lt;')+'</span></div><div style="margin:8px 0"><span style="background:#262626;border-radius:18px;padding:8px 13px;display:inline-block">'+local+'</span></div>';inp.value='';log.scrollTop=log.scrollHeight;
-try{var r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});var d=await r.json();if(d.reply){log.innerHTML+='<div style="margin:8px 0"><span style="background:#262626;border-radius:18px;padding:8px 13px;display:inline-block">'+d.reply.replace(/</g,'&lt;')+'</span></div>';log.scrollTop=log.scrollHeight;}}catch(e){}}
+async function send(){var q=inp.value.trim();if(!q)return;var local=ans(q);var id='ai'+Date.now();log.innerHTML+='<div style="margin:8px 0;text-align:right"><span style="background:#22c55e;color:#000;border-radius:18px;padding:8px 13px;display:inline-block;font-weight:700">'+q.replace(/</g,'&lt;')+'</span></div><div style="margin:8px 0"><span id="'+id+'" style="background:#262626;border-radius:18px;padding:8px 13px;display:inline-block">Thinking…</span></div>';inp.value='';log.scrollTop=log.scrollHeight;
+try{var r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});var d=await r.json();document.getElementById(id).textContent=(d.reply&&d.reply!=='Try again.')?d.reply:local;}catch(e){document.getElementById(id).textContent=local;}log.scrollTop=log.scrollHeight;}
 document.querySelectorAll('.aiAct').forEach(function(x){x.onclick=function(){var a=x.dataset.a;
 if(a==='add')document.getElementById('addMoneyBtn').click();
 if(a==='cash')document.getElementById('cashOutBtn').click();
 if(a==='share'){var u=localStorage.getItem('blackDollarSession')||'guest';var link=location.origin+location.pathname+'?ref='+u;navigator.clipboard&&navigator.clipboard.writeText(link);log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Share link copied: '+link+'</div>';}
-if(a==='photo'){var pr=prompt('What photo?');if(pr){log.innerHTML+='<div style="margin:8px 0">Making photo… costs a few cents.</div>';fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:pr})}).then(r=>r.json()).then(d=>{if(d.image)log.innerHTML+='<img src="data:image/png;base64,'+d.image+'" style="width:100%;border-radius:16px">';else log.innerHTML+='<div>Photo needs AI key set first.</div>';log.scrollTop=log.scrollHeight;});}}
+if(a==='photo'){var pr=prompt('What photo?');if(pr){log.innerHTML+='<div style="margin:8px 0">Making photo… costs a few cents.</div>';fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:pr})}).then(r=>r.json()).then(d=>{if(d.image)log.innerHTML+='<img src="data:image/png;base64,'+d.image+'" style="width:100%;border-radius:16px">';else log.innerHTML+='<div>Photo failed. Try again.</div>';log.scrollTop=log.scrollHeight;});}}
 if(a==='balance'){var bb=document.getElementById('bigBalance');log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Balance '+(bb?bb.textContent:'$0.00')+' — auto-trade on verified deals only.</div>';}
 log.scrollTop=log.scrollHeight;};});
 document.getElementById('aiSend').onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});})();</script></body></html>
