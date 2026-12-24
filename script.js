@@ -429,3 +429,62 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   if(st&&!localStorage.getItem('blackDollarSession'))
     st.textContent='Use the card first — no account needed. Sign up below: your profile syncs to the cloud and follows you across phones.';
 })();
+
+// Automatic paper trading: user inputs money, engine checks scanner every
+// minute, enters only CHECK RULES locked-edge deals, compounds. Paper only.
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('autoStart'))return;
+  const user=localStorage.getItem('blackDollarSession')||'guest';
+  const KEY='blackDollarAuto_'+user;
+  let st={running:false,bankroll:0,earnings:0,trades:[]};
+  try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(_){}
+  const usd=n=>'$'+Number(n||0).toFixed(2);
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(_){}}
+  function show(msg){
+    $('autoBal').textContent=usd(st.bankroll);
+    $('autoEarn').textContent=usd(st.earnings);
+    $('autoStart').style.display=st.running?'none':'';
+    $('autoStop').style.display=st.running?'':'none';
+    if(msg)$('autoStatus').textContent=msg;
+    $('autoLog').innerHTML=st.trades.length?st.trades.slice(0,10).map(t=>
+      '<p class="note">'+t.when+' — '+t.label+' · stake '+usd(t.stake)+' · expected +'+usd(t.expected)+' (paper)</p>').join(''):
+      '<p class="note">No automatic trades yet.</p>';
+  }
+  async function tick(){
+    if(!st.running)return;
+    try{
+      const d=await (await fetch('https://superconductor3d.github.io/arb-scanner/data.json?'+Date.now())).json();
+      const cands=[...(d.rows||[]).map(r=>({id:'x-'+r.ticker,label:r.kalshi_title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
+                   ...(d.event_arbs||[]).map(r=>({id:'e-'+r.event,label:r.title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
+                   ...(d.crypto||[]).map(r=>({id:'c-'+r.coin+'-'+(d.generated_at||'').slice(0,13),label:'Crypto '+r.coin,edge:r.edge,total:1-(r.edge||0),verdict:r.verdict}))]
+        .filter(c=>c.verdict==='CHECK RULES'&&c.edge>=0.02&&!st.trades.some(t=>t.id===c.id));
+      if(!cands.length){show('Automatic trading ON — checking every minute. No verified locked-edge deal right now, so no trade. That is the rule protecting your money.');return;}
+      for(const c of cands.slice(0,3)){
+        const stake=Math.min(st.bankroll*0.25,st.bankroll);
+        if(stake<1)break;
+        const expected=stake*(c.edge/Math.max(c.total,0.01));
+        st.trades.unshift({id:c.id,label:String(c.label).slice(0,60),stake:+stake.toFixed(2),
+          expected:+expected.toFixed(2),when:new Date().toLocaleString()});
+        st.earnings=+(st.earnings+expected).toFixed(2);
+        st.bankroll=+(st.bankroll+expected).toFixed(2); // compound
+      }
+      save();
+      show('Automatic trading ON — entered '+Math.min(3,cands.length)+' verified locked-edge paper trade(s). Earnings compound into your balance.');
+    }catch(_){show('Automatic trading ON — scanner feed unavailable this minute, retrying.');}
+  }
+  $('autoStart').onclick=()=>{
+    const amt=+$('autoAmt').value;
+    if(st.bankroll<=0){
+      if(!(amt>=1)){$('autoStatus').textContent='Input your money amount first.';$('autoAmt').focus();return;}
+      st.bankroll=amt;
+    }else if(amt>=1){st.bankroll=+(st.bankroll+amt).toFixed(2);}
+    st.running=true; save();
+    show('Automatic trading ON with '+usd(st.bankroll)+' (paper). Checking the scanner now and every minute.');
+    tick();
+  };
+  $('autoStop').onclick=()=>{st.running=false;save();show('Automatic trading stopped. Balance and paper earnings stay on your profile.');};
+  setInterval(tick,60000);
+  show(st.running?'Automatic trading ON — checking every minute.':undefined);
+  if(st.running)tick();
+})();

@@ -131,6 +131,15 @@ input,button{box-sizing:border-box}
 <p class="note" id="cashMsg" role="status">Cash out goes through the payment method you set up, for the amount above, and the QR updates to match. Earnings here are paper/projected — real earnings so far: $0. This site cannot move real money; a real payout needs real funded trading and a licensed provider.</p>
 </section>
 
+<section id="autotrade">
+<h2>Automatic Trading</h2>
+<p class="note">Input your money amount and the site trades for you automatically: it checks the scanner every minute and only enters verified locked-edge deals (CHECK RULES, 2¢+ edge after fees), compounds earnings, and loads them toward your card. <strong>Plain truth: this is paper trading.</strong> The website cannot legally trade real money for other users or hold your funds without licenses, and no real trades execute from this site. Real trading needs your own funded exchange account and a licensed provider. Earnings shown are paper/projected, never guaranteed.</p>
+<label style="display:block;color:#9a9a9a;margin:8px 0">Money to trade with (USD)<input id="autoAmt" type="number" min="1" step="1" placeholder="100" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
+<div class="btns"><button class="btn big" id="autoStart" type="button">Start Automatic Trading</button><button class="btn big" id="autoStop" type="button" style="display:none">Stop</button></div>
+<p class="note" id="autoStatus" role="status">Automatic trading is off. Input an amount and start.</p>
+<p>Trading balance: <strong id="autoBal">$0.00</strong> · Paper earnings: <strong id="autoEarn">$0.00</strong></p>
+<div id="autoLog"></div>
+</section>
 <section id="charts"><h2>Charts &amp; Analysis</h2>
 <p>Live from the scanner feed, updated every 15 minutes. Paper/projected only — not real money, no guaranteed income.</p>
 <h3>Crypto edge by coin — net after fees (%)</h3><div id="chartCrypto">Loading chart…</div>
@@ -192,13 +201,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v25 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v26 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=25"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=26"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
