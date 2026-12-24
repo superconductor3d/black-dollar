@@ -40,6 +40,12 @@ function setAmt(a){
   if(p.custom)$('payCustom').value=p.custom;
   syncLabel(); apply();
   $('payMethod').addEventListener('change',syncLabel);
+  document.querySelectorAll('.payTypeBtn').forEach(b=>b.onclick=()=>{
+    $('payMethod').value=b.dataset.m;
+    document.querySelectorAll('.payTypeBtn').forEach(x=>x.classList.toggle('sel',x===b));
+    syncLabel();
+  });
+  document.querySelectorAll('.payTypeBtn').forEach(x=>x.classList.toggle('sel',x.dataset.m===$('payMethod').value));
   $('savePay').onclick=()=>{
     p={name:$('payName').value.trim(),method:$('payMethod').value,custom:$('payCustom').value.trim(),handle:$('payHandle').value.trim()};
     if(!p.handle){$('payMsg').textContent='Enter your payment handle, address, or link first.';return;}
