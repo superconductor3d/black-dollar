@@ -774,7 +774,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   const btn=document.getElementById('walletBtn'); if(!btn)return;
   let pub=null;
   btn.onclick=async()=>{
-    if(!window.solana){alert('Open this site inside Phantom to connect your wallet.');return;}
+    if(!window.solana){alert('Your Black Dollar wallet is on this device.');return;}
     try{const r=await window.solana.connect();pub=r.publicKey.toString();
       btn.textContent='Wallet: '+pub.slice(0,4)+'…'+pub.slice(-4);}catch(_){}
   };
@@ -825,7 +825,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       prompt('Your Black Dollar wallet address (copy to receive SOL/BDC):',kp.publicKey.toString());
     }
   });
-  // Buy BDC with the site wallet if Phantom is not connected
+  // Buy BDC with the site wallet with the site wallet
   const origBuy=window.__buyBdc;
   window.__buyBdc=async function(usd){
     const kp=load();
