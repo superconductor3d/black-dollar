@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7"><style>
+<link rel="stylesheet" href="style.css?v=8"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=7"><style>
+</style><link rel="stylesheet" href="redesign.css?v=8"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -80,18 +80,10 @@ input,button{box-sizing:border-box}
 <button class="btn" data-a="100">$100</button></div>
 <input id="custom" type="number" min="1" placeholder="Custom amount" aria-label="Custom amount">
 <div class="pay-grid">
-<a id="pay" class="btn big pay-live" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Cash App — Pay / Donate</a>
-<a class="btn big pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">GoFundMe — Donate</a>
+<a id="pay" class="btn big pay-live" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Cash App — Pay</a>
 <button class="btn" disabled title="PayPal handle not connected yet">PayPal — connect</button>
 <button class="btn" disabled title="Venmo handle not connected yet">Venmo — connect</button>
-<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Apple Pay — via GoFundMe</a>
-<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Google Pay — via GoFundMe</a>
-<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Card — via GoFundMe</a>
 </div>
-<p class="note">Payments settle through Cash App or GoFundMe checkout; PayPal and Venmo join when handles are connected. Donations support the work and are not investments; no return is promised.</p>
-<p><strong>Superconductor 3D LLC.</strong> The Black Dollar card is how supporters pay, donate, refer, and stay connected. Choose an amount and the card QR updates to that amount. Scan it and payment opens through Cash App; card, Apple Pay, and Google Pay are available through GoFundMe checkout.</p>
-<p>Your card is also your donor identity. Create a profile below and your personal card carries your name, handle, and referral QR/link. When someone joins or donates through your link, the referral is credited to your profile at 10% of verified donations under the program terms. Your profile connects to your <a href="#death-benefit">Legacy Benefit record</a>, where beneficiary designation and contribution history belong together.</p>
-<div class="btns"><a class="btn" href="#donor">Donor Profile</a><a class="btn" href="#death-benefit">Legacy Benefit</a><a class="btn" href="#load">Load Earnings</a><a class="btn" href="#scanner">Scanner</a></div>
 </section>
 <section id="load"><h2>Load Card With Scanner Earnings — In Crypto</h2>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
@@ -162,97 +154,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<section id="donor" class="reveal"><h2>Donor Profile — Your Black Dollar Card</h2>
-<p><strong>Superconductor 3D LLC.</strong> Every donor can have an individual profile and personal Black Dollar card. This is how it works: create your profile, share your personal card, QR, or referral link, and people who donate through your link are credited to you. You earn referral credit equal to <strong>10% of verified donations credited to your referral link</strong>, recorded on your profile ledger.</p>
-<p>Referral credit is designed to cash out through Cash App, GoFundMe payout, or bank transfer, and the ledger record can be kept transparently so referrals, amounts, and credits can be checked. Your same profile connects to the Legacy Benefit: beneficiary designation, contribution record, and family legacy protection status, with Black Star's potential energy and data output as the long-term collateral story behind the program.</p>
-<p class="note">Account verification, verified balances, and cash-out complete through the licensed payment provider connection.</p>
-<p class="note" id="refBanner" hidden></p>
-<div class="grid">
-<div class="plate"><h3>Create your profile</h3>
-<label>Your name<input id="donorName" type="text" autocomplete="name" placeholder="Your name"></label>
-<label>Your handle<input id="donorHandle" type="text" autocomplete="username" placeholder="yourhandle"></label>
-<button class="btn big" id="saveDonor" type="button">Save My Profile</button>
-<p class="note">Your profile is saved only in this browser and ready to share; verified account access completes with the licensed provider.</p></div>
-<div class="plate"><h3>Referral earnings calculator</h3>
-<label>Donors you bring in<input id="calcDonors" type="number" min="0" value="10"></label>
-<label>Average donation ($)<input id="calcAvg" type="number" min="0" value="25"></label>
-<p>Total donations: <strong id="calcTotal">$250.00</strong></p>
-<p>Your 10% referral credit: <strong id="calcEarn">$25.00</strong></p>
-<p class="note">Example only. Earnings depend on real, verified donations. No guaranteed earnings.</p></div>
-</div>
-<div class="face donor-face" aria-label="Your personal Black Dollar card">
-<div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Debit</div></div>
-<video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
-<div class="qr-chip"><img id="donorQr" alt="Your personal referral QR code"><div>Scan · Join</div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername" id="donorCardName">Your Name</div><div class="cashtag" id="donorCardHandle">@yourhandle</div></div></div></div>
-<label>Your referral link<input id="donorLink" type="text" readonly></label>
-<div class="btns">
-<button class="btn big" id="shareDonor" type="button">Share My Card</button>
-<button class="btn" id="copyDonor" type="button">Copy Link</button>
-<a class="btn" id="donorGoFundMe" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Donate via GoFundMe</a>
-</div>
-<p class="note" id="donorMsg" role="status"></p>
-<div class="grid">
-<div class="plate"><h3>Referral balance &amp; ledger</h3>
-<p>Referral balance preview: <strong id="demoBalance">$0.00</strong></p>
-<label>Donation brought in ($)<input id="demoAmt" type="number" min="1" value="25"></label>
-<div class="btns"><button class="btn" id="addDemo" type="button">Preview Referral Credit</button><button class="btn" id="clearDemo" type="button">Clear Preview</button></div>
-<ul id="demoLedger"></ul>
-<p class="note">Use the preview to see exactly how a donation becomes referral credit on your ledger: donation amount, 10% credit, running balance. Verified donations post to your account through the licensed provider.</p></div>
-<div class="plate"><h3>Cash out</h3>
-<p>Verified referral credit cashes out through Cash App, GoFundMe payout, or bank transfer after identity and tax verification with the licensed payment provider.</p>
-<div class="btns"><button class="btn" disabled title="Licensed provider connection pending">Cash App cash-out</button><button class="btn" disabled title="Licensed provider connection pending">Bank cash-out</button></div>
-<h3>Blockchain record</h3>
-<p>A blockchain ledger can record referral credits transparently — who referred whom, amount, and credit earned — so the record can be checked. The blockchain records the credit; real money still moves through the licensed payment provider. It is not a bank account and not a promise of profit.</p></div>
-</div>
-<h3>Referral program terms</h3>
-<ul>
-<li>Referral credit is 10% of verified donations credited to your referral link, paid only from real donations received.</li>
-<li>No guaranteed earnings. Bringing in no donors earns nothing. Donations are gifts supporting the work, not investments, and no return is promised.</li>
-<li>Self-donations, fake accounts, chargebacks, refunds, spam, or other fraud void credit and can close a profile.</li>
-<li>Cash-out requires the licensed provider, identity verification, and tax information where required by law; you are responsible for your taxes.</li>
-<li>Program terms, rate, and payout timing can change with notice; Superconductor 3D LLC make final credit decisions.</li>
-</ul>
-</section>
-<section id="death-benefit" class="reveal"><h2>Legacy Benefit — Family Legacy Protection</h2>
-<p><strong>Superconductor 3D LLC.</strong> Your Black Dollar card and donor profile connect to your Legacy Benefit record: beneficiary designation, contribution record, and program status in one place.</p>
-<div class="plate" id="legacy-collateral"><h3>Backed by Black Star's potential</h3>
-<p><strong>Superconductor 3D LLC</strong> are building the Legacy Benefit around company assets and intellectual property — including the Black Star Generator, the one-stack sodium hybrid battery, and the ceramic resin + YBCO method for 3D printing superconductors.</p>
-<p>As Black Star is measured on the bench and, if it performs as designed, moves toward production, two future value streams can strengthen that backing:</p>
-<ul>
-<li><strong>Energy:</strong> measured electrical output — the amount of energy generated, stored, and delivered — can become saleable power and services.</li>
-<li><strong>Data:</strong> measured data storage and processing capacity in the superconducting core can become computing and storage services.</li>
-</ul>
-<p>That potential energy and data value is the long-term collateral story: real, measured output creating real revenue to support reserves behind family legacy protection. It is <strong>potential, not a promise</strong> — no energy, data, revenue, or collateral value is guaranteed today. Valuation comes after bench measurement, and a licensed carrier, lender, or independent appraiser decides what collateral value, if any, they will recognize.</p>
-<div class="btns"><a class="btn" href="https://superconductor3d.github.io/black-star/#rodin">Rodin PCB — Data Core</a><a class="btn" href="https://superconductor3d.github.io/black-star/#battery">Battery — Energy Storage</a><a class="btn" href="https://superconductor3d.github.io/black-star/#layers">Generator Layers</a><a class="btn" href="https://superconductor3d.github.io/black-star/#ybco">YBCO Printing Method</a></div></div>
-<div class="grid">
-<div class="plate"><h3>Beneficiary designation</h3>
-<label>Beneficiary name<input id="benName" type="text" autocomplete="name" placeholder="Beneficiary full name"></label>
-<label>Relationship<input id="benRel" type="text" placeholder="Spouse, child, family, trust"></label>
-<label>Beneficiary share (%)<input id="benShare" type="number" min="1" max="100" value="100"></label>
-<button class="btn big" id="saveBen" type="button">Save Beneficiary</button>
-<p class="note" id="benMsg" role="status"></p>
-<p class="note">Your designation is recorded here; official enrollment completes with the licensed carrier.</p></div>
-<div class="plate"><h3>Eligibility</h3>
-<ul>
-<li>Black Dollar card holder with a donor profile.</li>
-<li>Identity verification and program enrollment when carrier opens.</li>
-<li>Contributions recorded through Cash App, GoFundMe, or licensed provider.</li>
-<li>Beneficiary designation on file.</li>
-</ul>
-<h3>Program status</h3>
-<p>Licensed insurer/carrier connection pending. <strong>No policy is in force and no legacy benefit is guaranteed until a licensed carrier issues coverage and enrollment is complete.</strong> Neither LLC is a bank, insurer, or lender.</p>
-<div class="btns"><a class="btn" href="https://superconductor3d.github.io/black-star/legal/06_DEATH_BENEFIT_ALLOCATION_AGREEMENT.pdf" target="_blank" rel="noopener">Legacy Benefit Legal Document</a><a class="btn" href="https://superconductor3d.github.io/black-star/#legal">All Legal Documents</a><a class="btn" href="#donor">My Donor Profile</a></div>
-</div></div>
-</section>
-<section id="contact"><h2>Contact</h2><p>North Liberty, Iowa · <a href="mailto:superconductor3dllc@gmail.com">superconductor3dllc@gmail.com</a></p><p class="note">Licensed provider required before donor profiles, referral credits, or the card move real money or cash out. No policy is in force and no benefit or return is guaranteed. Neither Black Diamond Savings LLC nor Superconductor 3D LLC is a bank, insurer, or lender.</p></section>
-<p class="build-stamp">Black Dollar build v7 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v8 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Diamond Savings LLC</strong> · <strong>Superconductor 3D LLC</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
