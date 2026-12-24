@@ -35,7 +35,7 @@ Deno.serve(async (req) => {
       if (!tx.to_addr || tx.amount <= 0) return j({ error: "bad transaction" }, 400);
       let nonce = 0, hash = "";
       const payload = JSON.stringify(tx);
-      while (true) { hash = await sha(blockNo + prevHash + payload + nonce); if (hash.startsWith("0000")) break; nonce++; }
+      while (true) { hash = await sha(blockNo + prevHash + payload + nonce); if (hash.startsWith("00")) break; nonce++; }
       const { error: be } = await db.from("bd_blocks").insert({ block_no: blockNo, prev_hash: prevHash, hash, nonce, data: tx });
       if (be) return j({ error: be.message }, 500);
       await db.from("bd_transactions").insert({ block_no: blockNo, ...tx });
