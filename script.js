@@ -59,67 +59,6 @@ document.getElementById('custom').oninput=e=>setAmt(e.target.value);
 setAmt(25);
 
 
-// Grab and spin the virtual card yourself: finger drag turns it 360 in 3D,
-// flick throws it with momentum, touch flicks a full 360, idle = slow auto-spin.
-// One physics loop drives everything (no CSS animation to fight the finger).
-const flip=document.getElementById('flipCard');
-const flipInner=document.getElementById('flipInner');
-let rotX=0, rotY=0, velY=0, dragging=false, moved=false;
-let startX=0,startY=0,startT=0,lastX=0,lastY=0,lastT=0,lastFrame=performance.now(),idleAt=0;
-function render(){
-  flipInner.style.transform='rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg)';
-}
-function loop(t){
-  const dt=Math.min(50,t-lastFrame); lastFrame=t;
-  if(!dragging){
-    if(Math.abs(velY)>0.01){
-      rotY+=velY*dt; velY*=Math.pow(0.02,dt/1000); rotX*=0.94; render();
-      if(Math.abs(velY)<=0.01){velY=0;idleAt=t+1200;}
-    }else if(t>=idleAt){
-      rotY=(rotY+dt*0.04)%360; rotX*=0.95; render();
-    }
-  }
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop); render();
-function grab(x,y){
-  dragging=true; moved=false; velY=0;
-  startX=lastX=x; startY=lastY=y; startT=lastT=performance.now();
-}
-function drag(x,y){
-  if(!dragging) return;
-  const now=performance.now(), dt=Math.max(1,now-lastT);
-  const dx=x-lastX, dy=y-lastY;
-  if(Math.hypot(x-startX,y-startY)>6) moved=true;
-  rotY+=dx*0.9;
-  rotX=Math.max(-55,Math.min(55,rotX-dy*0.35));
-  velY=(dx*0.9)/dt; // deg per ms, carried into the flick on release
-  render();
-  lastX=x; lastY=y; lastT=now;
-}
-function release(){
-  if(!dragging) return; dragging=false;
-  const quick=performance.now()-startT<300;
-  if(!moved && quick){
-    velY=2.2; // touch: flick a full 360+
-  }else if(Math.abs(velY)<0.02){
-    velY=0; idleAt=performance.now()+1500;
-  }
-  // else: momentum from the grab carries the spin, decays, auto-spin resumes
-}
-flip.addEventListener('pointerdown',e=>{e.preventDefault();try{flip.setPointerCapture(e.pointerId);}catch(_){}grab(e.clientX,e.clientY);});
-flip.addEventListener('pointermove',e=>{if(dragging){e.preventDefault();drag(e.clientX,e.clientY);}});
-flip.addEventListener('pointerup',e=>{e.preventDefault();release();});
-flip.addEventListener('pointercancel',release);
-
-
-
-flip.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=1.5;}
-  if(e.key==='ArrowLeft'){e.preventDefault();velY=-1.5;}
-  if(e.key==='ArrowRight'){e.preventDefault();velY=1.5;}
-});
-window.__cardSpin={get rotY(){return rotY},get velY(){return velY},get dragging(){return dragging}};
 
 
 
