@@ -488,3 +488,20 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   show(st.running?'Automatic trading ON — checking every minute.':undefined);
   if(st.running)tick();
 })();
+
+// Big simple numbers: Money in / Earnings / On your card
+(function(){
+  const $=id=>document.getElementById(id);
+  function upd(){
+    try{
+      const user=localStorage.getItem('blackDollarSession')||'guest';
+      const auto=JSON.parse(localStorage.getItem('blackDollarAuto_'+user)||'{}');
+      const bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}');
+      let card=0; for(const k in bals)card+=+bals[k]||0;
+      if($('bigIn'))$('bigIn').textContent='$'+Math.round(auto.bankroll||0);
+      if($('bigEarn'))$('bigEarn').textContent='$'+Math.round(auto.earnings||0);
+      if($('bigCard'))$('bigCard').textContent='$'+Math.round(card);
+    }catch(_){}
+  }
+  upd(); setInterval(upd,3000);
+})();

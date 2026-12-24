@@ -110,6 +110,18 @@ input,button{box-sizing:border-box}
 <p class="note" id="payMsg" role="status">Your information stays on your device. The card, QR, and pay button use only what you enter.</p>
 </div>
 </section>
+<section id="how">
+<h2>How It Works</h2>
+<p style="font-size:20px;line-height:1.7;margin:6px 0"><strong>1. Put money in.</strong><br>
+<strong>2. The site trades for you, automatic.</strong><br>
+<strong>3. Load your earnings on your card and cash out.</strong></p>
+<p class="note">Simple as that. Trading right now is practice money (paper) — real money trading needs a licensed provider, and earnings are never promised.</p>
+<div style="display:flex;gap:10px;text-align:center;margin:14px 0">
+<div style="flex:1;background:#1c1c1e;border-radius:18px;padding:16px 6px"><div style="color:#9a9a9a;font-size:13px">MONEY IN</div><div id="bigIn" style="font-size:26px;font-weight:700">$0</div></div>
+<div style="flex:1;background:#1c1c1e;border-radius:18px;padding:16px 6px"><div style="color:#9a9a9a;font-size:13px">EARNINGS</div><div id="bigEarn" style="font-size:26px;font-weight:700">$0</div></div>
+<div style="flex:1;background:#1c1c1e;border-radius:18px;padding:16px 6px"><div style="color:#9a9a9a;font-size:13px">ON YOUR CARD</div><div id="bigCard" style="font-size:26px;font-weight:700">$0</div></div>
+</div>
+</section>
 <section id="account">
 <h3 style="color:#fff;margin:22px 0 10px">Your Profile</h3>
 <p class="note" id="acctStatus">Use the card first — no account needed. Sign up below to save your own separate card and profile on this device.</p>
@@ -118,7 +130,7 @@ input,button{box-sizing:border-box}
 <div class="btns"><button class="btn big" id="signupBtn" type="button">Create My Profile</button><button class="btn big" id="loginBtn" type="button">Log In</button><button class="btn big" id="logoutBtn" type="button" style="display:none">Log Out</button></div>
 <p class="note">Each profile has its own separate card, payment method, and balance. Profiles sync to the cloud and follow you across phones. Never reuse a bank or email password here.</p>
 </section>
-<section id="load"><h2>Load Card With Scanner Earnings — In Crypto</h2>
+<section id="load"><h2>Load Your Card</h2>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
 <p>Card balance loaded so far: <strong class="cardbal">0 BTC</strong> <span class="cardbalusd">≈ $0.00</span></p>
 <p class="note" id="earnCoin"></p>
@@ -140,7 +152,7 @@ input,button{box-sizing:border-box}
 <p>Trading balance: <strong id="autoBal">$0.00</strong> · Paper earnings: <strong id="autoEarn">$0.00</strong></p>
 <div id="autoLog"></div>
 </section>
-<section id="charts"><h2>Charts &amp; Analysis</h2>
+<details style="margin:10px 0"><summary style="font-size:18px;font-weight:600;padding:14px 4px;cursor:pointer">See the charts</summary><section id="charts"><h2>See The Numbers</h2>
 <p>Live from the scanner feed, updated every 15 minutes. Paper/projected only — not real money, no guaranteed income.</p>
 <h3>Crypto edge by coin — net after fees (%)</h3><div id="chartCrypto">Loading chart…</div>
 <p class="note">Most gaps die after real taker fees + transfer — that is the honest answer. Only net-positive with CHECK RULES counts.</p>
@@ -150,10 +162,10 @@ input,button{box-sizing:border-box}
 <p class="note">“Not proven” means wording/rules differ between sites — do not trade it. Only CHECK RULES with 2¢+ edge is worth checking.</p>
 </section>
 
-<section id="scanner"><h2>Trading Scanner — Same Site</h2>
+<details style="margin:10px 0"><summary style="font-size:18px;font-weight:600;padding:14px 4px;cursor:pointer">See all the deals</summary><section id="scanner"><h2>Deals The Site Found</h2>
 <p><b>Paper only. No real money.</b> It checks Kalshi vs Polymarket and crypto exchanges every 15 minutes for one thing: the same bet priced two different ways. Only verified locked-edge deals count — everything else is marked not proven. Real earnings so far: $0 (Kalshi balance $10, no trades yet). No return is guaranteed.</p>
 <div id="scanner-wrap">
-<section class="sc-card sc-hero"><h2>Income dashboard (paper)</h2>
+<section class="sc-card sc-hero"><h2>Your Practice Money</h2>
 <label>Initial investment ($)</label><input id="capital" type="number" value="1000" min="1" style="max-width:260px;margin:auto">
 <div class="sc-verdict" id="income">—</div><p id="income-note"></p></section>
 <section id="now" class="sc-card sc-hero">
@@ -173,10 +185,10 @@ input,button{box-sizing:border-box}
 <div id="rows">Loading…</div>
 <p><small>Only “CHECK RULES” with 2¢ or more edge is worth a look. “Not proven” means the wording differs — do not trade it.</small></p></section>
 
-<section class="sc-card"><h2>Kalshi multi-outcome deals</h2>
+<section class="sc-card"><h2>More Deals</h2>
 <p>Some Kalshi events have many outcomes and exactly one wins. If buying YES on <b>every</b> outcome costs under $1 total, profit is locked — no second site needed.</p>
 <div id="events">Loading…</div></section>
-<section class="sc-card"><h2>Crypto — worldwide exchanges</h2>
+<section class="sc-card"><h2>Coin Prices</h2>
 <p>Same coin on Coinbase, Kraken, Bitstamp, Gemini. Buy lowest ask, sell highest bid. Net subtracts a 2.0% fee buffer (real taker fees + transfer) — most gaps die there, which is the honest answer.</p>
 <div id="crypto">Loading…</div></section>
 <section id="calc" class="sc-card"><h2>Calculator</h2>
@@ -188,7 +200,7 @@ input,button{box-sizing:border-box}
 <div><label>&nbsp;</label><button id="calcbtn">Calculate</button></div>
 </div><p id="out" class="sc-big"></p><small>Includes Kalshi fee estimate. Check the live order screen for the exact fee.</small></section>
 
-<section id="log" class="sc-card"><h2>Paper log</h2>
+<section id="log" class="sc-card"><h2>Trade History</h2>
 <p>Practice trades with fake money, saved on this phone only.</p>
 <button id="logbtn">Save calculator trade as paper trade</button>
 <div id="loglist"></div></section>
@@ -201,13 +213,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v26 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v27 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=26"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=27"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
