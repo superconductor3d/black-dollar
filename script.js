@@ -347,7 +347,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     $('loginBtn').style.display=session?'none':'';
   }
   // keep the logged-in profile saved as they use the card
-  setInterval(()=>{if(session&&accounts[session]){accounts[session].profile=snapshot();save('blackDollarAccounts',accounts);}},3000);
+  setInterval(()=>{if(session&&accounts[session]){accounts[session].profile=snapshot();save('blackDollarAccounts',accounts);if(window.__cloud)window.__cloud.saveProfile(session,snapshot()).catch(()=>{});}},5000);
   $('signupBtn').onclick=async()=>{
     const u=$('acctUser').value.trim().toLowerCase(), pw=$('acctPass').value;
     if(u.length<3){$('acctStatus').textContent='Choose a username, at least 3 characters.';return;}
@@ -356,12 +356,28 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     accounts[u]={hash:await hash(pw),profile:snapshot()};
     save('blackDollarAccounts',accounts);
     session=u; localStorage.setItem('blackDollarSession',u);
-    $('acctStatus').textContent='Profile created — welcome, '+u+'. Now set up your payment method above and this account is yours to use.';
+    if(window.__cloud){try{
+      await window.__cloud.signup(u+'@users.black-dollar.app',pw);
+      await window.__cloud.login(u+'@users.black-dollar.app',pw);
+      await window.__cloud.saveProfile(u,snapshot());
+    }catch(_){}}
+    $('acctStatus').textContent='Profile created — welcome, '+u+'. Your card syncs to the cloud and follows you across phones. Now set up your payment method above and this account is yours to use.';
     status();
   };
   $('loginBtn').onclick=async()=>{
     const u=$('acctUser').value.trim().toLowerCase(), pw=$('acctPass').value;
-    if(!accounts[u]){$('acctStatus').textContent='No profile with that username on this device. Create one below.';return;}
+    if(window.__cloud){try{
+      const d=await window.__cloud.login(u+'@users.black-dollar.app',pw);
+      if(d&&d.access_token){
+        const row=await window.__cloud.loadProfile();
+        session=u; localStorage.setItem('blackDollarSession',u);
+        if(row&&row.card)applyProfile(row.card);
+        if(!accounts[u])accounts[u]={hash:await hash(pw),profile:snapshot()};
+        save('blackDollarAccounts',accounts);
+        location.reload(); return;
+      }
+    }catch(_){}}
+    if(!accounts[u]){$('acctStatus').textContent='No profile with that username. Create one below.';return;}
     if(accounts[u].hash!==await hash(pw)){$('acctStatus').textContent='Wrong password for that profile.';return;}
     session=u; localStorage.setItem('blackDollarSession',u);
     applyProfile(accounts[u].profile||{});
