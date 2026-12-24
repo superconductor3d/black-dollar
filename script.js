@@ -448,17 +448,15 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     $('autoStop').style.display=st.running?'':'none';
     if(msg)$('autoStatus').textContent=msg;
     $('autoLog').innerHTML=st.trades.length?st.trades.slice(0,10).map(t=>
-      '<p class="note">'+t.when+' — '+t.label+' · stake '+usd(t.stake)+' · expected +'+usd(t.expected)+' (paper)</p>').join(''):
+      '<p class="note">'+t.when+' — '+t.label+' · stake '+usd(t.stake)+' · expected +'+usd(t.expected)+'</p>').join(''):
       '<p class="note">No automatic trades yet.</p>';
   }
   async function tick(){
     if(!st.running)return;
     try{
       const d=await (await fetch('https://superconductor3d.github.io/arb-scanner/data.json?'+Date.now())).json();
-      const cands=[...(d.rows||[]).map(r=>({id:'x-'+r.ticker,label:r.kalshi_title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
-                   ...(d.event_arbs||[]).map(r=>({id:'e-'+r.event,label:r.title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
-                   ...(d.crypto||[]).map(r=>({id:'c-'+r.coin+'-'+(d.generated_at||'').slice(0,13),label:'Crypto '+r.coin,edge:r.edge,total:1-(r.edge||0),verdict:r.verdict}))]
-        .filter(c=>c.verdict==='CHECK RULES'&&c.edge>=0.02&&!st.trades.some(t=>t.id===c.id))
+      const cands=(d.event_arbs||[]).map(r=>({id:'e-'+r.event,label:r.title,edge:r.edge,total:r.total_cost,verdict:r.verdict,legs:r.legs||[]}))
+        .filter(c=>c.verdict==='CHECK RULES'&&c.edge>=0.02&&c.legs.length>=3&&!st.trades.some(t=>t.id===c.id))
         // Two checks before any trade: (1) both orders can fill at that price
         // (liquidity), (2) both sides use matching settlement rules/deadline.
         // CHECK RULES verdict already requires both; close match alone = no trade.
@@ -466,27 +464,38 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       for(const c of cands.slice(0,3)){
         const stake=Math.min(st.bankroll*0.25,st.bankroll);
         if(stake<1)break;
-        const expected=stake*(c.edge/Math.max(c.total,0.01));
+        const count=Math.max(1,Math.floor(stake/Math.max(c.total,0.01)));
+        // Real orders: buy YES on every outcome in the user's own Kalshi.
+        for(const leg of c.legs){
+          await window.__kalshi.order(leg.ticker,'yes',Math.ceil(leg.yes_ask*100),count);
+        }
+        const expected=count*c.edge;
         st.trades.unshift({id:c.id,label:String(c.label).slice(0,60),stake:+stake.toFixed(2),
           expected:+expected.toFixed(2),when:new Date().toLocaleString()});
         st.earnings=+(st.earnings+expected).toFixed(2);
         st.bankroll=+(st.bankroll+expected).toFixed(2); // compound
       }
       save();
-      show('Automatic trading ON — entered '+Math.min(3,cands.length)+' verified locked-edge paper trade(s). Earnings compound into your balance.');
+      show('Automatic trading ON — entered '+Math.min(3,cands.length)+' verified locked-edge real trade(s) in your Kalshi account. Earnings compound.');
     }catch(_){show('Automatic trading ON — scanner feed unavailable this minute, retrying.');}
   }
   $('autoStart').onclick=()=>{
+    if(!(window.__kalshi&&window.__kalshi.connected)){
+      $('autoStatus').textContent='Real money only — connect your Kalshi account below first.';
+      document.getElementById('connect').scrollIntoView({behavior:'smooth'});return;}
+    if(!window.__kalshi.realMode){
+      $('autoStatus').textContent='Turn on "Trade with real money in my Kalshi account" below, then start.';
+      document.getElementById('connect').scrollIntoView({behavior:'smooth'});return;}
     const amt=+$('autoAmt').value;
     if(st.bankroll<=0){
       if(!(amt>=1)){$('autoStatus').textContent='Input your money amount first.';$('autoAmt').focus();return;}
       st.bankroll=amt;
     }else if(amt>=1){st.bankroll=+(st.bankroll+amt).toFixed(2);}
     st.running=true; save();
-    show('Automatic trading ON with '+usd(st.bankroll)+' (paper). Checking the scanner now and every minute.');
+    show('Automatic trading ON with '+usd(st.bankroll)+' real money in your Kalshi account. Checking the scanner now and every minute.');
     tick();
   };
-  $('autoStop').onclick=()=>{st.running=false;save();show('Automatic trading stopped. Balance and paper earnings stay on your profile.');};
+  $('autoStop').onclick=()=>{st.running=false;save();show('Automatic trading stopped. Balance and earnings stay on your profile.');};
   setInterval(tick,60000);
   show(st.running?'Automatic trading ON — checking every minute.':undefined);
   if(st.running)tick();
@@ -557,12 +566,12 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const b=await window.__kalshi.balance();
       localStorage.setItem(KEY,JSON.stringify(conn));
       $('kalshiPriv').value='';
-      show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Turn on real mode above when you are ready — practice mode stays on until you do.');
+      show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Turn on real mode and start automatic trading when you are ready.');
     }catch(e){conn=null;show('Could not connect: '+e.message+'. Check the Key ID and private key, then try again.');}
   };
   $('kalshiDisconnect').onclick=()=>{
     conn=null;localStorage.removeItem(KEY);$('realMode').checked=false;
-    show('Disconnected. Key removed from this device. Practice mode only.');
+    show('Disconnected. Key removed from this device.');
   };
   if(conn){window.__kalshi.balance().then(b=>
     show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'.'))
