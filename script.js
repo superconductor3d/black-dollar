@@ -563,7 +563,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     const {key,alg}=await importKalshiKey(conn.priv);
     const sig=await crypto.subtle.sign(alg,key,msg);
     const sigB64=btoa(String.fromCharCode(...new Uint8Array(sig)));
-    const r=await fetch('https://api.elections.kalshi.com'+path,{
+    const r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/kalshi-proxy?path='+encodeURIComponent(path),{
       method,headers:{'KALSHI-ACCESS-KEY':conn.keyId,'KALSHI-ACCESS-SIGNATURE':sigB64,
       'KALSHI-ACCESS-TIMESTAMP':ts,'Content-Type':'application/json'},
       body:body?JSON.stringify(body):undefined});
