@@ -307,3 +307,65 @@ window.__cardSpin={get rotY(){return rotY},get velY(){return velY},get dragging(
 b.style.display='none';
 window.addEventListener('scroll',()=>{b.style.display=window.scrollY>600?'block':'none';},{passive:true});
 b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
+
+// User profiles: card first for everyone, sign up below, each profile has
+// its own separate card/payment/balance. Device-local accounts for now.
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('signupBtn'))return;
+  const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d));}catch(_){return d;}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}};
+  let accounts=load('blackDollarAccounts',{});
+  let session=localStorage.getItem('blackDollarSession')||'';
+  async function hash(t){
+    try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('blackdollar:'+t));
+      return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+    catch(_){let x=0;for(const c of t)x=(x*31+c.charCodeAt(0))>>>0;return 'h'+x;}
+  }
+  function snapshot(){
+    return {pay:load('blackDollarPay',{}),bals:load('blackDollarCryptoBalances',{}),
+            coin:localStorage.getItem('blackDollarCoin')||'BTC',
+            loadedKey:localStorage.getItem('blackDollarLoadedKey')||''};
+  }
+  function applyProfile(p){
+    save('blackDollarPay',p.pay||{}); save('blackDollarCryptoBalances',p.bals||{});
+    localStorage.setItem('blackDollarCoin',p.coin||'BTC');
+    localStorage.setItem('blackDollarLoadedKey',p.loadedKey||'');
+  }
+  function status(){
+    $('acctStatus').textContent=session?
+      ('Logged in as '+session+' — this is your separate card and profile. Your payment method and balance are yours only.'):
+      'Use the card first — no account needed. Sign up below to save your own separate card and profile on this device.';
+    $('logoutBtn').style.display=session?'':'none';
+    $('signupBtn').style.display=session?'none':'';
+    $('loginBtn').style.display=session?'none':'';
+  }
+  // keep the logged-in profile saved as they use the card
+  setInterval(()=>{if(session&&accounts[session]){accounts[session].profile=snapshot();save('blackDollarAccounts',accounts);}},3000);
+  $('signupBtn').onclick=async()=>{
+    const u=$('acctUser').value.trim().toLowerCase(), pw=$('acctPass').value;
+    if(u.length<3){$('acctStatus').textContent='Choose a username, at least 3 characters.';return;}
+    if(pw.length<6){$('acctStatus').textContent='Choose a password, at least 6 characters. Never reuse a bank or email password.';return;}
+    if(accounts[u]){$('acctStatus').textContent='That username already has a profile on this device. Log in instead.';return;}
+    accounts[u]={hash:await hash(pw),profile:snapshot()};
+    save('blackDollarAccounts',accounts);
+    session=u; localStorage.setItem('blackDollarSession',u);
+    $('acctStatus').textContent='Profile created — welcome, '+u+'. Now set up your payment method above and this account is yours to use.';
+    status();
+  };
+  $('loginBtn').onclick=async()=>{
+    const u=$('acctUser').value.trim().toLowerCase(), pw=$('acctPass').value;
+    if(!accounts[u]){$('acctStatus').textContent='No profile with that username on this device. Create one below.';return;}
+    if(accounts[u].hash!==await hash(pw)){$('acctStatus').textContent='Wrong password for that profile.';return;}
+    session=u; localStorage.setItem('blackDollarSession',u);
+    applyProfile(accounts[u].profile||{});
+    location.reload();
+  };
+  $('logoutBtn').onclick=()=>{
+    if(session&&accounts[session]){accounts[session].profile=snapshot();save('blackDollarAccounts',accounts);}
+    session=''; localStorage.removeItem('blackDollarSession');
+    applyProfile({pay:{},bals:{},coin:'BTC',loadedKey:''});
+    location.reload();
+  };
+  status();
+})();

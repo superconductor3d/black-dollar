@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20"><style>
+<link rel="stylesheet" href="style.css?v=21"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=20"><style>
+</style><link rel="stylesheet" href="redesign.css?v=21"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -99,6 +99,14 @@ input,button{box-sizing:border-box}
 <button class="btn big" id="savePay" type="button" style="width:100%">Save My Payment Method</button>
 <p class="note" id="payMsg" role="status">Your information stays on your device. The card, QR, and pay button use only what you enter.</p>
 </div>
+</section>
+<section id="account">
+<h3 style="color:#fff;margin:22px 0 10px">Your Profile</h3>
+<p class="note" id="acctStatus">Use the card first — no account needed. Sign up below to save your own separate card and profile on this device.</p>
+<label style="display:block;color:#9a9a9a;margin:8px 0">Username<input id="acctUser" type="text" autocomplete="username" placeholder="Choose a username" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
+<label style="display:block;color:#9a9a9a;margin:8px 0">Password<input id="acctPass" type="password" autocomplete="current-password" placeholder="Choose a password" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
+<div class="btns"><button class="btn big" id="signupBtn" type="button">Create My Profile</button><button class="btn big" id="loginBtn" type="button">Log In</button><button class="btn big" id="logoutBtn" type="button" style="display:none">Log Out</button></div>
+<p class="note">Each profile has its own separate card, payment method, and balance. Profiles live on this device only for now — a real account system with a server comes with the licensed provider. Never reuse a bank or email password here.</p>
 </section>
 <section id="load"><h2>Load Card With Scanner Earnings — In Crypto</h2>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
@@ -174,13 +182,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v20 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v21 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=20"></script>
+<script src="script.js?v=21"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
