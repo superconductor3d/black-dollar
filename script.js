@@ -658,11 +658,19 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   $('avatarFile').onchange=onAvatar;
   if($('avatarFile2'))$('avatarFile2').onchange=onAvatar;
   async function showBalance(){
+    let kalshi=null,poly=null;
     if(window.__kalshi&&window.__kalshi.connected){
-      try{const b=await window.__kalshi.balance();
-        $('bigBalance').textContent='$'+((b.balance||0)/100).toFixed(2);
-        $('balanceNote').textContent='Your Kalshi balance, real money.';
-        return;}catch(_){}
+      try{const b=await window.__kalshi.balance();kalshi=(b.balance||0)/100;}catch(_){}
+    }
+    if(window.__polymarket&&window.__polymarket.connected){
+      try{poly=await window.__polymarket.balance();}catch(_){}
+    }
+    if(kalshi!==null||poly!==null){
+      const combined=(kalshi||0)+(poly||0);
+      $('bigBalance').textContent='$'+combined.toFixed(2);
+      $('balanceNote').textContent='Combined balance, real money.';
+      $('combinedNote').textContent='Kalshi $'+(kalshi||0).toFixed(2)+' + Polymarket $'+(poly||0).toFixed(2);
+      return;
     }
     const bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}');
     let card=0;for(const k in bals)card+=+bals[k]||0;
