@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
     const v = req.headers.get(h);
     if (v) headers[h.toUpperCase()] = v;
   }
-  const r = await fetch("https://api.elections.kalshi.com" + path, {
+  const r = await fetch("https://external-api.kalshi.com" + path, {
     method: req.method,
     headers,
     body: req.method === "POST" ? await req.text() : undefined,
