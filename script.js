@@ -171,3 +171,79 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{spinTo(Math.round(rotY/360)*
   }
   draw();setInterval(draw,60000);
 })();
+
+// Donor profile / referral (local demo; real balances via licensed provider)
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('donorName')) return;
+  const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const cleanHandle=h=>(h||'').trim().toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9_.-]/g,'').slice(0,30)||'yourhandle';
+  let profile={name:'',handle:''}, ledger=[];
+  try{profile=JSON.parse(localStorage.getItem('blackDollarDonor')||'{}');ledger=JSON.parse(localStorage.getItem('blackDollarLedger')||'[]');}catch(_){}
+  if(profile.name)$('donorName').value=profile.name;
+  if(profile.handle)$('donorHandle').value=profile.handle;
+  const incoming=new URLSearchParams(location.search).get('ref');
+  if(incoming){const b=$('refBanner');b.hidden=false;b.textContent='You arrived through @'+cleanHandle(incoming)+'’s Black Dollar card. Donate on GoFundMe or Cash App, or create your own profile below.';}
+  function referralLink(){
+    const h=cleanHandle($('donorHandle').value);
+    return location.origin+location.pathname+'?ref='+encodeURIComponent(h)+'#donor';
+  }
+  function render(){
+    const name=($('donorName').value.trim()||'Your Name');
+    const h=cleanHandle($('donorHandle').value);
+    $('donorCardName').textContent=name;
+    $('donorCardHandle').textContent='@'+h;
+    const link=referralLink();
+    $('donorLink').value=link;
+    $('donorQr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(link);
+    $('donorGoFundMe').href='https://www.gofundme.com/f/black-star-generator-phase-1-bench-test?ref='+encodeURIComponent(h);
+    const donors=Math.max(0,+$('calcDonors').value||0), avg=Math.max(0,+$('calcAvg').value||0);
+    $('calcTotal').textContent=money(donors*avg);
+    $('calcEarn').textContent=money(donors*avg*0.10);
+    const bal=ledger.reduce((s,e)=>s+(+e.credit||0),0);
+    $('demoBalance').textContent=money(bal);
+    $('demoLedger').innerHTML=ledger.length?ledger.map(e=>'<li>'+e.date+' — donation '+money(e.donation)+' → 10% credit '+money(e.credit)+'</li>').join(''):'<li>No entries yet.</li>';
+  }
+  ['donorName','donorHandle','calcDonors','calcAvg'].forEach(id=>$(id).addEventListener('input',render));
+  $('saveDonor').onclick=()=>{
+    profile={name:$('donorName').value.trim(),handle:cleanHandle($('donorHandle').value)};
+    try{localStorage.setItem('blackDollarDonor',JSON.stringify(profile));}catch(_){}
+    $('donorMsg').textContent='Profile saved on this device: @'+profile.handle+'. Share your card or link to bring in donors.';
+    render();
+  };
+  $('copyDonor').onclick=async()=>{
+    try{await navigator.clipboard.writeText(referralLink());$('donorMsg').textContent='Referral link copied.';}
+    catch(_){$('donorLink').select();document.execCommand&&document.execCommand('copy');$('donorMsg').textContent='Referral link ready to copy.';}
+  };
+  $('shareDonor').onclick=async()=>{
+    const data={title:'Black Dollar Card — Superconductor 3D LLC',text:'Superconductor 3D LLC — support Black Star through my Black Dollar card:',url:referralLink()};
+    if(navigator.share){try{await navigator.share(data);}catch(_){}}
+    else{$('copyDonor').click();}
+  };
+  $('addDemo').onclick=()=>{
+    const amt=Math.max(1,+$('demoAmt').value||25);
+    ledger.unshift({date:new Date().toLocaleDateString(),donation:amt,credit:+(amt*0.10).toFixed(2)});
+    try{localStorage.setItem('blackDollarLedger',JSON.stringify(ledger));}catch(_){}
+    render();
+  };
+  $('clearDemo').onclick=()=>{ledger=[];try{localStorage.removeItem('blackDollarLedger');}catch(_){}render();};
+  render();
+})();
+
+// Death benefit beneficiary — local record
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('benName')) return;
+  try{const b=JSON.parse(localStorage.getItem('blackDollarBeneficiary')||'{}');
+    if(b.name)$('benName').value=b.name; if(b.rel)$('benRel').value=b.rel; if(b.share)$('benShare').value=b.share;
+    if(b.name)$('benMsg').textContent='Beneficiary on this device: '+b.name+' ('+(b.share||100)+'%).';
+  }catch(_){}
+  $('saveBen').addEventListener('click',()=>{
+    const b={name:$('benName').value.trim(),rel:$('benRel').value.trim(),share:Math.min(100,Math.max(1,+$('benShare').value||100))};
+    if(!b.name){$('benMsg').textContent='Enter beneficiary name.';return;}
+    localStorage.setItem('blackDollarBeneficiary',JSON.stringify(b));
+    $('benMsg').textContent='Beneficiary saved on this device: '+b.name+' ('+b.share+'%). Official designation completes with the licensed carrier.';
+  });
+})();
+
+
