@@ -1,11 +1,50 @@
 // Black Dollar card QR generator
+function payUrl(a){
+  const p=window.__payInfo||{};
+  const h=(p.handle||'').trim().replace(/^[@$]+/,'');
+  if(!h) return location.href.split('#')[0];
+  if(p.method==='paypal') return 'https://paypal.me/'+encodeURIComponent(h)+'/'+a;
+  if(p.method==='venmo') return 'https://venmo.com/u/'+encodeURIComponent(h)+'?txn=pay&amount='+a;
+  if(p.method==='crypto') return p.handle.trim();
+  if(p.method==='link') return p.handle.trim();
+  return 'https://cash.app/$'+encodeURIComponent(h)+'/'+a;
+}
 function setAmt(a){
   a=Math.max(1,Math.round(+a||25));
   window.__amtUSD=a;document.querySelectorAll('.amt').forEach(e=>e.textContent='$'+a+(window.__coinEquiv?' · '+window.__coinEquiv(a):''));
-  const u='https://cash.app/'+(window.__payTag||'$jawanzaycharles')+'/'+a;
-  document.getElementById('pay').href=u;
+  const u=payUrl(a);
+  const payBtn=document.getElementById('pay');
+  const p=window.__payInfo||{};
+  if(p.handle){payBtn.href=u;payBtn.textContent=({cashapp:'Cash App',paypal:'PayPal',venmo:'Venmo',crypto:'Crypto Wallet',link:'Pay'})[p.method||'cashapp']+' — Pay $'+a;}
   document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u));
 }
+// User adds their own payment method; nothing of the owner's is used.
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('payMethod')) return;
+  let p={}; try{p=JSON.parse(localStorage.getItem('blackDollarPay')||'{}');}catch(_){}
+  const labels={cashapp:['Your $Cashtag','$yourcashtag'],paypal:['Your PayPal.me name','yourname'],venmo:['Your Venmo username','@yourname'],crypto:['Your wallet address','Paste wallet address'],link:['Your payment link','https://...']};
+  function apply(){
+    window.__payInfo=p;
+    document.querySelectorAll('.holderDisplay').forEach(e=>e.textContent=p.name||'Your Name');
+    const h=(p.handle||'').trim();
+    document.querySelectorAll('.tagDisplay').forEach(e=>e.textContent=h?((p.method==='cashapp'?'$':p.method==='venmo'?'@':'')+h.replace(/^[@$]+/,'')):'@yourhandle');
+    setAmt(window.__amtUSD||25);
+  }
+  function syncLabel(){const l=labels[$('payMethod').value];$('payHandleLabel').textContent=l[0];$('payHandle').placeholder=l[1];}
+  if(p.name)$('payName').value=p.name;
+  if(p.method)$('payMethod').value=p.method;
+  if(p.handle)$('payHandle').value=p.handle;
+  syncLabel(); apply();
+  $('payMethod').addEventListener('change',syncLabel);
+  $('savePay').onclick=()=>{
+    p={name:$('payName').value.trim(),method:$('payMethod').value,handle:$('payHandle').value.trim()};
+    if(!p.handle){$('payMsg').textContent='Enter your payment handle, address, or link first.';return;}
+    try{localStorage.setItem('blackDollarPay',JSON.stringify(p));}catch(_){}
+    apply();
+    $('payMsg').textContent='Saved on your device. Your card, QR, and pay button now use your payment method — start trading below.';
+  };
+})();
 document.querySelectorAll('#amtBtns button').forEach(b=>b.onclick=()=>setAmt(b.dataset.a));
 document.getElementById('custom').oninput=e=>setAmt(e.target.value);
 setAmt(25);
