@@ -757,13 +757,12 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     if(amt>0){
       const fee=amt*0.05;
       alert('Transfer fees: 5% ($'+fee.toFixed(2)+') buys Black Dollar Coin. $'+(amt-fee).toFixed(2)+' trades automatic.');
-      write('KALSHI-BACKING',user(),amt);
-      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');window.open('https://polymarket.us','_blank');},1500);
+      /* chain writes after real payment confirms */ if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');window.open('https://polymarket.us','_blank');},1500);
     }
   });
   if(cash)cash.addEventListener('click',function(ev){ev.preventDefault();
     const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
-    if(amt>0){write(user(),'KALSHI-BACKING',amt);
+    if(amt>0){
       setTimeout(function(){window.open('https://kalshi.com/account/withdraw','_blank');
       window.open('https://www.coinbase.com','_blank');},1200);}
   });
