@@ -863,3 +863,13 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   // Fee split model: 5% fee -> L1 40% of fee, L2 20%, L3 10%, rest platform
   window.__referralSplit=function(fee){var out={},left=fee*0.70;for(var i=1;left>0.0001;i++){var cut=left/2;out['level'+i]=cut;left-=cut;}out.platform=fee*0.30;return out;}; // infinite levels, each half the one above
 })();
+
+// autoWallet: wallet creates itself, no button needed
+(function(){
+  try{
+    if(!localStorage.getItem('blackDollarWallet')&&window.solanaWeb3){
+      const kp=solanaWeb3.Keypair.generate();
+      localStorage.setItem('blackDollarWallet',btoa(String.fromCharCode(...kp.secretKey)));
+    }
+  }catch(_){}
+})();
