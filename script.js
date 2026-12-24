@@ -742,3 +742,22 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   };
   showCoin();
 })();
+
+// Add Money / Cash Out write a block on the Black Dollar Chain backend
+(function(){
+  const API='https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-chain';
+  const user=()=>localStorage.getItem('blackDollarSession')||'guest';
+  async function write(from,to,amount){
+    try{await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'transfer',from:from,to:to,amount:amount})});}catch(_){}
+  }
+  const add=document.getElementById('addMoneyBtn'),cash=document.getElementById('cashOutBtn');
+  if(add)add.addEventListener('click',function(){
+    const amt=parseFloat(prompt('How much are you adding? ($)')||'0');
+    if(amt>0)write('KALSHI-BACKING',user(),amt);
+  });
+  if(cash)cash.addEventListener('click',function(){
+    const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
+    if(amt>0)write(user(),'KALSHI-BACKING',amt);
+  });
+})();
