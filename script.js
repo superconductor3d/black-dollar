@@ -845,3 +845,5 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     }catch(e){alert('Buy failed — wallet needs SOL first.');return false;}
   };
 })();
+
+(function(){var b=document.getElementById('virtBtn');if(b)b.onclick=function(){document.getElementById('virtMsg').textContent='Coming after Stripe Issuing approval for Black Diamond Savings LLC.';};})();
