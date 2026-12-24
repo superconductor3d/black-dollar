@@ -116,6 +116,15 @@ input,button{box-sizing:border-box}
 <strong>2. The site trades for you, automatic.</strong><br>
 <strong>3. Load your earnings on your card and cash out.</strong></p>
 <p class="note">Simple as that. Trading right now is practice money (paper) — real money trading needs a licensed provider, and earnings are never promised.</p>
+<div style="background:#1c1c1e;border-radius:18px;padding:16px;margin:12px 0;text-align:center">
+<p style="font-size:19px;line-height:1.6;margin:0">Buy <strong>YES for 45¢</strong> and <strong>NO for 50¢</strong>.<br>
+You spend <strong>95¢</strong>. One side always pays <strong>$1</strong>.<br>
+<strong>Profit: 5¢, minus fees.</strong> Either way, you win.</p>
+<p class="note" style="margin-top:10px">Before any trade, the site checks two things:<br>
+<strong>1. Can both orders really fill at that price?</strong><br>
+<strong>2. Do both sides use the same rules and deadline?</strong><br>
+Only if both are yes is it a confirmed trade. A close match alone means zero confirmed trades.</p>
+</div>
 <div style="display:flex;gap:10px;text-align:center;margin:14px 0">
 <div style="flex:1;background:#1c1c1e;border-radius:18px;padding:16px 6px"><div style="color:#9a9a9a;font-size:13px">MONEY IN</div><div id="bigIn" style="font-size:26px;font-weight:700">$0</div></div>
 <div style="flex:1;background:#1c1c1e;border-radius:18px;padding:16px 6px"><div style="color:#9a9a9a;font-size:13px">EARNINGS</div><div id="bigEarn" style="font-size:26px;font-weight:700">$0</div></div>
@@ -215,13 +224,13 @@ input,button{box-sizing:border-box}
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v27 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v28 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=27"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=28"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}

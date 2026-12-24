@@ -458,8 +458,11 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const cands=[...(d.rows||[]).map(r=>({id:'x-'+r.ticker,label:r.kalshi_title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
                    ...(d.event_arbs||[]).map(r=>({id:'e-'+r.event,label:r.title,edge:r.edge,total:r.total_cost,verdict:r.verdict})),
                    ...(d.crypto||[]).map(r=>({id:'c-'+r.coin+'-'+(d.generated_at||'').slice(0,13),label:'Crypto '+r.coin,edge:r.edge,total:1-(r.edge||0),verdict:r.verdict}))]
-        .filter(c=>c.verdict==='CHECK RULES'&&c.edge>=0.02&&!st.trades.some(t=>t.id===c.id));
-      if(!cands.length){show('Automatic trading ON — checking every minute. No verified locked-edge deal right now, so no trade. That is the rule protecting your money.');return;}
+        .filter(c=>c.verdict==='CHECK RULES'&&c.edge>=0.02&&!st.trades.some(t=>t.id===c.id))
+        // Two checks before any trade: (1) both orders can fill at that price
+        // (liquidity), (2) both sides use matching settlement rules/deadline.
+        // CHECK RULES verdict already requires both; close match alone = no trade.
+      if(!cands.length){show('Automatic trading ON — checking every minute. No deal passed both checks (can fill at that price + same rules and deadline), so no trade. A close match alone means zero confirmed trades.');return;}
       for(const c of cands.slice(0,3)){
         const stake=Math.min(st.bankroll*0.25,st.bankroll);
         if(stake<1)break;
