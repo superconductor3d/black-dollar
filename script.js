@@ -761,9 +761,11 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');window.open('https://polymarket.us','_blank');},1500);
     }
   });
-  if(cash)cash.addEventListener('click',function(){
+  if(cash)cash.addEventListener('click',function(ev){ev.preventDefault();
     const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
-    if(amt>0)write(user(),'KALSHI-BACKING',amt);
+    if(amt>0){write(user(),'KALSHI-BACKING',amt);
+      setTimeout(function(){window.open('https://kalshi.com/account/withdraw','_blank');
+      window.open('https://www.coinbase.com','_blank');},1200);}
   });
 })();
 
