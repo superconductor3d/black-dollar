@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Black Dollar Admin</title>
+<style>body{background:#000;color:#fff;font-family:-apple-system,sans-serif;margin:0;padding:20px}h1{font-size:24px}.card{background:#1c1c1e;border-radius:16px;padding:16px;margin:12px 0;word-break:break-all}.muted{color:#9a9a9a;font-size:13px}button{background:#22c55e;color:#000;border:0;border-radius:999px;padding:12px 20px;font-weight:900}</style></head>
+<body><h1>◆ Black Dollar Backend</h1><div id="gate"></div><div id="out"></div>
+<script>
+const API='https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-chain';
+const user=localStorage.getItem('blackDollarSession');
+if(user!=='jawanzacharles'){
+ document.getElementById('gate').innerHTML='<p class="muted">Admin only. Sign in on the main site as jawanzacharles first, then come back.</p><a href="./" style="color:#22c55e;font-weight:800">Go sign in</a>';
+}else{
+ document.getElementById('gate').innerHTML='<p class="muted">Signed in as @'+user+'</p><button onclick="load()">Refresh</button>';
+ load();
+}
+async function load(){
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'chain'})});
+ const d=await r.json();const blocks=d.blocks||[];
+ let html='<div class="card"><b>'+blocks.length+' blocks</b> on the Black Dollar Chain</div>';
+ for(const b of blocks){
+  html+='<div class="card"><b>Block #'+b.block_no+'</b> <span class="muted">'+new Date(b.created_at).toLocaleString()+'</span><br>'+
+  (b.data?('<b>'+b.data.amount+' BDC</b> · '+b.data.from_addr+' → '+b.data.to_addr+'<br>'):'')+
+  '<span class="muted">hash '+b.hash+'<br>prev '+b.prev_hash+'<br>nonce '+b.nonce+'</span></div>';
+ }
+ document.getElementById('out').innerHTML=html;
+}
+</script></body></html>
