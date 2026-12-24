@@ -508,3 +508,64 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   }
   upd(); setInterval(upd,3000);
 })();
+
+// Connect your own Kalshi account: key stays on device, trades in user's account.
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('kalshiConnect'))return;
+  const KEY='blackDollarKalshi';
+  let conn=null; try{conn=JSON.parse(localStorage.getItem(KEY)||'null');}catch(_){}
+  function pemToBuf(pem){
+    const b64=pem.replace(/-----BEGIN [^-]+-----/,'').replace(/-----END [^-]+-----/,'').replace(/\s+/g,'');
+    const bin=atob(b64),buf=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+    return buf.buffer;
+  }
+  async function kalshi(path,method,body){
+    const ts=Date.now().toString();
+    const msg=new TextEncoder().encode(ts+method+path.split('?')[0]);
+    const key=await crypto.subtle.importKey('pkcs8',pemToBuf(conn.priv),
+      {name:'RSA-PSS',hash:'SHA-256'},false,['sign']);
+    const sig=await crypto.subtle.sign({name:'RSA-PSS',saltLength:32},key,msg);
+    const sigB64=btoa(String.fromCharCode(...new Uint8Array(sig)));
+    const r=await fetch('https://api.elections.kalshi.com'+path,{
+      method,headers:{'KALSHI-ACCESS-KEY':conn.keyId,'KALSHI-ACCESS-SIGNATURE':sigB64,
+      'KALSHI-ACCESS-TIMESTAMP':ts,'Content-Type':'application/json'},
+      body:body?JSON.stringify(body):undefined});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error&&d.error.message||('Kalshi error '+r.status));
+    return d;
+  }
+  window.__kalshi={get connected(){return !!conn;},
+    get realMode(){return !!conn&&$('realMode').checked;},
+    balance:()=>kalshi('/trade-api/v2/portfolio/balance','GET'),
+    order:(ticker,side,priceCents,count)=>kalshi('/trade-api/v2/portfolio/orders','POST',
+      {ticker,action:'buy',side,type:'limit',yes_price:side==='yes'?priceCents:undefined,
+       no_price:side==='no'?priceCents:undefined,count})};
+  function show(msg){
+    $('kalshiDisconnect').style.display=conn?'':'none';
+    $('kalshiConnect').style.display=conn?'none':'';
+    $('realMode').disabled=!conn;
+    if(msg)$('kalshiStatus').textContent=msg;
+  }
+  $('kalshiConnect').onclick=async()=>{
+    const keyId=$('kalshiKeyId').value.trim(),priv=$('kalshiPriv').value.trim();
+    if(!keyId||!priv.includes('PRIVATE KEY')){$('kalshiStatus').textContent='Paste your Key ID and the whole private key first.';return;}
+    conn={keyId,priv};
+    $('kalshiStatus').textContent='Connecting to your Kalshi account…';
+    try{
+      const b=await window.__kalshi.balance();
+      localStorage.setItem(KEY,JSON.stringify(conn));
+      $('kalshiPriv').value='';
+      show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Turn on real mode above when you are ready — practice mode stays on until you do.');
+    }catch(e){conn=null;show('Could not connect: '+e.message+'. Check the Key ID and private key, then try again.');}
+  };
+  $('kalshiDisconnect').onclick=()=>{
+    conn=null;localStorage.removeItem(KEY);$('realMode').checked=false;
+    show('Disconnected. Key removed from this device. Practice mode only.');
+  };
+  if(conn){window.__kalshi.balance().then(b=>
+    show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'.'))
+    .catch(()=>show('Saved Kalshi key found, but balance check failed — reconnect if real mode will not start.'));}
+  else show();
+})();
