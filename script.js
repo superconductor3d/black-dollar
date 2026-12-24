@@ -638,3 +638,33 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     .catch(()=>show('Saved Polymarket address found, but balance check failed.'));}
   else show();
 })();
+
+// Avatar on top + big balance under card (Cash App style)
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('avatar'))return;
+  function showAvatar(){
+    const img=localStorage.getItem('blackDollarAvatar');
+    const user=localStorage.getItem('blackDollarSession')||'';
+    if(img){$('avatar').innerHTML='<img src="'+img+'" style="width:100%;height:100%;object-fit:cover" alt="Profile photo">';}
+    else{$('avatar').textContent=user?user[0].toUpperCase():'?';}
+  }
+  $('avatarFile').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{localStorage.setItem('blackDollarAvatar',r.result);}catch(_){}showAvatar();};
+    r.readAsDataURL(f);
+  };
+  async function showBalance(){
+    if(window.__kalshi&&window.__kalshi.connected){
+      try{const b=await window.__kalshi.balance();
+        $('bigBalance').textContent='$'+((b.balance||0)/100).toFixed(2);
+        $('balanceNote').textContent='Your Kalshi balance, real money.';
+        return;}catch(_){}
+    }
+    const bals=JSON.parse(localStorage.getItem('blackDollarCryptoBalances')||'{}');
+    let card=0;for(const k in bals)card+=+bals[k]||0;
+    $('bigBalance').textContent='$'+card.toFixed(2);
+  }
+  showAvatar();showBalance();setInterval(()=>{showAvatar();showBalance();},15000);
+})();
