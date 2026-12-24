@@ -499,6 +499,18 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   setInterval(tick,60000);
   show(st.running?'Automatic trading ON — checking every minute.':undefined);
   if(st.running)tick();
+  // Automatic trades for every user once an account is connected:
+  // connecting turns real mode on and starts the engine with their balance.
+  window.__autoStart=(balance)=>{
+    const rm=document.getElementById('realMode');
+    if(rm){rm.disabled=false;rm.checked=true;}
+    if(st.bankroll<=0&&balance>=1)st.bankroll=+balance.toFixed(2);
+    if(st.bankroll>=1&&!st.running){
+      st.running=true;save();
+      show('Automatic trading ON with '+usd(st.bankroll)+' real money. Checking every minute for verified locked-edge deals only.');
+      tick();
+    }
+  };
 })();
 
 // Big simple numbers: Money in / Earnings / On your card
@@ -592,15 +604,17 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const b=await window.__kalshi.balance();
       localStorage.setItem(KEY,JSON.stringify(conn));
       $('kalshiPriv').value='';
-      show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Turn on real mode and start automatic trading when you are ready.');
+      show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Automatic trading is ON.');
+      if(window.__autoStart)window.__autoStart((b.balance||0)/100);
     }catch(e){conn=null;show('Could not connect: '+e.message+'. Check the Key ID and private key, then try again.');}
   };
   $('kalshiDisconnect').onclick=()=>{
     conn=null;localStorage.removeItem(KEY);$('realMode').checked=false;
     show('Disconnected. Key removed from this device.');
   };
-  if(conn){window.__kalshi.balance().then(b=>
-    show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'.'))
+  if(conn){window.__kalshi.balance().then(b=>{
+    show('Connected. Your Kalshi balance: $'+((b.balance||0)/100).toFixed(2)+'. Automatic trading is ON.');
+    if(window.__autoStart)window.__autoStart((b.balance||0)/100);})
     .catch(()=>show('Saved Kalshi key found, but balance check failed — reconnect if real mode will not start.'));}
   else show();
 })();
