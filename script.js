@@ -68,12 +68,9 @@ function endDrag(e){
     // Grab, spin, let go: flick carries the card around, then auto-spin resumes.
     const turns=Math.min(1080,Math.max(360,Math.round(Math.abs(flickVel)*540/360)*360));
     spinTo(nearest+Math.sign(flickVel)*turns,Math.min(1800,700+turns),resumeSpin);
-  }else if(!moved && wasSpinning){
-    // Touch stops and flips (original behavior).
-    spinTo(nearest+180,800);
   }else if(!moved){
-    // Touch again resumes the spin (original behavior).
-    spinTo(Math.round(rotY/360)*360,600,resumeSpin);
+    // Touch flicks the card a full 360, then auto-spin resumes.
+    spinTo(Math.round(rotY/360)*360+360,900,resumeSpin);
   }else{
     spinTo(nearest,600,resumeSpin);
   }
