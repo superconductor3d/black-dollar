@@ -699,3 +699,34 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   const u=localStorage.getItem('blackDollarSession');
   if(u&&$('signInBtn'))$('signInBtn').textContent='@'+u;},15000);
 })();
+
+// Convert balance <-> Black Dollar Coin on the chain backend
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('convertCoin'))return;
+  const API='https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-chain';
+  const user=()=>localStorage.getItem('blackDollarSession')||'guest';
+  async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json();}
+  async function showCoin(){
+    try{const b=await call({action:'balance',address:user()});
+      $('coinNote').textContent=b.balance>0?('◆ '+Number(b.balance).toFixed(2)+' Black Dollar Coin'):'';
+    }catch(_){}
+  }
+  $('convertCoin').onclick=async()=>{
+    const amt=parseFloat(($('bigBalance').textContent||'').replace(/[^0-9.]/g,''))||0;
+    if(amt<=0){$('coinNote').textContent='No balance to convert yet.';return;}
+    $('coinNote').textContent='Converting…';
+    const r=await call({action:'transfer',from:'KALSHI-BACKING',to:user(),amount:amt});
+    $('coinNote').textContent=r.hash?('◆ '+amt.toFixed(2)+' Black Dollar Coin — block #'+r.block):'Convert failed, try again.';
+    showCoin();
+  };
+  $('convertBack').onclick=async()=>{
+    const b=await call({action:'balance',address:user()});
+    if(!(b.balance>0)){$('coinNote').textContent='No coin to convert back.';return;}
+    $('coinNote').textContent='Converting back…';
+    const r=await call({action:'transfer',from:user(),to:'KALSHI-BACKING',amount:b.balance});
+    $('coinNote').textContent=r.hash?('Back to $'+Number(b.balance).toFixed(2)+' dollars — block #'+r.block):'Convert back failed, try again.';
+    showCoin();
+  };
+  showCoin();
+})();
