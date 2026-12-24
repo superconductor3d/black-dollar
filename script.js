@@ -162,45 +162,38 @@ window.__cardSpin={get rotY(){return rotY},get velY(){return velY},get dragging(
     show();
     msg.textContent='Loaded '+fmtCoin(amt,coin)+' ('+usd(earningsUSD)+' paper/projected at 1 '+coin+' = '+usd(rate)+'). Card balance: '+fmtCoin(bals[coin],coin)+'. Not real money moved — real crypto loading needs your wallet address and a licensed provider. Crypto prices move.';
   };
-  // Cash out loaded earnings in Cash App, to the user's own $Cashtag.
-  const cashTag=document.getElementById('cashTag'), cashAmt=document.getElementById('cashAmt'),
+  // Cash out loaded earnings through whatever payment the user set up.
+  const cashAmt=document.getElementById('cashAmt'),
         cashBtn=document.getElementById('cashBtn'), cashMsg=document.getElementById('cashMsg'),
-        cashQr=document.getElementById('cashQr');
-  try{const p=JSON.parse(localStorage.getItem('blackDollarPay')||'{}');
-    if(p.method==='cashapp'&&p.handle)cashTag.value=p.handle;
-    const saved=localStorage.getItem('blackDollarCashTag'); if(saved)cashTag.value=saved;
-  }catch(_){}
+        cashQr=document.getElementById('cashQr'), cashDest=document.getElementById('cashDest');
+  const methodNames={cashapp:'Cash App',paypal:'PayPal',venmo:'Venmo',zelle:'Zelle',applepay:'Apple Pay',googlepay:'Google Pay',card:'Card',bank:'Bank Transfer',chime:'Chime',wise:'Wise',revolut:'Revolut',stripe:'Stripe',square:'Square',crypto:'Crypto Wallet',lightning:'Lightning',link:'Payment Link'};
+  function payInfo(){try{return JSON.parse(localStorage.getItem('blackDollarPay')||'{}');}catch(_){return{};}}
   function balanceUSD(){const r=prices[coin];return r?(bals[coin]||0)*r:0;}
-  function cashUrl(){
-    const tag=cashTag.value.trim().replace(/^\$+/,'');
-    const amt=Math.max(0,+(cashAmt.value||0));
-    return tag?'https://cash.app/$'+encodeURIComponent(tag)+(amt>0?'/'+amt.toFixed(2):''):'';
-  }
+  function destName(){const p=payInfo();return p.method==='custom'?(p.custom||'your payment method'):(methodNames[p.method]||'your payment method');}
   function syncCash(){
-    const bal=balanceUSD();
+    const p=payInfo(), bal=balanceUSD(), amt=Math.max(0,+(cashAmt.value||0));
     if(!cashAmt.value&&bal>0)cashAmt.value=bal.toFixed(2);
-    const u=cashUrl();
-    cashQr.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u||location.href.split('#')[0]);
-    document.querySelectorAll('.qrimg').forEach(e=>{if(u)e.src=cashQr.src;});
-    const amt=Math.max(0,+(cashAmt.value||0));
-    cashBtn.textContent=amt>0?'Cash Out $'+amt.toFixed(2)+' in Cash App':'Cash Out in Cash App';
+    cashDest.textContent=p.handle?('Cash out to your '+destName()+': '+p.handle):'Set up your payment method above first — cash out goes through whatever you set up.';
+    const u=(typeof payUrl==='function'&&p.handle)?payUrl(Math.max(0.01,amt||bal||1).toFixed(2)):location.href.split('#')[0];
+    cashQr.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u);
+    document.querySelectorAll('.qrimg').forEach(e=>{if(p.handle)e.src=cashQr.src;});
+    cashBtn.textContent=amt>0?('Cash Out $'+amt.toFixed(2)+' via '+destName()):'Cash Out';
   }
-  cashTag.addEventListener('input',syncCash);
   cashAmt.addEventListener('input',syncCash);
   setInterval(syncCash,3000); syncCash();
   cashBtn.onclick=()=>{
-    const tag=cashTag.value.trim().replace(/^\$+/,'');
-    const amt=+(cashAmt.value||0), bal=balanceUSD(), rate=prices[coin];
-    if(!tag){cashMsg.textContent='Enter your own $Cashtag first — cash out goes to you, nobody else.';cashTag.focus();return;}
+    const p=payInfo(), amt=+(cashAmt.value||0), bal=balanceUSD(), rate=prices[coin];
+    if(!p.handle){cashMsg.textContent='Set up your payment method above first — cash out goes through whatever you set up, to you only.';document.getElementById('paysetup').scrollIntoView({behavior:'smooth'});return;}
     if(!rate){cashMsg.textContent='Live '+coin+' price not loaded yet — try again in a few seconds.';return;}
     if(amt<=0){cashMsg.textContent='Load earnings onto the card first, then cash out.';return;}
     if(amt>bal+0.005){cashMsg.textContent='That is more than your loaded balance ('+usd(bal)+' paper/projected). Cash out up to that amount.';return;}
-    localStorage.setItem('blackDollarCashTag','$'+tag);
+    const outUrl=payUrl(amt.toFixed(2));
     bals[coin]=+Math.max(0,(bals[coin]||0)-amt/rate).toFixed(10);
     localStorage.setItem('blackDollarCryptoBalances',JSON.stringify(bals));
-    const outUrl=cashUrl(); show(); cashAmt.value=''; syncCash();
-    cashMsg.textContent='Opening Cash App to $'+tag+' for $'+amt.toFixed(2)+'. Paper/projected earnings — real earnings so far: $0, and this site cannot move real money. A real payout needs real funded trading and a licensed provider.';
-    window.open(outUrl,'_blank','noopener');
+    show(); cashAmt.value=''; syncCash();
+    cashMsg.textContent='Cashing out $'+amt.toFixed(2)+' via your '+destName()+' ('+p.handle+'). Paper/projected earnings — real earnings so far: $0, and this site cannot move real money. A real payout needs real funded trading and a licensed provider.';
+    if(/^https?:\/\//i.test(outUrl))window.open(outUrl,'_blank','noopener');
+    else if(navigator.clipboard)navigator.clipboard.writeText(outUrl).catch(()=>{});
   };
 })();
 

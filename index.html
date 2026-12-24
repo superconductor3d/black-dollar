@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19"><style>
+<link rel="stylesheet" href="style.css?v=20"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=19"><style>
+</style><link rel="stylesheet" href="redesign.css?v=20"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -105,13 +105,12 @@ input,button{box-sizing:border-box}
 <p>Card balance loaded so far: <strong class="cardbal">0 BTC</strong> <span class="cardbalusd">≈ $0.00</span></p>
 <p class="note" id="earnCoin"></p>
 <div class="btns"><button class="btn big" id="loadBtn" type="button">Load Earnings Onto Card</button></div>
-<h3 style="color:#fff;margin:22px 0 10px">Cash Out Earnings in Cash App</h3>
-<label style="display:block;color:#9a9a9a;margin:8px 0">Your $Cashtag<input id="cashTag" type="text" placeholder="$yourcashtag" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
+<h3 style="color:#fff;margin:22px 0 10px">Cash Out Earnings</h3>
+<p class="note" id="cashDest">Cash out through whatever payment you set up above.</p>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Cash-out amount (USD)<input id="cashAmt" type="number" min="0" step="0.01" placeholder="0.00" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
-<div style="text-align:center;margin:12px 0"><img id="cashQr" alt="Cash App cash-out QR code" style="width:160px;height:160px;background:#fff;border-radius:16px;padding:8px;box-sizing:border-box"></div>
-<div class="btns"><button class="btn big" id="cashBtn" type="button">Cash Out in Cash App</button></div>
-<p class="note" id="cashMsg" role="status">Cash out opens Cash App to your own $Cashtag for the amount above, and the card QR updates to match. Earnings here are paper/projected — real earnings so far: $0. This site cannot move real money; a real payout needs real funded trading and a licensed provider.</p>
-<p class="note" id="loadMsg">Paper/projected earnings from the scanner — not real money moved. Real earnings so far: $0 (Kalshi balance $10, no trades yet). Real loading needs a licensed provider and funded trading accounts.</p>
+<div style="text-align:center;margin:12px 0"><img id="cashQr" alt="Cash-out QR code" style="width:160px;height:160px;background:#fff;border-radius:16px;padding:8px;box-sizing:border-box"></div>
+<div class="btns"><button class="btn big" id="cashBtn" type="button">Cash Out</button></div>
+<p class="note" id="cashMsg" role="status">Cash out goes through the payment method you set up, for the amount above, and the QR updates to match. Earnings here are paper/projected — real earnings so far: $0. This site cannot move real money; a real payout needs real funded trading and a licensed provider.</p>
 </section>
 
 <section id="charts"><h2>Charts &amp; Analysis</h2>
@@ -175,13 +174,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v19 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v20 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Dollar</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
