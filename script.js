@@ -111,9 +111,9 @@ flip.addEventListener('pointerdown',e=>{e.preventDefault();try{flip.setPointerCa
 flip.addEventListener('pointermove',e=>{if(dragging){e.preventDefault();drag(e.clientX,e.clientY);}});
 flip.addEventListener('pointerup',e=>{e.preventDefault();release();});
 flip.addEventListener('pointercancel',release);
-flip.addEventListener('touchstart',e=>{const t=e.touches[0];grab(t.clientX,t.clientY);},{passive:true});
-flip.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];drag(t.clientX,t.clientY);},{passive:false});
-flip.addEventListener('touchend',e=>{e.preventDefault();release();},{passive:false});
+
+
+
 flip.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=1.5;}
   if(e.key==='ArrowLeft'){e.preventDefault();velY=-1.5;}
