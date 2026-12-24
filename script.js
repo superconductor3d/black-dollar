@@ -11,88 +11,77 @@ document.getElementById('custom').oninput=e=>setAmt(e.target.value);
 setAmt(25);
 
 
-// Card spins and rotates like before: drag rotates it in 3D following the
-// finger (full turns), flick = spin with momentum, tap = flip to other
-// side. Springs settle flat on nearest face, centered.
+// Original Black Star site spin code, brought back at Jawanza's direction
+// (2026-12-23): continuous slow spin (CSS cardspin 9s on .flip-wrap.spinning),
+// touch stops and flips, touch again resumes. Drag rotates in 3D, flick spins.
+// New dark color/design kept; only the spin code is the original.
 const flip=document.getElementById('flipCard');
 const flipInner=document.getElementById('flipInner');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let rotX=0, rotY=0, velX=0, velY=0, dragging=false, moved=false;
-let startX=0,startY=0,startT=0,lastX=0,lastT=0,flickVel=0,suppressClick=false;
+let rotX=0, rotY=0, dragging=false, moved=false, wasSpinning=true;
+let startX=0,startY=0,startT=0,lastX=0,lastY=0,lastT=0,flickVel=0,suppressClick=false,spinAnim=null;
 function render(){
   flipInner.style.transform='rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg)';
-  flip.style.setProperty('--mx',(50+rotY*1.6)+'%');
-  flip.style.setProperty('--my',(50-rotX*1.6)+'%');
 }
-let spinAnim=null, autoSpin=!reduced, resumeAt=0, lastFrame=performance.now();
-function spinTo(target,dur){
-  if(reduced){rotY=target%360;rotX=0;render();return;}
-  spinAnim={fromY:rotY,fromX:rotX,toY:target,t0:performance.now(),dur:dur||900};
-}
-function loop(t){
-  const dt=Math.min(50,t-lastFrame); lastFrame=t;
-  if(autoSpin && !dragging && !spinAnim && t>=resumeAt){
-    // Continuous spin like before: one full turn every 9 seconds.
-    rotY=(rotY+dt*0.04)%360; rotX*=0.95; render();
-  }
-  if(spinAnim && !dragging){
+function spinTo(target,dur,done){
+  spinAnim={fromY:rotY,fromX:rotX,toY:target,t0:performance.now(),dur:dur||900,done:done};
+  requestAnimationFrame(function step(t){
+    if(!spinAnim) return;
     const k=Math.min(1,(t-spinAnim.t0)/spinAnim.dur);
     const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
     rotY=spinAnim.fromY+(spinAnim.toY-spinAnim.fromY)*e;
     rotX=spinAnim.fromX*(1-e);
-    if(k>=1){rotY=spinAnim.toY%360;rotX=0;spinAnim=null;}
     render();
-  }
-  requestAnimationFrame(loop);
+    if(k<1) requestAnimationFrame(step);
+    else{rotY=spinAnim.toY%360;rotX=0;const d=spinAnim.done;spinAnim=null;render();if(d)d();}
+  });
 }
-requestAnimationFrame(loop); render();
-let lastY=0;
-function dragRotate(e){
-  const dx=e.clientX-lastX, dy=e.clientY-lastY;
-  rotY+=dx*0.55;
-  rotX=Math.max(-55,Math.min(55,rotX-dy*0.35));
-  render();
-}
+function resumeSpin(){ rotX=0; rotY=0; render(); flip.classList.add('spinning'); }
+flip.classList.add('spinning'); render();
 flip.addEventListener('pointerdown',e=>{
-  dragging=true; moved=false; velX=0; velY=0; flickVel=0; spinAnim=null; resumeAt=Infinity;
+  wasSpinning=flip.classList.contains('spinning');
+  flip.classList.remove('spinning');
+  dragging=true; moved=false; flickVel=0; spinAnim=null;
   startX=lastX=e.clientX; startY=lastY=e.clientY; startT=lastT=performance.now();
   try{flip.setPointerCapture(e.pointerId);}catch(_){}
 });
 flip.addEventListener('pointermove',e=>{
   if(!dragging) return;
   const now=performance.now(), dt=Math.max(1,now-lastT);
-  flickVel=(e.clientX-lastX)/dt; // px/ms
+  flickVel=(e.clientX-lastX)/dt;
   if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) moved=true;
-  dragRotate(e);
+  rotY+=(e.clientX-lastX)*0.55;
+  rotX=Math.max(-55,Math.min(55,rotX-(e.clientY-lastY)*0.35));
+  render();
   lastX=e.clientX; lastY=e.clientY; lastT=now;
 });
 function endDrag(e){
-  if(!dragging) return; dragging=false; suppressClick=true; resumeAt=performance.now()+3000;
+  if(!dragging) return; dragging=false; suppressClick=true;
   const quick=performance.now()-startT<400;
   const nearest=Math.round(rotY/180)*180;
   if(moved && quick && Math.abs(flickVel)>0.45){
-    // Flick: full spin(s) in flick direction, settles on a face.
     const turns=Math.abs(flickVel)>1.1?720:360;
-    spinTo(nearest+Math.sign(flickVel)*turns,1100);
-  }else if(!moved){
-    // Tap: flip to the other side and stay there.
+    spinTo(nearest+Math.sign(flickVel)*turns,1100,resumeSpin);
+  }else if(!moved && wasSpinning){
+    // Touch stops and flips (original behavior).
     spinTo(nearest+180,800);
+  }else if(!moved){
+    // Touch again resumes the spin (original behavior).
+    spinTo(Math.round(rotY/360)*360,600,resumeSpin);
   }else{
-    // Drag release: settle flat on nearest face.
-    spinTo(nearest,600);
+    spinTo(nearest,600,resumeSpin);
   }
 }
 flip.addEventListener('pointerup',endDrag);
-flip.addEventListener('pointercancel',()=>{dragging=false;resumeAt=performance.now()+3000;});
+flip.addEventListener('pointercancel',()=>{dragging=false;resumeSpin();});
 flip.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();}});
 flip.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();spinTo(Math.round(rotY/180)*180+180,800);}
-  if(e.key==='ArrowLeft'){e.preventDefault();spinTo(Math.round(rotY/180)*180-360,1000);}
-  if(e.key==='ArrowRight'){e.preventDefault();spinTo(Math.round(rotY/180)*180+360,1000);}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();
+    if(flip.classList.contains('spinning')){flip.classList.remove('spinning');spinTo(Math.round(rotY/180)*180+180,800);}
+    else spinTo(Math.round(rotY/360)*360,600,resumeSpin);}
 });
-window.__cardSpin={get rotY(){return rotY},get rotX(){return rotX},get autoSpin(){return autoSpin}};
+window.__cardSpin={get rotY(){return rotY},get spinning(){return flip.classList.contains('spinning')}};
 const resetBtn=document.getElementById('resetCard');
-if(resetBtn) resetBtn.addEventListener('click',()=>{spinTo(Math.round(rotY/360)*360,700);});
+if(resetBtn) resetBtn.addEventListener('click',resumeSpin);
 
 
 
