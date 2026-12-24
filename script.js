@@ -682,7 +682,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     if(kalshi!==null||poly!==null){
       const combined=(kalshi||0)+(poly||0);
       $('bigBalance').textContent='$'+combined.toFixed(2);
-      $('balanceNote').textContent='Combined balance, real money.';
+      $('balanceNote').textContent='◆ Black Dollar Coin — cash out turns it back to US dollars.';
       let invested=+localStorage.getItem('blackDollarInvested')||0;
       if(!invested&&combined>0){invested=combined;localStorage.setItem('blackDollarInvested',invested);}
       const earn=combined-invested;
