@@ -131,11 +131,10 @@ footer img{width:90px;border-radius:12px}
 .face .diamond-video{width:clamp(30px,8%,40px)}
 
 /* Manual finger spin: drag rotates, tap stops/flips or resumes */
-.flip-wrap{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;animation:none!important}
+.flip-wrap{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .flip-wrap:active{cursor:grabbing}
 .flip-wrap .flip-inner{transition:none!important;will-change:transform}
 .flip-wrap img,.flip-wrap video{pointer-events:none;-webkit-user-drag:none}
-@media (prefers-reduced-motion:reduce){.flip-wrap{animation:none!important}}
 
 /* Movable card: drag position, flick spin, tap flip, reset center */
 .flip-wrap{touch-action:none;transform:translate(var(--tx,0px),var(--ty,0px));will-change:transform}
@@ -144,7 +143,7 @@ footer img{width:90px;border-radius:12px}
 
 
 /* Stable Cash App-style card: centered, corner-drag 3D tilt, spring back */
-.flip-wrap{touch-action:none;transform:none!important;margin-left:auto;margin-right:auto;cursor:grab}
+.flip-wrap{touch-action:none;margin-left:auto;margin-right:auto;cursor:grab}
 .flip-wrap:active{cursor:grabbing}
 .flip-wrap .flip-inner{transition:none!important;transform-origin:center center}
 .face::after{background:radial-gradient(60% 80% at var(--mx,50%) var(--my,50%),rgba(170,225,255,.22),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(160,220,255,.10) 48%,transparent 62%)}
