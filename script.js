@@ -758,7 +758,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const fee=amt*0.05;
       alert('Transfer fees: 5% ($'+fee.toFixed(2)+') buys Black Dollar Coin. $'+(amt-fee).toFixed(2)+' trades automatic.');
       write('KALSHI-BACKING',user(),amt);
-      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');},1500);
+      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee); setTimeout(function(){window.open('https://kalshi.com/account/deposit','_blank');window.open('https://polymarket.us','_blank');},1500);
     }
   });
   if(cash)cash.addEventListener('click',function(){
