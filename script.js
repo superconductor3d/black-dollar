@@ -55,7 +55,7 @@ flip.addEventListener('pointermove',e=>{
   const now=performance.now(), dt=Math.max(1,now-lastT);
   flickVel=(e.clientX-lastX)/dt;
   if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) moved=true;
-  rotY+=(e.clientX-lastX)*0.55;
+  rotY+=(e.clientX-lastX)*0.9;
   rotX=Math.max(-55,Math.min(55,rotX-(e.clientY-lastY)*0.35));
   render();
   lastX=e.clientX; lastY=e.clientY; lastT=now;
@@ -64,9 +64,10 @@ function endDrag(e){
   if(!dragging) return; dragging=false; suppressClick=true;
   const quick=performance.now()-startT<400;
   const nearest=Math.round(rotY/180)*180;
-  if(moved && quick && Math.abs(flickVel)>0.45){
-    const turns=Math.abs(flickVel)>1.1?720:360;
-    spinTo(nearest+Math.sign(flickVel)*turns,1100,resumeSpin);
+  if(moved && Math.abs(flickVel)>0.22){
+    // Grab, spin, let go: flick carries the card around, then auto-spin resumes.
+    const turns=Math.min(1080,Math.max(360,Math.round(Math.abs(flickVel)*540/360)*360));
+    spinTo(nearest+Math.sign(flickVel)*turns,Math.min(1800,700+turns),resumeSpin);
   }else if(!moved && wasSpinning){
     // Touch stops and flips (original behavior).
     spinTo(nearest+180,800);
