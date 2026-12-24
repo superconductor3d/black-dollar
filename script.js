@@ -39,7 +39,13 @@ function resumeSpin(){ rotX=0; rotY=0; render(); flip.classList.add('spinning');
 flip.classList.add('spinning'); render();
 flip.addEventListener('pointerdown',e=>{
   wasSpinning=flip.classList.contains('spinning');
+  if(wasSpinning){
+    // Catch the card at its current spin angle so touch never snaps it flat.
+    try{const m=new DOMMatrixReadOnly(getComputedStyle(flip).transform);
+      rotY=Math.atan2(-m.m13,m.m11)*180/Math.PI; rotX=0;}catch(_){}
+  }
   flip.classList.remove('spinning');
+  render();
   dragging=true; moved=false; flickVel=0; spinAnim=null;
   startX=lastX=e.clientX; startY=lastY=e.clientY; startT=lastT=performance.now();
   try{flip.setPointerCapture(e.pointerId);}catch(_){}
