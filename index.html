@@ -142,7 +142,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 <p style="font-size:20px;line-height:1.7;margin:6px 0"><strong>1. Put money in.</strong><br>
 <strong>2. The site trades for you, automatic.</strong><br>
 <strong>3. Load your earnings on your card and cash out.</strong></p>
-<p class="note">Simple as that. Real money only — connect your own Kalshi account below and trades run in your account. Earnings are never promised.</p>
+<p class="note">Real money only. Earnings are never promised.</p>
 <div style="background:#1c1c1e;border-radius:18px;padding:16px;margin:12px 0;text-align:center">
 <p style="font-size:19px;line-height:1.6;margin:0">Buy <strong>YES for 45¢</strong> and <strong>NO for 50¢</strong>.<br>
 You spend <strong>95¢</strong>. One side always pays <strong>$1</strong>.<br>
@@ -164,7 +164,7 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <label style="display:block;color:#9a9a9a;margin:8px 0">Username<input id="acctUser" type="text" autocomplete="username" placeholder="Choose a username" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Password<input id="acctPass" type="password" autocomplete="current-password" placeholder="Choose a password" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
 <div class="btns"><button class="btn big" id="signupBtn" type="button">Create My Profile</button><button class="btn big" id="loginBtn" type="button">Log In</button><button class="btn big" id="logoutBtn" type="button" style="display:none">Log Out</button></div>
-<p class="note">Each profile has its own separate card, payment method, and balance. Profiles sync to the cloud and follow you across phones. Never reuse a bank or email password here.</p>
+<p class="note">Your own card and balance. Do not reuse a bank password.</p>
 </section>
 <section id="load"><h2>Load Your Card</h2>
 <label class="btn big" style="display:block;text-align:center;cursor:pointer">Upload Profile Pic<input id="avatarFile2" type="file" accept="image/*" style="display:none"></label>
@@ -182,8 +182,8 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 
 <section id="autotrade">
 <h2>Automatic Trading</h2>
-<p class="note">Input your money amount and the site trades for you automatically: it checks the scanner every minute and only enters verified locked-edge deals (CHECK RULES, 2¢+ edge after fees), compounds earnings, and loads them toward your card.</p>
-<p class="note"><strong>Real money only.</strong> Connect your own funded Kalshi account below and trades execute in <em>your</em> account, under your name. The site never holds your funds. Earnings are never guaranteed.</p>
+<p class="note">Connect your account and it trades by itself. Only safe locked deals.</p>
+<p class="note"><strong>Real money only.</strong> Your money stays in your account. Earnings are never promised.</p>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Money to trade with (USD)<input id="autoAmt" type="number" min="1" step="1" placeholder="100" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:16px;margin-top:5px"></label>
 <div class="btns"><button class="btn big" id="autoStart" type="button">Start Automatic Trading</button><button class="btn big" id="autoStop" type="button" style="display:none">Stop</button></div>
 <p class="note" id="autoStatus" role="status">Automatic trading is off. Input an amount and start.</p>
@@ -191,7 +191,7 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <div id="autoLog"></div>
 </section>
 <section id="money">
-<h2>Your Money, Simple</h2>
+<h2>Your Money</h2>
 <p style="font-size:19px;line-height:1.7;margin:6px 0">
 Your money lives in <strong>your Kalshi</strong> and <strong>your Polymarket</strong>.<br>
 Black Dollar is the remote control — it finds winning-either-way deals and buys them automatic.<br>
@@ -204,23 +204,23 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <a class="btn big" href="https://kalshi.com/account/withdraw" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Cash Out From Kalshi</a>
 <a class="btn big" href="https://polymarket.com" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Cash Out From Polymarket</a>
 </div>
-<p class="note">Cash out goes to your bank or Cash App from Kalshi/Polymarket. Black Dollar never holds your money.</p>
+<p class="note">Cash out to your bank or Cash App. We never hold your money.</p>
 </section>
 <section id="connect">
-<h2>Connect Your Exchange (Real Trading)</h2>
-<p class="note">Real trades run in your own Kalshi account — your money stays with Kalshi, never with this site. Your API key is stored only on your device and sent only to Kalshi.</p>
-<p class="note">How to get your key: Kalshi app/site → Settings → API Keys → Create key. You get a Key ID and a private key file. Paste both here.</p>
+<h2>Connect Kalshi</h2>
+<p class="note">Your money stays with Kalshi. Your key stays on your phone.</p>
+<p class="note">Get your key: Kalshi → Settings → API Keys → Create. Paste it here.</p>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Kalshi API Key ID<input id="kalshiKeyId" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:15px;margin-top:5px"></label>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Kalshi Private Key (paste the whole file text)<textarea id="kalshiPriv" rows="4" autocomplete="off" placeholder="-----BEGIN PRIVATE KEY-----" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:22px;background:#1c1c1e;color:#fff;font-size:13px;margin-top:5px"></textarea></label>
 <div class="btns"><button class="btn big" id="kalshiConnect" type="button">Connect My Kalshi</button><button class="btn big" id="kalshiDisconnect" type="button" style="display:none">Disconnect</button></div>
 <p class="note" id="kalshiStatus" role="status">Not connected — connect your Kalshi to trade real money.</p>
 <label style="display:flex;gap:10px;align-items:center;margin:12px 0;font-size:16px"><input id="realMode" type="checkbox" disabled style="width:22px;height:22px"> Trade with real money in my Kalshi account</label>
-<p class="note">Real mode rules: only verified locked-edge deals (both checks pass, 2¢+ after fees), max 25% of your balance per trade, stop anytime. You can lose money. Nothing is guaranteed.</p>
+<p class="note">Only safe locked deals. Stop anytime. You can lose money.</p>
 </section>
 <section id="connect-poly">
 <h2>Connect Your Polymarket</h2>
-<p class="note">For everyone: connect your own Polymarket account the same way — your money stays in your account, never with this site. Paste your Polymarket wallet address (starts with 0x). It is stored only on your device.</p>
-<p class="note">Where to find it: Polymarket app/site → your profile → wallet address. Note: Polymarket restricts some countries, including US trading — if Polymarket blocks your region, use Kalshi above.</p>
+<p class="note">Paste your Polymarket wallet address (starts with 0x).</p>
+<p class="note">Find it in your Polymarket profile. Some countries are blocked — use Kalshi if yours is.</p>
 <label style="display:block;color:#9a9a9a;margin:8px 0">Polymarket Wallet Address<input id="polyAddr" type="text" autocomplete="off" placeholder="0x…" style="width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font-size:15px;margin-top:5px"></label>
 <div class="btns"><button class="btn big" id="polyConnect" type="button">Connect My Polymarket</button><button class="btn big" id="polyDisconnect" type="button" style="display:none">Disconnect</button></div>
 <p class="note" id="polyStatus" role="status">Not connected.</p>
@@ -288,13 +288,13 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v43 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v44 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=43"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=44"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
