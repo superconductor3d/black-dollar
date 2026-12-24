@@ -292,7 +292,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v97 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
+<p class="build-stamp">Black Dollar build v98 · card spin</p><details style="margin:10px 0"><summary style="font-size:18px;font-weight:700;padding:16px 4px;cursor:pointer;list-style:none">Share & Earn</summary>
 <section style="background:#141414;border-radius:28px;padding:22px"><h2>Share Black Dollar</h2>
 <p style="color:#9a9a9a">Friend adds money, you earn a cut of the transfer fee. Their friends too — infinite levels, each smaller. Paid from fees only, never deposits — in Black Dollar Coin too. BDC price can fall. No earnings promised.</p>
 <button class="btn big" id="shareBtn">Copy My Share Link</button>
@@ -302,7 +302,7 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=97"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=98"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
@@ -390,6 +390,11 @@ el.parentNode.insertBefore(d,el);d.appendChild(sm);d.appendChild(el);});})();
 <div style="font-weight:900;font-size:18px">Black Dollar Assistant</div>
 <div id="aiLog" style="max-height:300px;overflow:auto;margin:10px 0;color:#ddd;line-height:1.45">Hi! Ask me simple: how it works, add money, cash out, card, referral, Kalshi, Polymarket.</div>
 <div style="display:flex;gap:8px"><input id="aiIn" placeholder="Ask..." style="flex:1;background:#262626;color:#fff;border:0;border-radius:999px;padding:13px 16px"><button id="aiSend" style="background:#22c55e;color:#000;border:0;border-radius:999px;padding:13px 18px;font-weight:900">Send</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+<button class="aiAct" data-a="add" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Add Money</button>
+<button class="aiAct" data-a="cash" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Cash Out</button>
+<button class="aiAct" data-a="share" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Share &amp; Earn</button>
+<button class="aiAct" data-a="balance" style="background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800">Check Balance</button></div>
 <p style="color:#888;font-size:12px;margin:8px 0 0">No earnings promised. Never share passwords, card numbers, SSN, or private keys here.</p></div>
 <script>(function(){var b=document.getElementById('aiBtn'),box=document.getElementById('aiBox'),log=document.getElementById('aiLog'),inp=document.getElementById('aiIn');
 b.onclick=function(){box.style.display=box.style.display==='none'?'block':'none';};
@@ -404,4 +409,10 @@ if(q.includes('trade')||q.includes('deal')||q.includes('scanner'))return 'Scanne
 if(q.includes('password')||q.includes('key')||q.includes('ssn'))return 'Never share that. Not here, not anywhere. Keep it on your device.';
 return 'Simple: put money in, site trades automatic, cash out to bank. Ask: add money, cash out, card, referral, Kalshi, Polymarket.';}
 function send(){var q=inp.value.trim();if(!q)return;log.innerHTML+='<div style="margin:8px 0"><b>You:</b> '+q.replace(/</g,'&lt;')+'</div><div style="margin:8px 0"><b>Assistant:</b> '+ans(q)+'</div>';inp.value='';log.scrollTop=log.scrollHeight;}
+document.querySelectorAll('.aiAct').forEach(function(x){x.onclick=function(){var a=x.dataset.a;
+if(a==='add')document.getElementById('addMoneyBtn').click();
+if(a==='cash')document.getElementById('cashOutBtn').click();
+if(a==='share'){var u=localStorage.getItem('blackDollarSession')||'guest';var link=location.origin+location.pathname+'?ref='+u;navigator.clipboard&&navigator.clipboard.writeText(link);log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Share link copied: '+link+'</div>';}
+if(a==='balance'){var bb=document.getElementById('bigBalance');log.innerHTML+='<div style="margin:8px 0"><b>Assistant:</b> Balance '+(bb?bb.textContent:'$0.00')+' — auto-trade on verified deals only.</div>';}
+log.scrollTop=log.scrollHeight;};});
 document.getElementById('aiSend').onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});})();</script></body></html>
