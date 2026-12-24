@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13"><style>
+<link rel="stylesheet" href="style.css?v=14"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=13"><style>
+</style><link rel="stylesheet" href="redesign.css?v=14"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -50,15 +50,11 @@ input,button{box-sizing:border-box}
 #card .flip-wrap{filter:none!important;-webkit-perspective:1200px;perspective:1200px;touch-action:none}
 #card .flip-inner{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:none!important}
 #card .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#card .face{transform:translateZ(1px)}
-#card .face.back{transform:rotateY(180deg) translateZ(1px)}
-#card .flip-wrap{touch-action:none!important;cursor:grab}
-#card .flip-wrap:active{cursor:grabbing}
-#card .flip-wrap *{pointer-events:none!important}
+#card .face.back{transform:rotateY(180deg)}
 #card{perspective:1200px;overflow:visible!important}
 @keyframes cardspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 #card .flip-wrap{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-#card .flip-wrap.spinning{animation:none!important}
+#card .flip-wrap.spinning{animation:cardspin 9s linear infinite!important}
 #card .flip-wrap:not(.spinning){animation:none!important}
 .ca-actions{display:flex!important;justify-content:space-between;gap:8px;max-width:560px;margin:16px auto 4px;padding:0 4px;box-sizing:border-box}
 .ca-actions a{flex:1 1 0;min-width:0}
@@ -70,13 +66,13 @@ input,button{box-sizing:border-box}
 <section id="card"><div class="flip-wrap spinning" id="flipCard" role="button" tabindex="0" aria-label="Black Dollar debit card"><div class="flip-inner" id="flipInner"><div class="face">
 <div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
-</div><div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div></div></div><div class="face back">
+<div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div><div class="face back">
 <div class="cardtop"><div><div class="cardname">Black Dollar</div><div class="cardsub">Crypto Debit</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
-</div><div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
-<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div></div></div>
-</div></div><div style="text-align:center;margin:14px 0 2px"><div class="holderlabel" style="color:#888;letter-spacing:.2em;font-size:11px">CARD BALANCE</div><div class="cardbal" style="font-size:34px;font-weight:800;color:#fff">0 BTC</div><div class="cardbalusd" style="color:#9a9a9a;font-size:15px">≈ $0.00</div></div><div class="ca-actions"><a href="#load"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>Load</a><a href="#charts"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Charts</a><a href="#scanner"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Scanner</a><a href="#calc"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Calc</a></div><div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
+<div class="qr-chip"><img class="qrimg" alt="Live scan to pay QR code"><div>Scan to Pay · <span class="amt">$25</span></div></div><div class="contactless" aria-hidden="true">)))</div><div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div><div class="ca-cardmeta"><span>CVV&nbsp; •••</span><span>EXP&nbsp; ••/••</span></div>
+<div class="cardbottom"><div><div class="holderlabel">Card Holder</div><div class="holdername holderDisplay">Black Diamond Savings LLC</div><div class="cashtag tagDisplay">$jawanzaycharles</div></div><div style="text-align:right"><div class="holderlabel">Card Balance</div><div class="holdername cardbal">0 BTC</div><div class="holderlabel cardbalusd">≈ $0.00</div></div></div></div>
+</div></div><div class="ca-actions"><a href="#load"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>Load</a><a href="#charts"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Charts</a><a href="#scanner"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Scanner</a><a href="#calc"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Calc</a></div><div class="btns" id="coinBtns"><button class="btn" data-c="BTC">BTC</button><button class="btn" data-c="ETH">ETH</button><button class="btn" data-c="SOL">SOL</button><button class="btn" data-c="LTC">LTC</button><button class="btn" data-c="DOGE">DOGE</button></div>
 <p class="note" id="coinRate">Live coin price: checking…</p>
 <div class="btns" id="amtBtns">
 <button class="btn" data-a="5">$5</button><button class="btn" data-a="10">$10</button>
@@ -158,13 +154,13 @@ input,button{box-sizing:border-box}
 </div>
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
-<p class="build-stamp">Black Dollar build v13 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v14 (v8 restored) · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Diamond Savings LLC</strong> · <strong>Superconductor 3D LLC</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
