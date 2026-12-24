@@ -873,3 +873,20 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     }
   }catch(_){}
 })();
+
+// Sell BDC from the site wallet itself — no separate link
+window.__sellBdc=async function(){
+  const raw=localStorage.getItem('blackDollarWallet'); if(!raw)return false;
+  try{
+    const kp=solanaWeb3.Keypair.fromSecretKey(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)));
+    const r=await fetch('https://pumpportal.fun/api/trade-local',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({publicKey:kp.publicKey.toString(),action:'sell',mint:'DRFt2s82RD7xsbqdFEH5QuCKfa5jySPQdpN6yuydpump',amount:'100%',denominatedInSol:'false',slippage:10,priorityFee:0.0005,pool:'pump'})});
+    if(!r.ok)return false;
+    const tx=solanaWeb3.VersionedTransaction.deserialize(new Uint8Array(await r.arrayBuffer()));
+    tx.sign([kp]);
+    const conn=new solanaWeb3.Connection('https://api.mainnet-beta.solana.com');
+    const sig=await conn.sendTransaction(tx);
+    alert('BDC sold back to SOL in your wallet. Transaction: '+sig);
+    return true;
+  }catch(_){return false;}
+};
