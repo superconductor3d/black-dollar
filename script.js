@@ -702,8 +702,10 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   if(cash)cash.addEventListener('click',function(ev){ev.preventDefault();
     const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
     if(amt>0){
+      alert('Cashing out $'+amt.toFixed(2)+': selling BDC in your wallet, then withdraw to your bank/Chime.');
+      if(window.__sellBdc)window.__sellBdc();
       setTimeout(function(){window.open('https://kalshi.com/account/withdraw','_blank');
-      window.open('https://www.coinbase.com','_blank');},1200);}
+      window.open('https://polymarket.us','_blank');},1200);}
   });
 })();
 
