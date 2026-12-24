@@ -11,81 +11,67 @@ document.getElementById('custom').oninput=e=>setAmt(e.target.value);
 setAmt(25);
 
 
-// Original Black Star site spin code, brought back at Jawanza's direction
-// (2026-12-23): continuous slow spin (CSS cardspin 9s on .flip-wrap.spinning),
-// touch stops and flips, touch again resumes. Drag rotates in 3D, flick spins.
-// New dark color/design kept; only the spin code is the original.
+// Grab and spin the virtual card yourself: finger drag turns it 360 in 3D,
+// flick throws it with momentum, touch flicks a full 360, idle = slow auto-spin.
+// One physics loop drives everything (no CSS animation to fight the finger).
 const flip=document.getElementById('flipCard');
 const flipInner=document.getElementById('flipInner');
-let rotX=0, rotY=0, dragging=false, moved=false, wasSpinning=true;
-let startX=0,startY=0,startT=0,lastX=0,lastY=0,lastT=0,flickVel=0,suppressClick=false,spinAnim=null;
+let rotX=0, rotY=0, velY=0, dragging=false, moved=false;
+let startX=0,startY=0,startT=0,lastX=0,lastY=0,lastT=0,lastFrame=performance.now(),idleAt=0;
 function render(){
   flipInner.style.transform='rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg)';
 }
-function spinTo(target,dur,done){
-  spinAnim={fromY:rotY,fromX:rotX,toY:target,t0:performance.now(),dur:dur||900,done:done};
-  requestAnimationFrame(function step(t){
-    if(!spinAnim) return;
-    const k=Math.min(1,(t-spinAnim.t0)/spinAnim.dur);
-    const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-    rotY=spinAnim.fromY+(spinAnim.toY-spinAnim.fromY)*e;
-    rotX=spinAnim.fromX*(1-e);
-    render();
-    if(k<1) requestAnimationFrame(step);
-    else{rotY=spinAnim.toY%360;rotX=0;const d=spinAnim.done;spinAnim=null;render();if(d)d();}
-  });
-}
-function resumeSpin(){ rotX=0; rotY=0; render(); flip.classList.add('spinning'); }
-flip.classList.add('spinning'); render();
-flip.addEventListener('pointerdown',e=>{
-  wasSpinning=flip.classList.contains('spinning');
-  if(wasSpinning){
-    // Catch the card at its current spin angle so touch never snaps it flat.
-    try{const m=new DOMMatrixReadOnly(getComputedStyle(flip).transform);
-      rotY=Math.atan2(-m.m13,m.m11)*180/Math.PI; rotX=0;}catch(_){}
+function loop(t){
+  const dt=Math.min(50,t-lastFrame); lastFrame=t;
+  if(!dragging){
+    if(Math.abs(velY)>0.01){
+      rotY+=velY*dt; velY*=Math.pow(0.0018,dt/1000); rotX*=0.94; render();
+      if(Math.abs(velY)<=0.01){velY=0;idleAt=t+1200;}
+    }else if(t>=idleAt){
+      rotY=(rotY+dt*0.04)%360; rotX*=0.95; render();
+    }
   }
-  flip.classList.remove('spinning');
-  render();
-  dragging=true; moved=false; flickVel=0; spinAnim=null;
-  startX=lastX=e.clientX; startY=lastY=e.clientY; startT=lastT=performance.now();
-  try{flip.setPointerCapture(e.pointerId);}catch(_){}
-});
-flip.addEventListener('pointermove',e=>{
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop); render();
+function grab(x,y){
+  dragging=true; moved=false; velY=0;
+  startX=lastX=x; startY=lastY=y; startT=lastT=performance.now();
+}
+function drag(x,y){
   if(!dragging) return;
   const now=performance.now(), dt=Math.max(1,now-lastT);
-  flickVel=(e.clientX-lastX)/dt;
-  if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) moved=true;
-  rotY+=(e.clientX-lastX)*0.9;
-  rotX=Math.max(-55,Math.min(55,rotX-(e.clientY-lastY)*0.35));
+  const dx=x-lastX, dy=y-lastY;
+  if(Math.hypot(x-startX,y-startY)>6) moved=true;
+  rotY+=dx*0.9;
+  rotX=Math.max(-55,Math.min(55,rotX-dy*0.35));
+  velY=(dx*0.9)/dt; // deg per ms, carried into the flick on release
   render();
-  lastX=e.clientX; lastY=e.clientY; lastT=now;
-});
-function endDrag(e){
-  if(!dragging) return; dragging=false; suppressClick=true;
-  const quick=performance.now()-startT<400;
-  const nearest=Math.round(rotY/180)*180;
-  if(moved && Math.abs(flickVel)>0.22){
-    // Grab, spin, let go: flick carries the card around, then auto-spin resumes.
-    const turns=Math.min(1080,Math.max(360,Math.round(Math.abs(flickVel)*540/360)*360));
-    spinTo(nearest+Math.sign(flickVel)*turns,Math.min(1800,700+turns),resumeSpin);
-  }else if(!moved){
-    // Touch flicks the card a full 360, then auto-spin resumes.
-    spinTo(Math.round(rotY/360)*360+360,900,resumeSpin);
-  }else{
-    spinTo(nearest,600,resumeSpin);
-  }
+  lastX=x; lastY=y; lastT=now;
 }
-flip.addEventListener('pointerup',endDrag);
-flip.addEventListener('pointercancel',()=>{dragging=false;resumeSpin();});
-flip.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();}});
+function release(){
+  if(!dragging) return; dragging=false;
+  const quick=performance.now()-startT<300;
+  if(!moved && quick){
+    velY=0.55; // touch: flick a full 360+
+  }else if(Math.abs(velY)<0.05){
+    velY=0; idleAt=performance.now()+1500;
+  }
+  // else: momentum from the grab carries the spin, decays, auto-spin resumes
+}
+flip.addEventListener('pointerdown',e=>{e.preventDefault();try{flip.setPointerCapture(e.pointerId);}catch(_){}grab(e.clientX,e.clientY);});
+flip.addEventListener('pointermove',e=>{if(dragging){e.preventDefault();drag(e.clientX,e.clientY);}});
+flip.addEventListener('pointerup',e=>{e.preventDefault();release();});
+flip.addEventListener('pointercancel',release);
+flip.addEventListener('touchstart',e=>{const t=e.touches[0];grab(t.clientX,t.clientY);},{passive:true});
+flip.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];drag(t.clientX,t.clientY);},{passive:false});
+flip.addEventListener('touchend',e=>{e.preventDefault();release();},{passive:false});
 flip.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();
-    if(flip.classList.contains('spinning')){flip.classList.remove('spinning');spinTo(Math.round(rotY/180)*180+180,800);}
-    else spinTo(Math.round(rotY/360)*360,600,resumeSpin);}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=0.55;}
+  if(e.key==='ArrowLeft'){e.preventDefault();velY=-0.55;}
+  if(e.key==='ArrowRight'){e.preventDefault();velY=0.55;}
 });
-window.__cardSpin={get rotY(){return rotY},get spinning(){return flip.classList.contains('spinning')}};
-const resetBtn=document.getElementById('resetCard');
-if(resetBtn) resetBtn.addEventListener('click',resumeSpin);
+window.__cardSpin={get rotY(){return rotY},get velY(){return velY},get dragging(){return dragging}};
 
 
 
