@@ -82,7 +82,7 @@ input,button{box-sizing:border-box}
 <div id="topbar" style="display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px">
 <div style="font-size:20px;font-weight:800">Black Dollar</div>
 <label style="cursor:pointer" title="Tap to set your profile photo">
-<span id="avatar" style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:#1c1c1e;color:#fff;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden;border:2px solid #333">?</span>
+<span id="avatar" title="Upload profile pic" style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:#1c1c1e;color:#fff;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden;border:2px solid #333">?</span>
 <input id="avatarFile" type="file" accept="image/*" style="display:none"></label>
 </div>
 <section id="card"><div class="flip-wrap spinning" id="flipCard" role="button" tabindex="0" aria-label="Black Dollar debit card"><div class="flip-inner" id="flipInner"><div class="face">
@@ -157,6 +157,7 @@ Only if both are yes is it a confirmed trade. A close match alone means zero con
 <p class="note">Each profile has its own separate card, payment method, and balance. Profiles sync to the cloud and follow you across phones. Never reuse a bank or email password here.</p>
 </section>
 <section id="load"><h2>Load Your Card</h2>
+<label class="btn big" style="display:block;text-align:center;cursor:pointer">Upload Profile Pic<input id="avatarFile2" type="file" accept="image/*" style="display:none"></label>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
 <p>Card balance loaded so far: <strong class="cardbal">0 BTC</strong> <span class="cardbalusd">≈ $0.00</span></p>
 <p class="note" id="earnCoin"></p>
@@ -277,13 +278,13 @@ You win, money grows in your account. Cash out to your bank or Cash App anytime.
 <p class="note">Trading involves risk and no return is guaranteed. Real-money trading and card loading require a licensed provider. Scanner data: <a href="https://superconductor3d.github.io/arb-scanner/data.json">live data feed</a>.</p>
 </section>
 </section></details>
-<p class="build-stamp">Black Dollar build v37 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v38 · card spin</p></main>
 <footer>
 <video src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Black Dollar spinning diamond logo" style="width:110px;height:110px;object-fit:cover;border-radius:50%"></video>
 <p><strong>Black Diamond Savings LLC</strong></p>
 <p class="note">Real money only, in your own account. No guaranteed income. Card loading requires a licensed provider.</p>
 </footer>
-<script src="cloud-config.js"></script><script src="script.js?v=37"></script>
+<script src="cloud-config.js"></script><script src="script.js?v=38"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}

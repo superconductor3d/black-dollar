@@ -649,12 +649,14 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     if(img){$('avatar').innerHTML='<img src="'+img+'" style="width:100%;height:100%;object-fit:cover" alt="Profile photo">';}
     else{$('avatar').textContent=user?user[0].toUpperCase():'?';}
   }
-  $('avatarFile').onchange=e=>{
+  const onAvatar=e=>{
     const f=e.target.files[0];if(!f)return;
     const r=new FileReader();
     r.onload=()=>{try{localStorage.setItem('blackDollarAvatar',r.result);}catch(_){}showAvatar();};
     r.readAsDataURL(f);
   };
+  $('avatarFile').onchange=onAvatar;
+  if($('avatarFile2'))$('avatarFile2').onchange=onAvatar;
   async function showBalance(){
     if(window.__kalshi&&window.__kalshi.connected){
       try{const b=await window.__kalshi.balance();
