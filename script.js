@@ -805,8 +805,12 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     try{return solanaWeb3.Keypair.fromSecretKey(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)));}catch(_){return null;}
   }
   function show(kp){
-    btn.textContent='◆ My Wallet: '+kp.publicKey.toString().slice(0,4)+'…'+kp.publicKey.toString().slice(-4);
+    const addr=kp.publicKey.toString();
+    btn.textContent='◆ My Wallet: '+addr.slice(0,4)+'…'+addr.slice(-4);
     window.__bdWallet=kp;
+    // The card IS the wallet: QR pays this wallet, address printed on card
+    document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(addr));
+    document.querySelectorAll('.holderDisplay').forEach(e=>{e.textContent=addr.slice(0,6)+'…'+addr.slice(-6);});
   }
   const existing=load(); if(existing)show(existing);
   btn.addEventListener('click',function(){
