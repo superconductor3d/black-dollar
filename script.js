@@ -758,11 +758,37 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
       const fee=amt*0.05;
       alert('Transfer fees: 5% ($'+fee.toFixed(2)+') buys Black Dollar Coin. $'+(amt-fee).toFixed(2)+' trades automatic.');
       write('KALSHI-BACKING',user(),amt);
-      write(user(),'TRANSFER-FEES-BDC',fee);
+      write(user(),'TRANSFER-FEES-BDC',fee); if(window.__buyBdc)window.__buyBdc(fee);
     }
   });
   if(cash)cash.addEventListener('click',function(){
     const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
     if(amt>0)write(user(),'KALSHI-BACKING',amt);
   });
+})();
+
+// Connect wallet + buy BDC on-site (one approve tap, no pump.fun page)
+(function(){
+  const MINT='DRFt2s82RD7xsbqdFEH5QuCKfa5jySPQdpN6yuydpump';
+  const btn=document.getElementById('walletBtn'); if(!btn)return;
+  let pub=null;
+  btn.onclick=async()=>{
+    if(!window.solana){alert('Open this site inside Phantom to connect your wallet.');return;}
+    try{const r=await window.solana.connect();pub=r.publicKey.toString();
+      btn.textContent='Wallet: '+pub.slice(0,4)+'…'+pub.slice(-4);}catch(_){}
+  };
+  window.__buyBdc=async function(usd){
+    if(!pub||!window.solana)return false;
+    try{
+      const pr=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd')).json();
+      const solUsd=pr.solana.usd, sol=usd/solUsd;
+      const r=await fetch('https://pumpportal.fun/api/trade-local',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({publicKey:pub,action:'buy',mint:MINT,amount:sol,denominatedInSol:'true',slippage:10,priorityFee:0.0005,pool:'pump'})});
+      if(!r.ok)return false;
+      const buf=await r.arrayBuffer();
+      const tx=solanaWeb3.VersionedTransaction.deserialize(new Uint8Array(buf));
+      const signed=await window.solana.signAndSendTransaction(tx);
+      return !!signed;
+    }catch(_){return false;}
+  };
 })();
