@@ -25,7 +25,7 @@ function loop(t){
   const dt=Math.min(50,t-lastFrame); lastFrame=t;
   if(!dragging){
     if(Math.abs(velY)>0.01){
-      rotY+=velY*dt; velY*=Math.pow(0.0018,dt/1000); rotX*=0.94; render();
+      rotY+=velY*dt; velY*=Math.pow(0.02,dt/1000); rotX*=0.94; render();
       if(Math.abs(velY)<=0.01){velY=0;idleAt=t+1200;}
     }else if(t>=idleAt){
       rotY=(rotY+dt*0.04)%360; rotX*=0.95; render();
@@ -53,7 +53,7 @@ function release(){
   if(!dragging) return; dragging=false;
   const quick=performance.now()-startT<300;
   if(!moved && quick){
-    velY=0.55; // touch: flick a full 360+
+    velY=1.5; // touch: flick a full 360+
   }else if(Math.abs(velY)<0.05){
     velY=0; idleAt=performance.now()+1500;
   }
@@ -67,9 +67,9 @@ flip.addEventListener('touchstart',e=>{const t=e.touches[0];grab(t.clientX,t.cli
 flip.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];drag(t.clientX,t.clientY);},{passive:false});
 flip.addEventListener('touchend',e=>{e.preventDefault();release();},{passive:false});
 flip.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=0.55;}
-  if(e.key==='ArrowLeft'){e.preventDefault();velY=-0.55;}
-  if(e.key==='ArrowRight'){e.preventDefault();velY=0.55;}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=1.5;}
+  if(e.key==='ArrowLeft'){e.preventDefault();velY=-1.5;}
+  if(e.key==='ArrowRight'){e.preventDefault();velY=1.5;}
 });
 window.__cardSpin={get rotY(){return rotY},get velY(){return velY},get dragging(){return dragging}};
 
