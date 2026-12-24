@@ -369,3 +369,41 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   };
   status();
 })();
+
+// Cloud accounts layer: activates when cloud-config.js has Supabase URL+anon key.
+// Until then profiles stay device-local. Syncs the logged-in profile card JSON.
+(function(){
+  const cfg=window.BLACK_DOLLAR_CLOUD||{};
+  if(!cfg.url||!cfg.anonKey)return;
+  const H={'apikey':cfg.anonKey,'Content-Type':'application/json'};
+  window.__cloud={
+    async signup(email,password){
+      const r=await fetch(cfg.url+'/auth/v1/signup',{method:'POST',headers:H,body:JSON.stringify({email,password})});
+      return r.json();
+    },
+    async login(email,password){
+      const r=await fetch(cfg.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email,password})});
+      const d=await r.json();
+      if(d.access_token)localStorage.setItem('blackDollarCloudToken',d.access_token);
+      return d;
+    },
+    async saveProfile(username,card){
+      const t=localStorage.getItem('blackDollarCloudToken'); if(!t)return null;
+      const me=await (await fetch(cfg.url+'/auth/v1/user',{headers:{...H,'Authorization':'Bearer '+t}})).json();
+      if(!me.id)return null;
+      const r=await fetch(cfg.url+'/rest/v1/profiles',{method:'POST',
+        headers:{...H,'Authorization':'Bearer '+t,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({id:me.id,username,card,updated_at:new Date().toISOString()})});
+      return r.status;
+    },
+    async loadProfile(){
+      const t=localStorage.getItem('blackDollarCloudToken'); if(!t)return null;
+      const r=await fetch(cfg.url+'/rest/v1/profiles?select=username,card',
+        {headers:{...H,'Authorization':'Bearer '+t}});
+      const rows=await r.json(); return rows&&rows[0]?rows[0]:null;
+    }
+  };
+  const st=document.getElementById('acctStatus');
+  if(st&&!localStorage.getItem('blackDollarSession'))
+    st.textContent='Use the card first — no account needed. Sign up below: your profile syncs to the cloud and follows you across phones.';
+})();
