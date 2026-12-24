@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://superconductor3d.github.io/black-dollar/assets/black-dollar-card-og-v3.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5"><style>
+<link rel="stylesheet" href="style.css?v=6"><style>
 #scanner-wrap .sc-card{background:#131a22;border:1px solid #243140;border-radius:16px;padding:18px;margin:14px 0}
 #scanner-wrap .sc-hero{text-align:center;padding:26px 16px}
 #scanner-wrap .sc-verdict{font-size:30px;font-weight:900;line-height:1.2}
@@ -38,7 +38,7 @@
 #scanner-wrap td,#scanner-wrap th{padding:8px 5px;border-bottom:1px solid #243140;text-align:left}
 #scanner-wrap p{color:#b7c6d4}
 @media(max-width:560px){#scanner-wrap .sc-grid{grid-template-columns:1fr}#scanner-wrap .sc-verdict{font-size:26px}}
-</style><link rel="stylesheet" href="redesign.css?v=5"><style>
+</style><link rel="stylesheet" href="redesign.css?v=6"><style>
 /* v4 critical: layout + spin travel with the page itself */
 html,body{margin:0;padding:0;overflow-x:hidden}
 main{max-width:600px;margin:0 auto;padding:14px 18px 28px;box-sizing:border-box}
@@ -80,9 +80,18 @@ input,button{box-sizing:border-box}
 <button class="btn" data-a="100">$100</button></div>
 <input id="custom" type="number" min="1" placeholder="Custom amount" aria-label="Custom amount">
 <div class="pay-grid">
-<a id="pay" class="btn big pay-live" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Cash App — Pay</a>
-<a class="btn big pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">GoFundMe — Card / Apple Pay / Google Pay</a>
+<a id="pay" class="btn big pay-live" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Cash App — Pay / Donate</a>
+<a class="btn big pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">GoFundMe — Donate</a>
+<button class="btn" disabled title="PayPal handle not connected yet">PayPal — connect</button>
+<button class="btn" disabled title="Venmo handle not connected yet">Venmo — connect</button>
+<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Apple Pay — via GoFundMe</a>
+<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Google Pay — via GoFundMe</a>
+<a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Card — via GoFundMe</a>
 </div>
+<p class="note">Payments settle through Cash App or GoFundMe checkout; PayPal and Venmo join when handles are connected. Donations support the work and are not investments; no return is promised.</p>
+<p><strong>Superconductor 3D LLC.</strong> The Black Dollar card is how supporters pay, donate, refer, and stay connected. Choose an amount and the card QR updates to that amount. Scan it and payment opens through Cash App; card, Apple Pay, and Google Pay are available through GoFundMe checkout.</p>
+<p>Your card is also your donor identity. Create a profile below and your personal card carries your name, handle, and referral QR/link. When someone joins or donates through your link, the referral is credited to your profile at 10% of verified donations under the program terms. Your profile connects to your <a href="#death-benefit">Legacy Benefit record</a>, where beneficiary designation and contribution history belong together.</p>
+<div class="btns"><a class="btn" href="#donor">Donor Profile</a><a class="btn" href="#death-benefit">Legacy Benefit</a><a class="btn" href="#load">Load Earnings</a><a class="btn" href="#scanner">Scanner</a></div>
 </section>
 <section id="load"><h2>Load Card With Scanner Earnings — In Crypto</h2>
 <p>Scanner earnings ready to load: <strong id="earnAmt">checking…</strong> <span id="earnNote"></span></p>
@@ -237,13 +246,13 @@ input,button{box-sizing:border-box}
 </div></div>
 </section>
 <section id="contact"><h2>Contact</h2><p>North Liberty, Iowa · <a href="mailto:superconductor3dllc@gmail.com">superconductor3dllc@gmail.com</a></p><p class="note">Licensed provider required before donor profiles, referral credits, or the card move real money or cash out. No policy is in force and no benefit or return is guaranteed. Neither Black Diamond Savings LLC nor Superconductor 3D LLC is a bank, insurer, or lender.</p></section>
-<p class="build-stamp">Black Dollar build v5 · card spin</p></main>
+<p class="build-stamp">Black Dollar build v6 · card spin</p></main>
 <footer>
 <img src="assets/logo.webp" alt="Black Dollar logo">
 <p><strong>Black Diamond Savings LLC</strong> · <strong>Superconductor 3D LLC</strong></p>
 <p class="note">Paper/projected only — real earnings $0 so far, no guaranteed income. Real-money card features require a licensed provider.</p>
 </footer>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>'$'+Number(x).toFixed(2), cent=x=>Math.round(x*100)+'¢';
 function fee(p){return Math.ceil(0.07*p*(1-p)*10000)/10000}
@@ -301,4 +310,4 @@ function render(d){
 $('refresh').onclick=load;load();setInterval(load,60000);
 let secs=60;setInterval(()=>{secs=secs<=1?60:secs-1;$('countdown').textContent='Auto-refresh in '+secs+'s · scanner rescans every 15 min'},1000);
 </script>
-</body></html>
+<button id="topBtn" aria-label="Back to top">↑ Top</button></body></html>

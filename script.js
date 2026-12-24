@@ -236,3 +236,9 @@ if(resetBtn) resetBtn.addEventListener('click',resumeSpin);
 })();
 
 
+
+// Back to top (original Black Star site behavior)
+(function(){const b=document.getElementById('topBtn');if(!b)return;
+b.style.display='none';
+window.addEventListener('scroll',()=>{b.style.display=window.scrollY>600?'block':'none';},{passive:true});
+b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
