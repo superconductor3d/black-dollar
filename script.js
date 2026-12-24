@@ -804,3 +804,10 @@ window.__sellBdc=async function(){
     return true;
   }catch(_){return false;}
 };
+
+// Card balance = BDC, updated from backend chain for signed-in user
+(function(){async function upd(){var u='guest';try{u=localStorage.getItem('blackDollarSession')||'guest';}catch(e){}
+try{var r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/black-dollar-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'balance',address:u})});var d=await r.json();var b=+(d.balance||0);
+document.querySelectorAll('.cardbal').forEach(function(e){e.textContent=b.toLocaleString(undefined,{maximumFractionDigits:2})+' BDC';});
+document.querySelectorAll('.cardbalusd').forEach(function(e){e.textContent='≈ $'+b.toFixed(2);});}catch(e){}}
+upd();setInterval(upd,30000);})();
