@@ -754,7 +754,12 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
   const add=document.getElementById('addMoneyBtn'),cash=document.getElementById('cashOutBtn');
   if(add)add.addEventListener('click',function(){
     const amt=parseFloat(prompt('How much are you adding? ($)')||'0');
-    if(amt>0)write('KALSHI-BACKING',user(),amt);
+    if(amt>0){
+      const fee=amt*0.05;
+      alert('Transfer fees: 5% ($'+fee.toFixed(2)+') buys Black Dollar Coin. $'+(amt-fee).toFixed(2)+' trades automatic.');
+      write('KALSHI-BACKING',user(),amt);
+      write(user(),'TRANSFER-FEES-BDC',fee);
+    }
   });
   if(cash)cash.addEventListener('click',function(){
     const amt=parseFloat(prompt('How much are you cashing out? ($)')||'0');
