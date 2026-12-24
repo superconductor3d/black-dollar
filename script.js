@@ -101,8 +101,8 @@ function release(){
   if(!dragging) return; dragging=false;
   const quick=performance.now()-startT<300;
   if(!moved && quick){
-    velY=1.5; // touch: flick a full 360+
-  }else if(Math.abs(velY)<0.05){
+    velY=2.2; // touch: flick a full 360+
+  }else if(Math.abs(velY)<0.02){
     velY=0; idleAt=performance.now()+1500;
   }
   // else: momentum from the grab carries the spin, decays, auto-spin resumes
