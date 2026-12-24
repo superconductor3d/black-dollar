@@ -794,3 +794,51 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     }catch(_){return false;}
   };
 })();
+
+// Black Dollar wallet: site is the wallet (keypair created on user's device)
+(function(){
+  const btn=document.getElementById('walletBtn'); if(!btn)return;
+  const MINT='DRFt2s82RD7xsbqdFEH5QuCKfa5jySPQdpN6yuydpump';
+  function load(){
+    const raw=localStorage.getItem('blackDollarWallet');
+    if(!raw)return null;
+    try{return solanaWeb3.Keypair.fromSecretKey(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)));}catch(_){return null;}
+  }
+  function show(kp){
+    btn.textContent='◆ My Wallet: '+kp.publicKey.toString().slice(0,4)+'…'+kp.publicKey.toString().slice(-4);
+    window.__bdWallet=kp;
+  }
+  const existing=load(); if(existing)show(existing);
+  btn.addEventListener('click',function(){
+    let kp=load();
+    if(!kp){
+      if(!confirm('Create your Black Dollar wallet on this device?'))return;
+      kp=solanaWeb3.Keypair.generate();
+      localStorage.setItem('blackDollarWallet',btoa(String.fromCharCode(...kp.secretKey)));
+      show(kp);
+      alert('Wallet created: '+kp.publicKey.toString()+'\nSend SOL here to buy BDC. Keep this device safe — your wallet lives on it.');
+    }else{
+      show(kp);
+      prompt('Your Black Dollar wallet address (copy to receive SOL/BDC):',kp.publicKey.toString());
+    }
+  });
+  // Buy BDC with the site wallet if Phantom is not connected
+  const origBuy=window.__buyBdc;
+  window.__buyBdc=async function(usd){
+    const kp=load();
+    if(!kp)return origBuy?origBuy(usd):false;
+    try{
+      const pr=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd')).json();
+      const sol=usd/pr.solana.usd;
+      const r=await fetch('https://pumpportal.fun/api/trade-local',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({publicKey:kp.publicKey.toString(),action:'buy',mint:MINT,amount:sol,denominatedInSol:'true',slippage:10,priorityFee:0.0005,pool:'pump'})});
+      if(!r.ok)return false;
+      const tx=solanaWeb3.VersionedTransaction.deserialize(new Uint8Array(await r.arrayBuffer()));
+      tx.sign([kp]);
+      const conn=new solanaWeb3.Connection('https://api.mainnet-beta.solana.com');
+      const sig=await conn.sendTransaction(tx);
+      alert('BDC bought. Transaction: '+sig);
+      return true;
+    }catch(e){alert('Buy failed — wallet needs SOL first.');return false;}
+  };
+})();
