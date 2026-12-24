@@ -528,14 +528,40 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});})();
     const b64=pem.replace(/-----BEGIN [^-]+-----/,'').replace(/-----END [^-]+-----/,'').replace(/\s+/g,'');
     const bin=atob(b64),buf=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-    return buf.buffer;
+    return buf;
+  }
+  function derLen(n){if(n<128)return[n];const b=[];while(n>0){b.unshift(n&255);n>>=8;}return[128|b.length,...b];}
+  function pkcs1ToPkcs8(der){
+    // Wrap PKCS#1 RSA key: SEQUENCE{INTEGER 0, SEQUENCE{OID rsaEncryption,NULL}, OCTET STRING{der}}
+    const alg=new Uint8Array([0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00]);
+    const ver=new Uint8Array([0x02,0x01,0x00]);
+    const octHead=new Uint8Array([0x04,...derLen(der.length)]);
+    const bodyLen=ver.length+alg.length+octHead.length+der.length;
+    const out=new Uint8Array(1+derLen(bodyLen).length+bodyLen);
+    let o=0;out[o++]=0x30;for(const b of derLen(bodyLen))out[o++]=b;
+    out.set(ver,o);o+=ver.length;out.set(alg,o);o+=alg.length;
+    out.set(octHead,o);o+=octHead.length;out.set(der,o);
+    return out.buffer;
+  }
+  async function importKalshiKey(pem){
+    const der=pemToBuf(pem);
+    if(/BEGIN RSA PRIVATE KEY/.test(pem)){
+      return {key:await crypto.subtle.importKey('pkcs8',pkcs1ToPkcs8(der),
+        {name:'RSA-PSS',hash:'SHA-256'},false,['sign']),alg:{name:'RSA-PSS',saltLength:32}};
+    }
+    try{
+      return {key:await crypto.subtle.importKey('pkcs8',der.buffer,
+        {name:'RSA-PSS',hash:'SHA-256'},false,['sign']),alg:{name:'RSA-PSS',saltLength:32}};
+    }catch(_){
+      return {key:await crypto.subtle.importKey('pkcs8',der.buffer,
+        {name:'Ed25519'},false,['sign']),alg:{name:'Ed25519'}};
+    }
   }
   async function kalshi(path,method,body){
     const ts=Date.now().toString();
     const msg=new TextEncoder().encode(ts+method+path.split('?')[0]);
-    const key=await crypto.subtle.importKey('pkcs8',pemToBuf(conn.priv),
-      {name:'RSA-PSS',hash:'SHA-256'},false,['sign']);
-    const sig=await crypto.subtle.sign({name:'RSA-PSS',saltLength:32},key,msg);
+    const {key,alg}=await importKalshiKey(conn.priv);
+    const sig=await crypto.subtle.sign(alg,key,msg);
     const sigB64=btoa(String.fromCharCode(...new Uint8Array(sig)));
     const r=await fetch('https://api.elections.kalshi.com'+path,{
       method,headers:{'KALSHI-ACCESS-KEY':conn.keyId,'KALSHI-ACCESS-SIGNATURE':sigB64,
