@@ -813,3 +813,22 @@ try{var r=await fetch('https://nrthmgloneaydtgfxurh.supabase.co/functions/v1/bla
 document.querySelectorAll('.cardbal').forEach(function(e){e.textContent=b.toLocaleString(undefined,{maximumFractionDigits:2})+' BDC';});
 document.querySelectorAll('.cardbalusd').forEach(function(e){e.textContent='≈ $'+b.toFixed(2);});}catch(e){}}
 upd();setInterval(upd,30000);})();
+
+// MAAT v124: evidence discipline, only refuses, never authorizes
+(function(){var el=document.getElementById('maatStats');if(!el)return;
+fetch('https://superconductor3d.github.io/arb-scanner/data.json').then(r=>r.json()).then(d=>{
+ var claims=[];
+ (d.rows||[]).forEach(r=>claims.push({t:r.kalshi_title||r.title||'Cross-venue market',v:r.verdict||'unproven',edge:+(r.edge||0),src:'Kalshi + Polymarket scanner'}));
+ (d.event_arbs||[]).forEach(r=>claims.push({t:r.title||r.event_title||'Kalshi event set',v:r.verdict||'unproven',edge:+(r.edge||0),src:'Kalshi scanner'}));
+ (d.crypto||[]).forEach(r=>claims.push({t:r.title||r.pair||'Crypto gap',v:r.verdict||'unproven',edge:+(r.net_pct||0)/100,src:'Crypto scanner'}));
+ var mism=claims.filter(c=>c.edge>=0.02&&c.v!=='CHECK RULES');
+ var ok=claims.filter(c=>c.v==='CHECK RULES'&&c.edge>=0.02);
+ var paper=d.paper||{}; var settled=paper.settled||paper.settled_count||0;
+ el.innerHTML='Claims checked: <b>'+claims.length+'</b> · Mismatches flagged: <b>'+mism.length+'</b> · Verified locked: <b>'+ok.length+'</b> · Settled: <b>'+settled+'</b>'+(ok.length?'':'<br>No verified locked deal — no trade, money untouched.');
+ var list=document.getElementById('maatList');
+ list.innerHTML=mism.slice(0,5).map(c=>'<p class="note">⚠ Price says deal, evidence says no — no trade.<br>'+String(c.t).replace(/</g,'&lt;')+'<br>Source: '+c.src+' · Verdict: '+String(c.v).replace(/</g,'&lt;')+'</p>').join('');
+ var cal=document.getElementById('maatCal');
+ if(settled>0&&paper.brier!=null)cal.textContent='Calibration: '+settled+' settled · Brier '+paper.brier+' (lower is better). Paper first.';
+ else cal.textContent='Calibration: paper first. '+settled+' settled = no accuracy claimed yet. Brier score shows when settled outcomes exist.';
+}).catch(()=>{el.textContent='MAAT check unavailable right now — no trade from stale data.';});
+})();
